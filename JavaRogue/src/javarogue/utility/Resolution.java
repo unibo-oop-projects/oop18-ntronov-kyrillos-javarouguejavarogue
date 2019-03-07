@@ -1,0 +1,59 @@
+package javarogue.utility;
+
+public enum Resolution {
+
+	HD {
+
+		@Override
+		public int getWidth() {
+			return 1366;
+		}
+
+		@Override
+		public int getHeight() {
+			return 768;
+		}
+				
+	},
+	FHD {
+
+		@Override
+		public int getWidth() {
+			return 1920;
+		}
+
+		@Override
+		public int getHeight() {
+			return 1080;
+		}
+		
+		@Override
+		public String toString() {
+			return "1920 x 1080";
+		}
+
+	},
+	SVGA {
+		@Override
+		public int getWidth() {
+			return 800;
+		}
+
+		@Override
+		public int getHeight() {
+			return 600;
+		}
+	};
+	
+	/**
+	 * 
+	 * @return Resolution's width
+	 */
+	public abstract int getWidth();	
+	/**
+	 * 
+	 * @return Resolutuons's Height
+	 */
+	public abstract int getHeight();
+	
+}
