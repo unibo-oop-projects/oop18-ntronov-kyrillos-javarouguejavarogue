@@ -12,9 +12,10 @@ import javarogue.window.configwindow.ConfigWindowViewImpl;
 
 public class Launcher extends Application {
 	
-	public static void main(String... args) {
-		// launch the main application
-		launch(args);
+	public static void main(String... args) {	
+		Thread gameLoop = new Thread(new GameLoop());
+		gameLoop.start();
+		launch();
 	}
 	
 	@Override
@@ -32,5 +33,5 @@ public class Launcher extends Application {
 		configView.setController(configController);
 		return configView.getScene();
 	}
-	
+		
 }

@@ -5,11 +5,11 @@ import javarogue.utility.Resolution;
 public class ConfigWindowModelImpl implements ConfigWindowModel {
 
 	private Resolution resolution;
-	
+
 	public ConfigWindowModelImpl() {
 
 	}
-	
+
 	@Override
 	public Resolution getResolution() {
 		return this.resolution;

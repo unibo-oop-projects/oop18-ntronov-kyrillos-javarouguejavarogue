@@ -7,12 +7,12 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
+import javafx.scene.Scene;
 import javarogue.utility.Resolution;
 
 public class ConfigWindowControllerImpl implements ConfigWindowController {
 
 	private ConfigWindowModel model;
-	private boolean closeFlag;
 
 	@Override
 	public ChangeListener<Resolution> getResolutionListListener() {
@@ -33,7 +33,7 @@ public class ConfigWindowControllerImpl implements ConfigWindowController {
 
 			@Override
 			public void handle(ActionEvent event) {
-				closeFlag = true;
+				notify();
 			}
 		};
 	}
@@ -41,11 +41,6 @@ public class ConfigWindowControllerImpl implements ConfigWindowController {
 	@Override
 	public ObservableList<Resolution> getResolutionList() {
 		return FXCollections.observableList(Arrays.asList(Resolution.values()));
-	}
-
-	@Override
-	public boolean getCloseFlag() {
-		return this.closeFlag;
 	}
 
 	@Override

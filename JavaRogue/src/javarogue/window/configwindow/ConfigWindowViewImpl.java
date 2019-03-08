@@ -16,12 +16,12 @@ public class ConfigWindowViewImpl implements ConfigWindowView {
 	private Scene scene;
 
 	public ConfigWindowViewImpl() {
-		
+
 	}
 
 	@Override
 	public Scene getScene() {
-		if(this.scene == null) {
+		if (this.scene == null) {
 			scene = this.buildScene();
 		}
 		return this.scene;
