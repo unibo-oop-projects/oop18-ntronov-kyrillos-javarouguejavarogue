@@ -2,6 +2,7 @@ package javarogue.launcher;
 
 import javafx.application.Application;
 import javafx.stage.Stage;
+import javarogue.config.Config;
 import javarogue.utility.Command;
 import javarogue.utility.Resolution;
 import javarogue.window.configwindow.ConfigWindowController;
@@ -12,48 +13,47 @@ import javarogue.window.configwindow.ConfigWindowView;
 import javarogue.window.configwindow.ConfigWindowViewImpl;
 
 public class Launcher extends Application {
-	
-	private Resolution resolution;
-	
-	public static void main(String... args) {	
+
+	private Config config;
+
+	public static void main(String... args) {
 		launch();
 	}
-	
-	//TODO Implements launching sequence better
+
+	// TODO Implements launching sequence better
 	@Override
-	public void start(Stage GameStage) throws Exception {
+	public void start(Stage PrimaryStage) throws Exception {
 		Stage configStage = new Stage();
 		launchConfig(configStage);
-		
 	}
-	
-	
+
 	private void launchConfig(Stage configStage) {
 		ConfigWindowController configController = new ConfigWindowControllerImpl();
 		ConfigWindowModel configModel = new ConfigWindowModelImpl();
 		ConfigWindowView configView = new ConfigWindowViewImpl();
 		configController.setModel(configModel);
-		Command startCommand = new Command(){
+		Command startCommand = new Command() {
 
 			@Override
 			public void execute(Object data) {
-				resolution = configModel.getResolution();
+				//TODO Add tilesize to config
+				config = new Config(configModel.getResolution(), 16);
 				ConfigWindowView view = (ConfigWindowView) data;
 				view.close();
 				Stage stage = new Stage();
 				launchGame(stage);
 			}
-			
+
 		};
 		configController.setStartButtonCommand(startCommand);
 		configController.setView(configView);
 		configView.setController(configController);
-		configView.setStage(configStage);	
+		configView.setStage(configStage);
 		configView.open();
 	}
-	
+
 	private void launchGame(Stage gameStage) {
-		System.out.println("Resolution: " + resolution);
+		
 	}
-			
+
 }

@@ -19,7 +19,7 @@ public class ConfigWindowViewImpl implements ConfigWindowView {
 	public ConfigWindowViewImpl() {
 
 	}
-	
+
 	@Override
 	public void setController(ConfigWindowController controller) {
 		this.controller = controller;
@@ -35,7 +35,7 @@ public class ConfigWindowViewImpl implements ConfigWindowView {
 		this.stage.setScene(this.buildScene());
 		this.stage.show();
 	}
-	
+
 	@Override
 	public void close() {
 		this.stage.close();
@@ -55,6 +55,7 @@ public class ConfigWindowViewImpl implements ConfigWindowView {
 		// Make Resolution List
 		ListView<Resolution> list = new ListView<>();
 		list.setItems(controller.getResolutionList());
+		list.getSelectionModel().select(0);
 		list.getSelectionModel().selectedItemProperty().addListener(this.controller.getResolutionListListener());
 		root.add(list, 0, 2);
 		// Make start button

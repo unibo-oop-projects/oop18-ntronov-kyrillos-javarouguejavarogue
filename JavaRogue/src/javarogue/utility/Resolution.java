@@ -13,12 +13,12 @@ public enum Resolution {
 		public int getHeight() {
 			return 768;
 		}
-		
+
 		@Override
 		public String toString() {
 			return "1366 x 768";
 		}
-				
+
 	},
 	FHD {
 
@@ -31,7 +31,7 @@ public enum Resolution {
 		public int getHeight() {
 			return 1080;
 		}
-		
+
 		@Override
 		public String toString() {
 			return "1920 x 1080";
@@ -48,22 +48,23 @@ public enum Resolution {
 		public int getHeight() {
 			return 600;
 		}
-		
+
 		@Override
 		public String toString() {
 			return "800 x 600";
 		}
 	};
-	
+
 	/**
 	 * 
 	 * @return Resolution's width
 	 */
-	public abstract int getWidth();	
+	public abstract int getWidth();
+
 	/**
 	 * 
 	 * @return Resolutuons's Height
 	 */
 	public abstract int getHeight();
-	
+
 }

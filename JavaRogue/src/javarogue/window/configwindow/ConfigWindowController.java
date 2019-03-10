@@ -16,9 +16,9 @@ public interface ConfigWindowController {
 	public ObservableList<Resolution> getResolutionList();
 
 	public void setModel(ConfigWindowModel model);
-	
+
 	public void setView(ConfigWindowView view);
-	
+
 	public void setStartButtonCommand(Command command);
-		
+
 }

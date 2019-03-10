@@ -15,7 +15,7 @@ public class ConfigWindowControllerImpl implements ConfigWindowController {
 	private ConfigWindowModel model;
 	private ConfigWindowView view;
 	private Command startCommand;
-	
+
 	public ConfigWindowControllerImpl() {
 		// TODO Auto-generated constructor stub
 	}
@@ -41,7 +41,7 @@ public class ConfigWindowControllerImpl implements ConfigWindowController {
 			public void handle(ActionEvent event) {
 				startCommand.execute(view);
 			}
-			
+
 		};
 	}
 
@@ -54,7 +54,7 @@ public class ConfigWindowControllerImpl implements ConfigWindowController {
 	public void setModel(ConfigWindowModel model) {
 		this.model = model;
 	}
-	
+
 	public void setView(ConfigWindowView view) {
 		this.view = view;
 	}
