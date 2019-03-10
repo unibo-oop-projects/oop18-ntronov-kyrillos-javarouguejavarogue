@@ -7,12 +7,18 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
-import javafx.scene.Scene;
+import javarogue.utility.Command;
 import javarogue.utility.Resolution;
 
 public class ConfigWindowControllerImpl implements ConfigWindowController {
 
 	private ConfigWindowModel model;
+	private ConfigWindowView view;
+	private Command startCommand;
+	
+	public ConfigWindowControllerImpl() {
+		// TODO Auto-generated constructor stub
+	}
 
 	@Override
 	public ChangeListener<Resolution> getResolutionListListener() {
@@ -33,8 +39,9 @@ public class ConfigWindowControllerImpl implements ConfigWindowController {
 
 			@Override
 			public void handle(ActionEvent event) {
-				notify();
+				startCommand.execute(view);
 			}
+			
 		};
 	}
 
@@ -46,6 +53,15 @@ public class ConfigWindowControllerImpl implements ConfigWindowController {
 	@Override
 	public void setModel(ConfigWindowModel model) {
 		this.model = model;
+	}
+	
+	public void setView(ConfigWindowView view) {
+		this.view = view;
+	}
+
+	@Override
+	public void setStartButtonCommand(Command command) {
+		this.startCommand = command;
 	}
 
 }

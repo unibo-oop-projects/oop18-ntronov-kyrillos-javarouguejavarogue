@@ -1,5 +1,5 @@
 package javarogue.window.gamewindow;
 
-public interface GameWindowControl {
+public interface GameWindowController {
 
 }

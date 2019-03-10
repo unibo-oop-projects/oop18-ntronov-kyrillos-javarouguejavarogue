@@ -8,23 +8,37 @@ import javafx.scene.control.ListView;
 import javafx.scene.layout.GridPane;
 import javafx.scene.text.Font;
 import javafx.scene.text.Text;
+import javafx.stage.Stage;
 import javarogue.utility.Resolution;
 
 public class ConfigWindowViewImpl implements ConfigWindowView {
 
 	private ConfigWindowController controller;
-	private Scene scene;
+	private Stage stage;
 
 	public ConfigWindowViewImpl() {
 
 	}
+	
+	@Override
+	public void setController(ConfigWindowController controller) {
+		this.controller = controller;
+	}
 
 	@Override
-	public Scene getScene() {
-		if (this.scene == null) {
-			scene = this.buildScene();
-		}
-		return this.scene;
+	public void setStage(Stage stage) {
+		this.stage = stage;
+	}
+
+	@Override
+	public void open() {
+		this.stage.setScene(this.buildScene());
+		this.stage.show();
+	}
+	
+	@Override
+	public void close() {
+		this.stage.close();
 	}
 
 	private Scene buildScene() {
@@ -46,17 +60,10 @@ public class ConfigWindowViewImpl implements ConfigWindowView {
 		// Make start button
 		Button button = new Button("Start");
 		button.setPrefWidth(300);
-		button.setOnAction(e -> {
-			this.controller.getStartButtonListener();
-		});
+		button.setOnAction(this.controller.getStartButtonListener());
 		root.add(button, 0, 3);
 		// Set Scene
 		return new Scene(root, 300, 400);
-	}
-
-	@Override
-	public void setController(ConfigWindowController controller) {
-		this.controller = controller;
 	}
 
 }

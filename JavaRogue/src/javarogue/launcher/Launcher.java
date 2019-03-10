@@ -1,8 +1,9 @@
 package javarogue.launcher;
 
 import javafx.application.Application;
-import javafx.scene.Scene;
 import javafx.stage.Stage;
+import javarogue.utility.Command;
+import javarogue.utility.Resolution;
 import javarogue.window.configwindow.ConfigWindowController;
 import javarogue.window.configwindow.ConfigWindowControllerImpl;
 import javarogue.window.configwindow.ConfigWindowModel;
@@ -12,26 +13,47 @@ import javarogue.window.configwindow.ConfigWindowViewImpl;
 
 public class Launcher extends Application {
 	
+	private Resolution resolution;
+	
 	public static void main(String... args) {	
-		Thread gameLoop = new Thread(new GameLoop());
-		gameLoop.start();
 		launch();
 	}
 	
+	//TODO Implements launching sequence better
 	@Override
-	public void start(Stage primaryStage) throws Exception {
-		primaryStage.setScene(this.getSceneConfig());
-		primaryStage.show();
+	public void start(Stage GameStage) throws Exception {
+		Stage configStage = new Stage();
+		launchConfig(configStage);
+		
 	}
 	
-	private Scene getSceneConfig() {
-		//TODO make this better
+	
+	private void launchConfig(Stage configStage) {
 		ConfigWindowController configController = new ConfigWindowControllerImpl();
 		ConfigWindowModel configModel = new ConfigWindowModelImpl();
 		ConfigWindowView configView = new ConfigWindowViewImpl();
 		configController.setModel(configModel);
+		Command startCommand = new Command(){
+
+			@Override
+			public void execute(Object data) {
+				resolution = configModel.getResolution();
+				ConfigWindowView view = (ConfigWindowView) data;
+				view.close();
+				Stage stage = new Stage();
+				launchGame(stage);
+			}
+			
+		};
+		configController.setStartButtonCommand(startCommand);
+		configController.setView(configView);
 		configView.setController(configController);
-		return configView.getScene();
+		configView.setStage(configStage);	
+		configView.open();
 	}
-		
+	
+	private void launchGame(Stage gameStage) {
+		System.out.println("Resolution: " + resolution);
+	}
+			
 }
