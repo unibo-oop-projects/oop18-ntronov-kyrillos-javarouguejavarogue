@@ -39,7 +39,9 @@ public class ConfigWindowControllerImpl implements ConfigWindowController {
 
 			@Override
 			public void handle(ActionEvent event) {
-				startCommand.execute(view);
+				if(model.getResolution() != null) {
+					startCommand.execute(view);
+				}			
 			}
 
 		};

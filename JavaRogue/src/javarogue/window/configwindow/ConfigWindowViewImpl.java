@@ -55,7 +55,6 @@ public class ConfigWindowViewImpl implements ConfigWindowView {
 		// Make Resolution List
 		ListView<Resolution> list = new ListView<>();
 		list.setItems(controller.getResolutionList());
-		list.getSelectionModel().select(0);
 		list.getSelectionModel().selectedItemProperty().addListener(this.controller.getResolutionListListener());
 		root.add(list, 0, 2);
 		// Make start button

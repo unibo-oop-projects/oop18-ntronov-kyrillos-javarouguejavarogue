@@ -11,6 +11,8 @@ import javarogue.window.configwindow.ConfigWindowModel;
 import javarogue.window.configwindow.ConfigWindowModelImpl;
 import javarogue.window.configwindow.ConfigWindowView;
 import javarogue.window.configwindow.ConfigWindowViewImpl;
+import javarogue.window.gamewindow.GameWindowView;
+import javarogue.window.gamewindow.GameWindowViewImpl;
 
 public class Launcher extends Application {
 
@@ -37,9 +39,9 @@ public class Launcher extends Application {
 			@Override
 			public void execute(Object data) {
 				//TODO Add tilesize to config
-				config = new Config(configModel.getResolution(), 16);
 				ConfigWindowView view = (ConfigWindowView) data;
 				view.close();
+				config = new Config(configModel.getResolution(), 16);
 				Stage stage = new Stage();
 				launchGame(stage);
 			}
@@ -53,7 +55,9 @@ public class Launcher extends Application {
 	}
 
 	private void launchGame(Stage gameStage) {
-		
+		GameWindowView gameView = new GameWindowViewImpl();
+		gameView.setStage(gameStage);
+		gameView.open();
 	}
 
 }
