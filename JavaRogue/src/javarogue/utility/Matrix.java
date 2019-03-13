@@ -35,19 +35,6 @@ public class Matrix<X> implements Iterable<X> {
 	}
 	
 	/**
-	 * Makes a rows * cols matrix and copies contents from the map
-	 * @param rows rows
-	 * @param cols cols
-	 * @param map map with Position keys
-	 */
-	public Matrix(int rows, int cols, Map<Position, X> map) {
-		super();
-		for (Entry<Position, X> e : map.entrySet()) {
-			this.set(e.getKey().getX(), e.getKey().getY(), e.getValue());
-		}
-	}
-
-	/**
 	 * Returns the element at the row i and column j. (Matrix[i][j])
 	 * 
 	 * @param i

@@ -7,12 +7,11 @@ import java.util.Map.Entry;
 import java.util.Random;
 
 import javarogue.config.ConfigGame;
+import javarogue.generation.corridor.Corridor;
+import javarogue.generation.corridor.CorridorSimple;
 import javarogue.generation.rooms.Room;
-import javarogue.generation.rooms.simplerooms.FeaturesAlgorithm;
-import javarogue.generation.rooms.simplerooms.FeaturesAlgorithmBridge;
-import javarogue.generation.rooms.simplerooms.FeaturesAlgorithmColumns;
-import javarogue.generation.rooms.simplerooms.FeaturesAlgorithmVault;
 import javarogue.generation.rooms.simplerooms.SimpleRoom;
+import javarogue.generation.rooms.simplerooms.SimpleRoomEmpty;
 import javarogue.tileengine.Tile;
 import javarogue.utility.Matrix;
 import javarogue.utility.Position;
@@ -29,12 +28,18 @@ public class GenerationBurrows implements GenerationAlgorithm {
 		// Prepare for generation
 		dungeon.fill(Tile.VOID);
 		// Make some simple rooms TODO figure out how many rooms to put
+		this.generateRooms(10);
+		// Connect all the rooms with corridors
+		this.connectRooms();
+		// Finally, return.
+		return dungeon;
+	}
+
+	private void generateRooms(int num) {
 		Position randomOrigin;
-		FeaturesAlgorithm features;
-		while(rooms.size() < 10) {
+		while(rooms.size() < num) {
 			randomOrigin = new Position(new Random().nextInt(ConfigGame.levelSize), new Random().nextInt(ConfigGame.levelSize));
-			features = this.randomFeatures();
-			Room room = new SimpleRoom(randomOrigin, features);
+			Room room = new SimpleRoomEmpty(new SimpleRoom(randomOrigin));
 			room.setReferenceTileMap(this.dungeon);
 			if(room.canBeGenerated()) {
 				room.generate();
@@ -42,12 +47,6 @@ public class GenerationBurrows implements GenerationAlgorithm {
 				this.rooms.add(room);
 			}
 		}
-		// Connect all the rooms with corridors
-		
-		// Add Room features according to room algorithms
-		
-		// Finally, return.
-		return dungeon;
 	}
 	
 	private void draw(Map<Position, Tile> tiles) {
@@ -56,27 +55,16 @@ public class GenerationBurrows implements GenerationAlgorithm {
 		}
 	}
 	
-	private FeaturesAlgorithm randomFeatures() {
-		// Roll 1 -100
-		int i = 1 + new Random().nextInt(100);
-		// 40% empty
-		if(i <= 40) {
-			return null;
+	private void connectRooms() {
+		//Connect each adjacent elements of rooms list
+		for(int i = 0; i < this.rooms.size() - 1; i++) {
+			this.makeCorridor(this.rooms.get(i), this.rooms.get(i + 1));
 		}
-		// 30% columns
-		if(i <= 60) {
-			return new FeaturesAlgorithmColumns();
-		}
-		// 20% bridge
-		if(i <= 80) {
-			return new FeaturesAlgorithmBridge();
-		}
-		// 10% vault
-		if(i <= 100) {
-			return new FeaturesAlgorithmVault();
-		}
-		// unreachable default
-		return null;
 	}
+	
+	private void makeCorridor(Room origin, Room destination) {
+		Corridor corridor = new CorridorSimple();
+	}
+	
 
 }

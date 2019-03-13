@@ -2,7 +2,6 @@ package javarogue.generation.rooms.simplerooms;
 
 import java.util.HashMap;
 import java.util.Map;
-import java.util.Map.Entry;
 import java.util.Random;
 
 import javarogue.config.ConfigGame;
@@ -18,11 +17,9 @@ public class SimpleRoom implements Room {
 	private int width;
 	private int height;
 	private Map<Position, Tile> tiles = new HashMap<>();
-	private FeaturesAlgorithm features;
 
-	public SimpleRoom(Position origin, FeaturesAlgorithm features) {
+	public SimpleRoom(Position origin) {
 		this.origin = origin;
-		this.features = features;
 		while(this.width % 2 == 0 && this.height % 2 == 0) {
 			this.width = 6 + new Random().nextInt(10);
 			this.height = 6 + new Random().nextInt(10);
@@ -56,40 +53,11 @@ public class SimpleRoom implements Room {
 	@Override
 	public void generate() {
 		// Fill with floor
-		for (int i = 0; i < this.height; i++) {
-			for (int j = 0; j < this.width; j++) {
-				Position pos = new Position(this.origin.getX() + i, this.origin.getY() + j);
-				this.tiles.put(pos, Tile.FLOOR_GREY);
-			}
-		}
+		this.makeFloor();
 		// Make corners
-		Position northWest = new Position(this.origin.getX(), this.origin.getY());
-		this.tiles.put(northWest, Tile.CORNER_GREY_NW);
-		Position northEast = new Position(this.origin.getX(), this.origin.getY() + this.width - 1);
-		this.tiles.put(northEast, Tile.CORNER_GREY_NE);
-		Position southWest = new Position(this.origin.getX() + this.height - 1, this.origin.getY());
-		this.tiles.put(southWest, Tile.CORNER_GREY_SW);
-		Position southEast = new Position(this.origin.getX() + this.height - 1, this.origin.getY() + this.width - 1);
-		this.tiles.put(southEast, Tile.CORNER_GREY_SE);
+		this.makeCorners();
 		// Make straight walls
-		for (int i = 1; i < this.width - 1; i++) {
-			Position posN = new Position(this.origin.getX(), this.origin.getY() + i);
-			Position posS = new Position(this.origin.getX() + this.height - 1, this.origin.getY() + i);
-			this.tiles.put(posN, Tile.WALL_GREY_N);
-			this.tiles.put(posS, Tile.WALL_GREY_S);
-		}
-		for (int i = 1; i < this.height - 1; i++) {
-			Position posW = new Position(this.origin.getX() + i, this.origin.getY());
-			Position posE = new Position(this.origin.getX() + i, this.origin.getY() + this.width - 1);
-			//TODO fix weird West wall
-			this.tiles.put(posW, Tile.WALL_GREY_E);
-			this.tiles.put(posE, Tile.WALL_GREY_E);
-		}
-		// Add room features
-		/*
-		this.features.setReferenceRoom(new Matrix<Tile>(this.height, this.width, this.tiles));
-		features.addFeatures();
-		*/
+		this.makeWalls();
 	}
 
 	@Override
@@ -142,4 +110,41 @@ public class SimpleRoom implements Room {
 		// Finally, return.
 		return isInBounds;
 	}
+	
+	private void makeFloor() {
+		for (int i = 0; i < this.height; i++) {
+			for (int j = 0; j < this.width; j++) {
+				Position pos = new Position(this.origin.getX() + i, this.origin.getY() + j);
+				this.tiles.put(pos, Tile.FLOOR_GREY);
+			}
+		}
+	}
+	
+	private void makeCorners() {
+		Position northWest = new Position(this.origin.getX(), this.origin.getY());
+		this.tiles.put(northWest, Tile.CORNER_GREY_NW);
+		Position northEast = new Position(this.origin.getX(), this.origin.getY() + this.width - 1);
+		this.tiles.put(northEast, Tile.CORNER_GREY_NE);
+		Position southWest = new Position(this.origin.getX() + this.height - 1, this.origin.getY());
+		this.tiles.put(southWest, Tile.CORNER_GREY_SW);
+		Position southEast = new Position(this.origin.getX() + this.height - 1, this.origin.getY() + this.width - 1);
+		this.tiles.put(southEast, Tile.CORNER_GREY_SE);
+	}
+	
+	private void makeWalls() {
+		for (int i = 1; i < this.width - 1; i++) {
+			Position posN = new Position(this.origin.getX(), this.origin.getY() + i);
+			Position posS = new Position(this.origin.getX() + this.height - 1, this.origin.getY() + i);
+			this.tiles.put(posN, Tile.WALL_GREY_N);
+			this.tiles.put(posS, Tile.WALL_GREY_S);
+		}
+		for (int i = 1; i < this.height - 1; i++) {
+			Position posW = new Position(this.origin.getX() + i, this.origin.getY());
+			Position posE = new Position(this.origin.getX() + i, this.origin.getY() + this.width - 1);
+			//TODO fix weird West wall
+			this.tiles.put(posW, Tile.WALL_GREY_W);
+			this.tiles.put(posE, Tile.WALL_GREY_E);
+		}
+	}
+
 }
