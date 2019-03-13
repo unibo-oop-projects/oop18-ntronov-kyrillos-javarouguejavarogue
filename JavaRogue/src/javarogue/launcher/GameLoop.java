@@ -2,6 +2,11 @@ package javarogue.launcher;
 
 import java.util.Scanner;
 
+/**
+ * 
+ * @deprecated Not implemented yet, the implementation is still up to debate.
+ *
+ */
 public class GameLoop implements Runnable {
 
 	public GameLoop() {

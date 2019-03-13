@@ -2,12 +2,19 @@ package javarogue.window.configwindow;
 
 import javarogue.utility.Resolution;
 
+/**
+ * 
+ * Implementation of the Model.
+ *
+ */
 public class ConfigWindowModelImpl implements ConfigWindowModel {
 
 	private Resolution resolution;
 
+	/**
+	 * Empty Constructor.
+	 */
 	public ConfigWindowModelImpl() {
-
 	}
 
 	@Override

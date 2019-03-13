@@ -2,13 +2,37 @@ package javarogue.config;
 
 import javarogue.utility.Resolution;
 
+/**
+ * 
+ * (Config)uration is a collection of static values used for project-wise
+ * "constants" initialized at the moment of building. Pre-builder values are set
+ * to null.
+ * 
+ * Note that the use of static primitives is deprecated, because they cannot be
+ * set to null prior to calling the builder.
+ *
+ */
 public class Config {
 
-	public static int resolutionWidth = -1;
-	public static int resolutionHeight = -1;
-	//TODO Add tilesize to config
-	public static int tileSize = -1;
-	
+	/**
+	 * The game window resolution width in pixels.
+	 */
+	public static Integer resolutionWidth = null;
+	/**
+	 * The game window resolution height in pixels.
+	 */
+	public static Integer resolutionHeight = null;
+	/**
+	 * The tileset's single tile size (16 x 16, 32 x 32 etc...)
+	 */
+	public static Integer tileSize = null;
+
+	/**
+	 * Set config's values. Must be called prior to launching the game window.
+	 * 
+	 * @param resolution selected resolution
+	 * @param tileSize   selected tile size
+	 */
 	public Config(Resolution resolution, int tileSize) {
 		Config.resolutionWidth = resolution.getWidth();
 		Config.resolutionHeight = resolution.getHeight();

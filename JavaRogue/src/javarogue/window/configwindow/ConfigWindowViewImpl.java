@@ -16,8 +16,10 @@ public class ConfigWindowViewImpl implements ConfigWindowView {
 	private ConfigWindowController controller;
 	private Stage stage;
 
+	/**
+	 * Empty Constructor.
+	 */
 	public ConfigWindowViewImpl() {
-
 	}
 
 	@Override
@@ -41,6 +43,7 @@ public class ConfigWindowViewImpl implements ConfigWindowView {
 		this.stage.close();
 	}
 
+	//Build a config Scene. Expand and modify as required.
 	private Scene buildScene() {
 		// Make GridPane
 		GridPane root = new GridPane();

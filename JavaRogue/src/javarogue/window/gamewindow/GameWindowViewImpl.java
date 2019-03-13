@@ -11,7 +11,7 @@ import javarogue.tileengine.TileSet;
 public class GameWindowViewImpl implements GameWindowView {
 
 	private Stage stage;
-	private TileSet tileSet = new TileSet("tileset.bmp");
+	private TileSet tileSet = new TileSet("tileset.png");
 	
 	@Override
 	public void setController(GameWindowController controller) {

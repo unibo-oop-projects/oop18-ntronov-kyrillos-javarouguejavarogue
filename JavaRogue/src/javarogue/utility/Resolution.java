@@ -1,5 +1,10 @@
 package javarogue.utility;
 
+/**
+ * 
+ * Represents various resolutions of a window.
+ *
+ */
 public enum Resolution {
 
 	HD {
