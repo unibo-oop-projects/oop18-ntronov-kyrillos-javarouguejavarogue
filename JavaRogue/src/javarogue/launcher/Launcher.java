@@ -3,8 +3,10 @@ package javarogue.launcher;
 import javafx.application.Application;
 import javafx.stage.Stage;
 import javarogue.config.Config;
+import javarogue.generation.DebugGeneration;
+import javarogue.tileengine.Tile;
 import javarogue.utility.Command;
-import javarogue.utility.Resolution;
+import javarogue.utility.Matrix;
 import javarogue.window.configwindow.ConfigWindowController;
 import javarogue.window.configwindow.ConfigWindowControllerImpl;
 import javarogue.window.configwindow.ConfigWindowModel;
@@ -82,6 +84,10 @@ public class Launcher extends Application {
 		gameView.setStage(gameStage);
 		// Finally, show the window.
 		gameView.open();
+		//TODO TMP Debug and testing implementaion
+				DebugGeneration gen = new DebugGeneration(); 
+				Matrix<Tile> matrix = gen.getIncrementalMatrix();
+				gameView.drawMatrix(matrix);
 	}
 
 }
