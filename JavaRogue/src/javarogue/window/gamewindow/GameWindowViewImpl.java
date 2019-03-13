@@ -5,7 +5,7 @@ import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.layout.GridPane;
 import javafx.stage.Stage;
-import javarogue.config.Config;
+import javarogue.config.ConfigView;
 import javarogue.tileengine.Tile;
 import javarogue.tileengine.TileSet;
 import javarogue.utility.Matrix;
@@ -30,8 +30,8 @@ public class GameWindowViewImpl implements GameWindowView {
 
 	@Override
 	public void open() {
-		this.stage.setWidth(Config.resolutionWidth);
-		this.stage.setHeight(Config.resolutionHeight);
+		this.stage.setWidth(ConfigView.resolutionWidth);
+		this.stage.setHeight(ConfigView.resolutionHeight);
 		this.stage.setScene(this.buildScene());
 		this.stage.setResizable(false);
 		this.stage.show();
@@ -40,11 +40,11 @@ public class GameWindowViewImpl implements GameWindowView {
 	@Override
 	public void close() {
 		// TODO Auto-generated method stub
-		
+
 	}
-	
+
 	private Scene buildScene() {
-		Canvas canvas = new Canvas(this.stage.getWidth(),this.stage.getHeight());
+		Canvas canvas = new Canvas(this.stage.getWidth(), this.stage.getHeight());
 		this.graphics = canvas.getGraphicsContext2D();
 		GridPane pane = new GridPane();
 		pane.add(canvas, 0, 0);
@@ -54,11 +54,13 @@ public class GameWindowViewImpl implements GameWindowView {
 
 	@Override
 	public void drawMatrix(Matrix<Tile> matrix) {
-		for(int i = 0; i < matrix.getRows(); i++) {
-			for(int j = 0; j < matrix.getRows(); j++) {
-				this.graphics.drawImage(tileSet.getTile(matrix.get(i, j)), i * Config.tileSize / 2, j * Config.tileSize / 2, Config.tileSize / 2, Config.tileSize / 2);
+		double scale = 0.65;
+		for (int i = 0; i < matrix.getRows(); i++) {
+			for (int j = 0; j < matrix.getRows(); j++) {
+				this.graphics.drawImage(tileSet.getTile(matrix.get(i, j)), j * ConfigView.tileSize * scale,
+						i * ConfigView.tileSize * scale, ConfigView.tileSize * scale, ConfigView.tileSize * scale);
 			}
 		}
 	}
-	
+
 }

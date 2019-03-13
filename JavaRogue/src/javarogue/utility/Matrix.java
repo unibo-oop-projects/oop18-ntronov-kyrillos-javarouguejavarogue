@@ -3,7 +3,11 @@ package javarogue.utility;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Map;
 import java.util.NoSuchElementException;
+import java.util.Map.Entry;
+
+import javarogue.tileengine.Tile;
 
 /**
  * 
@@ -28,6 +32,19 @@ public class Matrix<X> implements Iterable<X> {
 		this.rows = rows;
 		this.cols = cols;
 		this.initialise(rows, cols);
+	}
+	
+	/**
+	 * Makes a rows * cols matrix and copies contents from the map
+	 * @param rows rows
+	 * @param cols cols
+	 * @param map map with Position keys
+	 */
+	public Matrix(int rows, int cols, Map<Position, X> map) {
+		super();
+		for (Entry<Position, X> e : map.entrySet()) {
+			this.set(e.getKey().getX(), e.getKey().getY(), e.getValue());
+		}
 	}
 
 	/**
@@ -123,11 +140,11 @@ public class Matrix<X> implements Iterable<X> {
 	public int getCols() {
 		return this.rows;
 	}
-	
+
 	@Override
 	public String toString() {
 		String out = "";
-		for(int i = 0; i < rows; i++) {
+		for (int i = 0; i < rows; i++) {
 			if(i > 0) {
 				out = out.concat("\n");
 			}

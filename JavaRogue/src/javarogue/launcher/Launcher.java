@@ -2,8 +2,10 @@ package javarogue.launcher;
 
 import javafx.application.Application;
 import javafx.stage.Stage;
-import javarogue.config.Config;
+import javarogue.config.ConfigView;
 import javarogue.generation.DebugGeneration;
+import javarogue.generation.DungeonFactory;
+import javarogue.generation.DungeonFactoryImpl;
 import javarogue.tileengine.Tile;
 import javarogue.utility.Command;
 import javarogue.utility.Matrix;
@@ -25,7 +27,7 @@ import javarogue.window.gamewindow.GameWindowViewImpl;
 public class Launcher extends Application {
 
 	// TODO tmp config class implementation.
-	private Config config;
+	private ConfigView config;
 
 	// Entry point
 	public static void main(String... args) {
@@ -65,7 +67,7 @@ public class Launcher extends Application {
 				// TODO Add tilesize to config
 				ConfigWindowView view = (ConfigWindowView) data;
 				view.close();
-				config = new Config(configModel.getResolution(), 16);
+				config = new ConfigView(configModel.getResolution(), 16);
 				// Launch the Game Window in a new Stage.
 				Stage gameStage = new Stage();
 				launchGame(gameStage);
@@ -85,8 +87,9 @@ public class Launcher extends Application {
 		// Finally, show the window.
 		gameView.open();
 		//TODO TMP Debug and testing implementaion
-				DebugGeneration gen = new DebugGeneration(); 
-				Matrix<Tile> matrix = gen.getIncrementalMatrix();
+				DebugGeneration gen = new DebugGeneration();
+				DungeonFactory dungeons = new DungeonFactoryImpl();
+				Matrix<Tile> matrix = dungeons.generateBurrows();
 				gameView.drawMatrix(matrix);
 	}
 

@@ -6,7 +6,7 @@ import java.io.FileNotFoundException;
 
 import javafx.scene.image.Image;
 import javafx.scene.image.WritableImage;
-import javarogue.config.Config;
+import javarogue.config.ConfigView;
 import javarogue.utility.Position;
 
 /**
@@ -50,8 +50,8 @@ public class TileSet {
 	 */
 	public Image getTile(Tile tile) {
 		Position origin = tile.getOrigin();
-		return new WritableImage(tileset.getPixelReader(), origin.getX(), origin.getY(), Config.tileSize,
-				Config.tileSize);
+		return new WritableImage(tileset.getPixelReader(), origin.getX(), origin.getY(), ConfigView.tileSize,
+				ConfigView.tileSize);
 	}
 
 }
