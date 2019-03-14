@@ -1,5 +1,6 @@
 package javarogue.generation.algorithms;
 
+import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
@@ -16,7 +17,7 @@ import javarogue.tileengine.Tile;
 import javarogue.utility.Matrix;
 import javarogue.utility.Position;
 
-public class GenerationBurrows implements GenerationAlgorithm {
+public class GenerationSewers implements GenerationAlgorithm {
 
 	private Matrix<Tile> dungeon;
 	private List<Room> rooms = new LinkedList<>();
@@ -56,15 +57,23 @@ public class GenerationBurrows implements GenerationAlgorithm {
 	}
 	
 	private void connectRooms() {
-		//Connect each adjacent elements of rooms list
-		for(int i = 0; i < this.rooms.size() - 1; i++) {
-			this.makeCorridor(this.rooms.get(i), this.rooms.get(i + 1));
+		// Put all the doors in a queue
+		List<Position> doors = new ArrayList<>();
+		for(Room room : this.rooms) {
+			for(Position position : room.getDoors()) {
+				doors.add(position);
+			}
 		}
+		// Connect each adjacent elements of rooms list, eliminate the door from the queue
+		for(int i = 0; i < this.rooms.size() - 1; i++) {
+			Room roomA = this.rooms.get(i);
+			Room roomB = this.rooms.get(i + 1);
+			Position doorA = roomA.getDoors().get(new Random().nextInt(roomA.getDoors().size()));
+			Position doorB = roomB.getDoors().get(new Random().nextInt(roomB.getDoors().size()));
+			Corridor corridor = new CorridorSimple(this.dungeon, doorA, doorB);
+			corridor.generate();
+		}
+		// Randomly connect the remaining queue
+		
 	}
-	
-	private void makeCorridor(Room origin, Room destination) {
-		Corridor corridor = new CorridorSimple();
-	}
-	
-
 }

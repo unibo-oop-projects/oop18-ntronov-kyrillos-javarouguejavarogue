@@ -26,9 +26,6 @@ import javarogue.window.gamewindow.GameWindowViewImpl;
  */
 public class Launcher extends Application {
 
-	// TODO tmp config class implementation.
-	private ConfigView config;
-
 	// Entry point
 	public static void main(String... args) {
 		// Launch JavaFX application
@@ -67,7 +64,7 @@ public class Launcher extends Application {
 				// TODO Add tilesize to config
 				ConfigWindowView view = (ConfigWindowView) data;
 				view.close();
-				config = new ConfigView(configModel.getResolution(), 16);
+				new ConfigView(configModel.getResolution(), 16, 1.25);
 				// Launch the Game Window in a new Stage.
 				Stage gameStage = new Stage();
 				launchGame(gameStage);
@@ -89,7 +86,7 @@ public class Launcher extends Application {
 		//TODO TMP Debug and testing implementaion
 				DebugGeneration gen = new DebugGeneration();
 				DungeonFactory dungeons = new DungeonFactoryImpl();
-				Matrix<Tile> matrix = dungeons.generateBurrows();
+				Matrix<Tile> matrix = dungeons.generateSewers();
 				gameView.drawMatrix(matrix);
 	}
 

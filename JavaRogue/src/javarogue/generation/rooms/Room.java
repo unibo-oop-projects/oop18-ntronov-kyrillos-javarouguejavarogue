@@ -1,5 +1,6 @@
 package javarogue.generation.rooms;
 
+import java.util.List;
 import java.util.Map;
 
 import javarogue.tileengine.Tile;
@@ -20,6 +21,8 @@ public interface Room {
 	public Map<Position, Tile> getTileCoordinates();
 	
 	public Map<Position, Tile> getObjectCoordinates();
+	
+	public List<Position> getDoors();
 	
 	public void setReferenceTileMap(Matrix<Tile> map);
 	

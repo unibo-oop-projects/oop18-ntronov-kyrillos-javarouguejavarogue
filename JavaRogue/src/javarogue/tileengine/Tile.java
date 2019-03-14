@@ -65,8 +65,8 @@ public enum Tile {
 	WALL_GREY_W {
 		@Override
 		public Position getOrigin() {
-			int tilesetRow = 0;
-			int tilesetColumn = 1;
+			int tilesetRow = 1;
+			int tilesetColumn = 0;
 			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
 		}
 	},

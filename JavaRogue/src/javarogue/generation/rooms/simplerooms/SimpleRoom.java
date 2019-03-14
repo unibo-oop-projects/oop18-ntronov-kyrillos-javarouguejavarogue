@@ -1,6 +1,7 @@
 package javarogue.generation.rooms.simplerooms;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Random;
 
@@ -21,8 +22,8 @@ public class SimpleRoom implements Room {
 	public SimpleRoom(Position origin) {
 		this.origin = origin;
 		while(this.width % 2 == 0 && this.height % 2 == 0) {
-			this.width = 6 + new Random().nextInt(10);
-			this.height = 6 + new Random().nextInt(10);
+			this.width = 4 + new Random().nextInt(7);
+			this.height = 4 + new Random().nextInt(7);
 		}
 	}
 
@@ -145,6 +146,11 @@ public class SimpleRoom implements Room {
 			this.tiles.put(posW, Tile.WALL_GREY_W);
 			this.tiles.put(posE, Tile.WALL_GREY_E);
 		}
+	}
+
+	@Override
+	public List<Position> getDoors() {
+		return null;
 	}
 
 }

@@ -26,6 +26,8 @@ public class ConfigView {
 	 * The tileset's single tile size (16 x 16, 32 x 32 etc...)
 	 */
 	public static Integer tileSize = null;
+	
+	public static Double renderScale = null;
 
 	/**
 	 * Set config's values. Must be called prior to launching the game window.
@@ -33,10 +35,11 @@ public class ConfigView {
 	 * @param resolution selected resolution
 	 * @param tileSize   selected tile size
 	 */
-	public ConfigView(Resolution resolution, int tileSize) {
+	public ConfigView(Resolution resolution, int tileSize, double renderScale) {
 		ConfigView.resolutionWidth = resolution.getWidth();
 		ConfigView.resolutionHeight = resolution.getHeight();
 		ConfigView.tileSize = tileSize;
+		ConfigView.renderScale = renderScale;
 	}
 
 }

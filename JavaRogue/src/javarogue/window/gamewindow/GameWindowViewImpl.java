@@ -54,7 +54,7 @@ public class GameWindowViewImpl implements GameWindowView {
 
 	@Override
 	public void drawMatrix(Matrix<Tile> matrix) {
-		double scale = 0.65;
+		double scale = ConfigView.renderScale;
 		for (int i = 0; i < matrix.getRows(); i++) {
 			for (int j = 0; j < matrix.getRows(); j++) {
 				this.graphics.drawImage(tileSet.getTile(matrix.get(i, j)), j * ConfigView.tileSize * scale,

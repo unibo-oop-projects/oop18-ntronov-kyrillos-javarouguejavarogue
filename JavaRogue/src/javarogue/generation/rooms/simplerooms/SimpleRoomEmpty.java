@@ -50,6 +50,7 @@ public class SimpleRoomEmpty implements Room {
 		this.room.setOrigin(origin);
 	}
 	
+	@Override
 	public List<Position> getDoors(){
 		return this.doors;
 	}
@@ -58,6 +59,10 @@ public class SimpleRoomEmpty implements Room {
 		// Make 1 - 4 doors
 		int doorNum = 1 + new Random().nextInt(4);
 		for (int i = 0; i < doorNum; i++) {
+			this.putDoor();
+		}
+		// Safe catch
+		while(this.doors.isEmpty()) {
 			this.putDoor();
 		}
 	}

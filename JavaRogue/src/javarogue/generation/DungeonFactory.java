@@ -10,6 +10,6 @@ import javarogue.utility.Matrix;
  */
 public interface DungeonFactory {
 
-	public Matrix<Tile> generateBurrows();
+	public Matrix<Tile> generateSewers();
 	
 }
