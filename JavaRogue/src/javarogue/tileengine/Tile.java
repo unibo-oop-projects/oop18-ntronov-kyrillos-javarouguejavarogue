@@ -14,63 +14,7 @@ import javarogue.utility.Position;
  */
 public enum Tile {
 
-	VOID {
-		@Override
-		public Position getOrigin() {
-			int tilesetRow = 0;
-			int tilesetColumn = 3;
-			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
-		}
-	},
-	DEBUG {
-		@Override
-		public Position getOrigin() {
-			int tilesetRow = 1;
-			int tilesetColumn = 3;
-			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
-		}
-	},
-	FLOOR_GREY {
-		@Override
-		public Position getOrigin() {
-			int tilesetRow = 1;
-			int tilesetColumn = 1;
-			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
-		}
-	},
-	WALL_GREY_N {
-		@Override
-		public Position getOrigin() {
-			int tilesetRow = 0;
-			int tilesetColumn = 1;
-			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
-		}
-	},
-	WALL_GREY_E {
-		@Override
-		public Position getOrigin() {
-			int tilesetRow = 1;
-			int tilesetColumn = 2;
-			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
-		}
-	},
-	WALL_GREY_S {
-		@Override
-		public Position getOrigin() {
-			int tilesetRow = 2;
-			int tilesetColumn = 1;
-			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
-		}
-	},
-	WALL_GREY_W {
-		@Override
-		public Position getOrigin() {
-			int tilesetRow = 1;
-			int tilesetColumn = 0;
-			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
-		}
-	},
-	CORNER_GREY_NW {
+	VOID{
 		@Override
 		public Position getOrigin() {
 			int tilesetRow = 0;
@@ -78,37 +22,145 @@ public enum Tile {
 			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
 		}
 	},
-	CORNER_GREY_NE {
+	CORNER_NW{
+
+		@Override
+		public Position getOrigin() {
+			int tilesetRow = 0;
+			int tilesetColumn = 1;
+			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
+		}
+		
+	},
+	WALL_N{
+
 		@Override
 		public Position getOrigin() {
 			int tilesetRow = 0;
 			int tilesetColumn = 2;
 			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
 		}
+		
 	},
-	CORNER_GREY_SW {
+	CORNER_NE{
+
+		@Override
+		public Position getOrigin() {
+			int tilesetRow = 0;
+			int tilesetColumn = 3;
+			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
+		}
+		
+	},
+	BLOCK{
+
+		@Override
+		public Position getOrigin() {
+			int tilesetRow = 0;
+			int tilesetColumn = 4;
+			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
+		}
+		
+	},
+	STAIRS_DOWN{
+
+		@Override
+		public Position getOrigin() {
+			int tilesetRow = 1;
+			int tilesetColumn = 0;
+			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
+		}
+		
+	},
+	WALL_W{
+
+		@Override
+		public Position getOrigin() {
+			int tilesetRow = 1;
+			int tilesetColumn = 1;
+			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
+		}
+		
+	},
+	FLOOR{
+
+		@Override
+		public Position getOrigin() {
+			int tilesetRow = 1;
+			int tilesetColumn = 2;
+			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
+		}
+		
+	},
+	WALL_E{
+
+		@Override
+		public Position getOrigin() {
+			int tilesetRow = 1;
+			int tilesetColumn = 3;
+			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
+		}
+		
+	},
+	DOOR_VERT{
+
+		@Override
+		public Position getOrigin() {
+			int tilesetRow = 1;
+			int tilesetColumn = 4;
+			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
+		}
+		
+	},
+	STAIRS_UP{
+
 		@Override
 		public Position getOrigin() {
 			int tilesetRow = 2;
 			int tilesetColumn = 0;
 			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
 		}
+		
 	},
-	CORNER_GREY_SE {
+	CORNER_SW{
+
+		@Override
+		public Position getOrigin() {
+			int tilesetRow = 2;
+			int tilesetColumn = 1;
+			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
+		}
+		
+	},
+	WALL_S{
+
 		@Override
 		public Position getOrigin() {
 			int tilesetRow = 2;
 			int tilesetColumn = 2;
 			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
 		}
+		
 	},
-	BLOCK_GREY {
+	CORNER_SE{
+
 		@Override
 		public Position getOrigin() {
 			int tilesetRow = 2;
 			int tilesetColumn = 3;
 			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
 		}
+		
+	},
+	DOOR_HORZ{
+
+		@Override
+		public Position getOrigin() {
+			int tilesetRow = 2;
+			int tilesetColumn = 4;
+			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
+		}
+		
 	};
 
 	/**

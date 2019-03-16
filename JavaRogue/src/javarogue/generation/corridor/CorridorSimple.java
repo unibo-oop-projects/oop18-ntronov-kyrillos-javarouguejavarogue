@@ -53,7 +53,7 @@ public class CorridorSimple implements Corridor {
 	private void draw(List<Position> path) {
 		// Simply iterate the path list and add floor tiles to the map accordingly
 		for(Position pos : path) {
-			this.map.set(pos.getX(), pos.getY(), Tile.FLOOR_GREY);
+			this.map.set(pos.getX(), pos.getY(), Tile.FLOOR);
 		}
 	}
 	

@@ -124,42 +124,42 @@ public class SimpleRoom implements Room {
 		for (int i = 0; i < this.height; i++) {
 			for (int j = 0; j < this.width; j++) {
 				Position pos = new Position(this.origin.getX() + i, this.origin.getY() + j);
-				this.tiles.put(pos, Tile.FLOOR_GREY);
+				this.tiles.put(pos, Tile.FLOOR);
 			}
 		}
 	}
 	
 	private void makeCorners() {
 		Position northWest = new Position(this.origin.getX(), this.origin.getY());
-		this.tiles.put(northWest, Tile.CORNER_GREY_NW);
+		this.tiles.put(northWest, Tile.CORNER_NW);
 		Position northEast = new Position(this.origin.getX(), this.origin.getY() + this.width - 1);
-		this.tiles.put(northEast, Tile.CORNER_GREY_NE);
+		this.tiles.put(northEast, Tile.CORNER_NE);
 		Position southWest = new Position(this.origin.getX() + this.height - 1, this.origin.getY());
-		this.tiles.put(southWest, Tile.CORNER_GREY_SW);
+		this.tiles.put(southWest, Tile.CORNER_SW);
 		Position southEast = new Position(this.origin.getX() + this.height - 1, this.origin.getY() + this.width - 1);
-		this.tiles.put(southEast, Tile.CORNER_GREY_SE);
+		this.tiles.put(southEast, Tile.CORNER_SE);
 	}
 	
 	private void makeWalls() {
 		for (int i = 1; i < this.width - 1; i++) {
 			Position posN = new Position(this.origin.getX(), this.origin.getY() + i);
 			Position posS = new Position(this.origin.getX() + this.height - 1, this.origin.getY() + i);
-			this.tiles.put(posN, Tile.WALL_GREY_N);
-			this.tiles.put(posS, Tile.WALL_GREY_S);
+			this.tiles.put(posN, Tile.WALL_N);
+			this.tiles.put(posS, Tile.WALL_S);
 		}
 		for (int i = 1; i < this.height - 1; i++) {
 			Position posW = new Position(this.origin.getX() + i, this.origin.getY());
 			Position posE = new Position(this.origin.getX() + i, this.origin.getY() + this.width - 1);
 			//TODO fix weird West wall
-			this.tiles.put(posW, Tile.WALL_GREY_W);
-			this.tiles.put(posE, Tile.WALL_GREY_E);
+			this.tiles.put(posW, Tile.WALL_W);
+			this.tiles.put(posE, Tile.WALL_E);
 		}
 	}
 	
 	private List<Position> mapFloor() {
 		List<Position> floorTiles = new ArrayList<>();
 		for (Entry<Position, Tile> e : this.tiles.entrySet()) {
-			if(e.getValue() == Tile.FLOOR_GREY) {
+			if(e.getValue() == Tile.FLOOR) {
 				floorTiles.add(e.getKey());
 			}
 		}

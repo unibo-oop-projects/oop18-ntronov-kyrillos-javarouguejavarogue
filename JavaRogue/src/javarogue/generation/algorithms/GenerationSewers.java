@@ -63,32 +63,10 @@ public class GenerationSewers implements GenerationAlgorithm {
 			this.dungeon.set(entry.getKey().getX(), entry.getKey().getY(), entry.getValue());
 		}
 	}
-	
+
 	private void connectRooms() {
-		// Boolean flag for rejected generation (not all rooms are connected)
-		boolean accepted = true;
-		// Connect rooms
-		do {
-			// Make corridors
-			this.makeCorridors();
-			// check if every room is connected
-			accepted = this.checkRoomConnection();
-		} while(!accepted);
-	}
-	
-	// Returns true if all rooms are connected, false otherwise
-	private boolean checkRoomConnection() {
-		// Add a point in all rooms to a list
-		List<Position> markers = new LinkedList<>();
-		for(Room r : this.rooms) {
-			markers.add(r.getFloor().get(new Random().nextInt(r.getFloor().size())));
-		}
-		// TODO BFS between all the points
-		return true;
-	}
-	
-	private void makeCorridors() {
-		for(int i = 0; i < this.rooms.size(); i = i + 2) {
+		// Make a corridor between every room pair
+		for(int i = 0; i < this.rooms.size(); i++) {
 			Position start = this.getRandomPoint(this.rooms.get(i));
 			Position finish = this.getRandomPoint(this.rooms.get((i + 1) % this.rooms.size()));
 			Corridor corridor = new CorridorSimple(start, finish, this.dungeon);
@@ -106,12 +84,12 @@ public class GenerationSewers implements GenerationAlgorithm {
 		for(int i = 0; i < this.dungeon.getRows(); i++) {
 			for(int j = 0; j < this.dungeon.getCols(); j++) {
 				// If a tile is FLOOR
-				if(this.dungeon.get(i, j).equals(Tile.FLOOR_GREY)) {
+				if(this.dungeon.get(i, j).equals(Tile.FLOOR)) {
 					// Check its neighbors
 					for(Position pos : this.getNeighbors(new Position(i, j))) {
 						// If a neighbor is VOID, set it to BLOCK
 						if(this.dungeon.get(pos.getX(), pos.getY()).equals(Tile.VOID)) {
-							this.dungeon.set(pos.getX(), pos.getY(), Tile.BLOCK_GREY);
+							this.dungeon.set(pos.getX(), pos.getY(), Tile.BLOCK);
 						}
 					}
 				}
@@ -153,7 +131,7 @@ public class GenerationSewers implements GenerationAlgorithm {
 			neighbors.add(new Position(i + 1, j - 1));
 		}
 		// Down - Right
-		if(i + 1 < this.dungeon.getRows() && j + 1 < this.dungeon.getCols()) {
+		if (i + 1 < this.dungeon.getRows() && j + 1 < this.dungeon.getCols()) {
 			neighbors.add(new Position(i + 1, j + 1));
 		}
 		return neighbors;
@@ -164,21 +142,21 @@ public class GenerationSewers implements GenerationAlgorithm {
 		for (int i = 0; i < this.dungeon.getRows(); i++) {
 			for (int j = 0; j < this.dungeon.getCols(); j++) {
 				// If a tile is a floor, check if N + S or W + E is a door
-				if (this.dungeon.get(i, j).equals(Tile.FLOOR_GREY)) {
+				if (this.dungeon.get(i, j).equals(Tile.FLOOR)) {
 					if (i - 1 >= 0 && i + 1 < this.dungeon.getRows()) {
-						if (!this.dungeon.get(i - 1, j).equals(Tile.BLOCK_GREY)
-								&& !this.dungeon.get(i + 1, j).equals(Tile.BLOCK_GREY)
-								&& !this.dungeon.get(i - 1, j).equals(Tile.FLOOR_GREY)
-								&& !this.dungeon.get(i + 1, j).equals(Tile.FLOOR_GREY)) {
-							this.dungeon.set(i, j, Tile.DEBUG);
+						if (!this.dungeon.get(i - 1, j).equals(Tile.BLOCK)
+								&& !this.dungeon.get(i + 1, j).equals(Tile.BLOCK)
+								&& !this.dungeon.get(i - 1, j).equals(Tile.FLOOR)
+								&& !this.dungeon.get(i + 1, j).equals(Tile.FLOOR)) {
+							this.dungeon.set(i, j, Tile.DOOR_VERT);
 						}
 					}
 					if (j - 1 >= 0 && j + 1 < this.dungeon.getCols()) {
-						if (!this.dungeon.get(i, j - 1).equals(Tile.BLOCK_GREY)
-								&& !this.dungeon.get(i, j + 1).equals(Tile.BLOCK_GREY)
-								&& !this.dungeon.get(i, j - 1).equals(Tile.FLOOR_GREY)
-								&& !this.dungeon.get(i, j + 1).equals(Tile.FLOOR_GREY)) {
-							this.dungeon.set(i, j, Tile.DEBUG);
+						if (!this.dungeon.get(i, j - 1).equals(Tile.BLOCK)
+								&& !this.dungeon.get(i, j + 1).equals(Tile.BLOCK)
+								&& !this.dungeon.get(i, j - 1).equals(Tile.FLOOR)
+								&& !this.dungeon.get(i, j + 1).equals(Tile.FLOOR)) {
+							this.dungeon.set(i, j, Tile.DOOR_HORZ);
 						}
 					}
 				}

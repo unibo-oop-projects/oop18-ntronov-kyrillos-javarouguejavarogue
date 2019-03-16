@@ -22,8 +22,8 @@ public class TileSet {
 	private Image tileset;
 	// Tileset size constants.
 	//IMPORTANT: Remember to update once th tileset size has been finalized.
-	private final int tilesetWidth = 64;
-	private final int tilesetHeight = 48;
+	private final int tilesetWidth = 80;
+	private final int tilesetHeight = 80;
 
 	/**
 	 * Loads a tileset.
