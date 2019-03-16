@@ -3,12 +3,9 @@ package javarogue.launcher;
 import javafx.application.Application;
 import javafx.stage.Stage;
 import javarogue.config.ConfigView;
-import javarogue.generation.DebugGeneration;
 import javarogue.generation.DungeonFactory;
 import javarogue.generation.DungeonFactoryImpl;
-import javarogue.tileengine.Tile;
 import javarogue.utility.Command;
-import javarogue.utility.Matrix;
 import javarogue.window.configwindow.ConfigWindowController;
 import javarogue.window.configwindow.ConfigWindowControllerImpl;
 import javarogue.window.configwindow.ConfigWindowModel;
@@ -84,10 +81,8 @@ public class Launcher extends Application {
 		// Finally, show the window.
 		gameView.open();
 		//TODO TMP Debug and testing implementaion
-				DebugGeneration gen = new DebugGeneration();
-				DungeonFactory dungeons = new DungeonFactoryImpl();
-				Matrix<Tile> matrix = dungeons.generateSewers();
-				gameView.drawMatrix(matrix);
+				DungeonFactory dungeons = new DungeonFactoryImpl();			
+				gameView.drawMatrix(dungeons.generateSewers());
 	}
 
 }
