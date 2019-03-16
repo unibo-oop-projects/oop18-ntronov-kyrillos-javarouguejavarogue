@@ -1,9 +1,11 @@
-package javarogue.generation.rooms.simplerooms;
+package javarogue.generation.rooms;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
+import java.util.Map.Entry;
 
 import javarogue.config.ConfigGame;
 import javarogue.generation.rooms.Room;
@@ -17,13 +19,16 @@ public class SimpleRoom implements Room {
 	private Position origin;
 	private int width;
 	private int height;
-	private Map<Position, Tile> tiles = new HashMap<>();
+	private Map<Position, Tile> tiles;
+	private List<Position> floor;
 
 	public SimpleRoom(Position origin) {
+		tiles = new HashMap<>();
 		this.origin = origin;
+		// Width and length always odd
 		while(this.width % 2 == 0 && this.height % 2 == 0) {
-			this.width = 4 + new Random().nextInt(7);
-			this.height = 4 + new Random().nextInt(7);
+			this.width = 4 + new Random().nextInt(5);
+			this.height = 4 + new Random().nextInt(5);
 		}
 	}
 
@@ -82,6 +87,12 @@ public class SimpleRoom implements Room {
 		this.origin = origin;
 	}
 	
+	@Override
+	public List<Position> getFloor() {
+		this.floor = this.mapFloor();
+		return this.floor;
+	}
+
 	private boolean checkCollision(Position pos) {
 		//Simply check if selected tile is empty on the map
 		if(this.map.get(pos.getX(), pos.getY()) != Tile.VOID) {
@@ -147,10 +158,15 @@ public class SimpleRoom implements Room {
 			this.tiles.put(posE, Tile.WALL_GREY_E);
 		}
 	}
-
-	@Override
-	public List<Position> getDoors() {
-		return null;
+	
+	private List<Position> mapFloor() {
+		List<Position> floorTiles = new ArrayList<>();
+		for (Entry<Position, Tile> e : this.tiles.entrySet()) {
+			if(e.getValue() == Tile.FLOOR_GREY) {
+				floorTiles.add(e.getKey());
+			}
+		}
+		return floorTiles;
 	}
 
 }

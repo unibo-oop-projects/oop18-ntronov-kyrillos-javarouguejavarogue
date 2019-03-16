@@ -102,7 +102,7 @@ public enum Tile {
 			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
 		}
 	},
-	DOOR {
+	BLOCK_GREY {
 		@Override
 		public Position getOrigin() {
 			int tilesetRow = 2;

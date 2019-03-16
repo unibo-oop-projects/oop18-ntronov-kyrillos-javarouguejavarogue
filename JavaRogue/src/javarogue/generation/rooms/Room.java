@@ -17,14 +17,15 @@ public interface Room {
 	public boolean canBeGenerated();
 
 	public void generate();
+	
+	public void setReferenceTileMap(Matrix<Tile> map);
+	
+	public void setOrigin(Position origin);
 		
 	public Map<Position, Tile> getTileCoordinates();
 	
 	public Map<Position, Tile> getObjectCoordinates();
 	
-	public List<Position> getDoors();
-	
-	public void setReferenceTileMap(Matrix<Tile> map);
-	
-	public void setOrigin(Position origin);
+	public List<Position> getFloor();
+		
 }

@@ -1,10 +1,11 @@
 package javarogue.generation.corridor;
 
-import java.util.HashSet;
+import java.util.HashMap;
 import java.util.LinkedList;
 import java.util.List;
-import java.util.Random;
-import java.util.Set;
+import java.util.Map;
+import java.util.Queue;
+import java.util.Stack;
 
 import javarogue.tileengine.Tile;
 import javarogue.utility.Matrix;
@@ -15,12 +16,13 @@ public class CorridorSimple implements Corridor {
 	private Matrix<Tile> map;
 	private Position origin;
 	private Position destination;
+	private List<Position> path;
 
 	public CorridorSimple() {
 
 	}
 
-	public CorridorSimple(Matrix<Tile> map, Position origin, Position destination) {
+	public CorridorSimple(Position origin, Position destination, Matrix<Tile> map) {
 		this.map = map;
 		this.origin = origin;
 		this.destination = destination;
@@ -43,153 +45,126 @@ public class CorridorSimple implements Corridor {
 
 	@Override
 	public void generate() {
-		// Select the start tile and the exit tile
-		Position start = this.findEntry(this.origin);
-		Position end = this.findEntry(this.destination);
-		// If the start or exit tile is blocked, abort corridor
-		if (start != null && end != null) {
-			List<Position> path = this.makePath(start, end);
-			this.draw(path);
-		}
-	}
-
-	private Position findEntry(Position location) {
-		// Simply check the 4 tiles around
-		if(!this.neighbors(location).isEmpty()) {
-			return this.neighbors(location).get(0);
-		} else {
-			return null;
-		}		
+		// Simply find the shortestPath between orig and dest and drawi it
+		this.path = this.makePath();
+		this.draw(path);
 	}
 
 	private void draw(List<Position> path) {
-		if(path != null) {
-			for(Position p : path) {
-				this.map.set(p.getX(), p.getY(), Tile.DEBUG);
-			}
+		// Simply iterate the path list and add floor tiles to the map accordingly
+		for(Position pos : path) {
+			this.map.set(pos.getX(), pos.getY(), Tile.FLOOR_GREY);
 		}
 	}
 	
-	/*
-	 * Djikstra
-	 */
-	private List<Position> makePath(Position start, Position end) {
-		// Init path
+	// BFS search the path. Ignore walls and other obstacles. 
+	private List<Position> makePath() {
+		// Init path list
 		List<Position> path = new LinkedList<>();
-		path.add(start);
-		// Make Vertex Set
-		Set<Position> vertexSet = new HashSet<>();
-		for(int i = 0; i < this.map.getRows(); i++) {
-			for(int j = 0; j < this.map.getRows(); j++) {
-				vertexSet.add(new Position(i, j));
-			}
-		}
-		// Set pointer
-		Position pointer = start;
-		// For each vertex
-		while(!vertexSet.isEmpty() && !path.contains(end)) {
-			Position u = this.minDist(pointer, end);
-			while(u == null) {
-				u = this.minDist(pointer, end);
-				if(u == null) {
-					System.out.println("Bounce!" + this.neighbors(pointer));
-					u = this.bounce(pointer);
+		// Make an adjacency list
+		Map<Position, List<Position>> adjacency = this.makeAdjacencyList();
+		// Mark all the verteces as not visited
+		Map<Position, Boolean> visited = this.initVisitedMap();
+		// Create a queue for BFS
+		Queue<Position> queue = new LinkedList<>();
+		// Create a path stack
+		Stack<Position> pathStack = new Stack<>();
+		// Enqueue the initial node
+		queue.add(origin);
+		// Add the initial node to the path stack
+		pathStack.add(origin);
+		// Mark the inital node as visited
+		visited.put(origin, true);
+		// While queue has elements
+		while(!queue.isEmpty()) {
+			// Dequeue a node
+			Position current = queue.poll();
+			// Get all adjacent nodes of current
+			List<Position> adj = adjacency.get(current);
+            // Iterate over adjacent nodes
+			for(Position pos : adj) {
+				// If pos hasn't been visited
+				if(!visited.get(pos)) {
+					// Enqueue
+					queue.add(pos);
+					// Mark as visited
+					visited.put(pos, true);
+					// Add to stack
+					pathStack.add(pos);
+					// TODO make termination better
+					if(current.equals(destination)) {
+						break;
+					}
 				}
 			}
-			vertexSet.remove(u);
-			path.add(u);
-			pointer = u;
+			
 		}
-		
-		// Finally, return
+		// BFS complete, now we find the path
+		// Set current to destination
+		Position candidate;
+		Position current = destination;
+		// Add destination to the pathStack
+		path.add(destination);
+		// Iterate over pathStack
+		while(!pathStack.isEmpty()) {
+			candidate = pathStack.pop();
+			// If candidate is a neighbor
+			if(this.isNeighbor(current, candidate, adjacency)) {
+				// Add it to the path
+				path.add(candidate);
+				// Update current
+				current = candidate;
+				// Is path over?
+				if(candidate.equals(origin)) {
+					return path;
+				}
+			}
+		}
+		// Finally, return path
 		return path;
 	}
 	
-	// Checks adjacent nodes, chooses the closest non-wall or floor
-	private Position minDist(Position current, Position destination) {
-		int offsetRows = current.getX() - destination.getX();
-		int offsetCols = current.getY() - destination.getY();
-		int directionRand = new Random().nextInt(2);
-		Direction dir = null;
-		// If offsetRows < 0 then direction is Down
-		if(directionRand == 0) {
-			if (offsetRows <= 0) {
-				dir = Direction.DOWN;
-			} else {
-				dir = Direction.UP;
-			}
-		} else
-		// If offserCols < 0 then direction is Left
-		if (directionRand == 1) {
-			if (offsetCols <= 0) {
-				dir = Direction.LEFT;
-			} else {
-				dir = Direction.RIGHT;
-			}
-		}
-		return this.getNeighbor(current, dir);
-	}
-	
-	private List<Position> neighbors(Position current){
-		int i = current.getX();
-		int j = current.getY();
-		List<Position> neighbors = new LinkedList<>();
-		// Check up
-		if(i - 1 >= 0) {
-			if(this.map.get(i - 1, j) == Tile.VOID || this.map.get(i - 1, j) == Tile.DEBUG) {
-				neighbors.add(new Position(i - 1, j));
+	private Map<Position, List<Position>> makeAdjacencyList(){
+		Map<Position, List<Position>> adjacency = new HashMap<>();
+		for(int i = 0; i < this.map.getRows(); i++) {
+			for(int j = 0; j < this.map.getCols(); j++) {
+				// Init entry
+				Position current = new Position(i, j);
+				adjacency.put(current, new LinkedList<>());
+				// Check neighbors one by one:
+				//Up
+				if(i - 1 >= 0) {
+					adjacency.get(current).add(new Position(i - 1, j));
+				}
+				//Down
+				if (i + 1 < this.map.getRows()) {
+					adjacency.get(current).add(new Position(i + 1, j));
+				}
+				// Left
+				if (j - 1 >= 0) {
+					adjacency.get(current).add(new Position(i, j - 1));
+				}
+				// Right
+				if (j + 1 < this.map.getCols()) {
+					adjacency.get(current).add(new Position(i, j + 1));
+				}
 			}
 		}
-		// Check down
-		if(i + 1 < this.map.getRows()) {
-			if(this.map.get(i + 1, j) == Tile.VOID || this.map.get(i + 1, j) == Tile.DEBUG) {
-				neighbors.add(new Position(i + 1, j));
-			}
-		}
-		// Check left
-		if(j - 1 >= 0) {
-			if(this.map.get(i, j - 1) == Tile.VOID || this.map.get(i, j - 1) == Tile.DEBUG) {
-				neighbors.add(new Position(i, j - 1));
-			}
-		}
-		// Check right
-		if(j + 1 < this.map.getCols()) {
-			if(this.map.get(i, j + 1) == Tile.VOID || this.map.get(i, j + 1) == Tile.DEBUG) {
-				neighbors.add(new Position(i, j + 1));
-			}
-		}
-		return neighbors;
-	}
-	
-	private Position getNeighbor(Position current, Direction dir) {
-		int i = current.getX();
-		int j = current.getY();
-		Position pos;
-		switch(dir) {
-		case UP: pos = new Position(i - 1, j);
-		case DOWN: pos = new Position(i + 1, j);
-		case LEFT: pos = new Position(i, j + 1);
-		case RIGHT: pos = new Position(i, j - 1);
-		default: pos = null;
-		}
-		if(this.neighbors(current).contains(pos)) {
-			return pos;
-		} else {
-			return null;
-		}
-	}
-	
-	//Bouces if shortest path is blocked
-	private Position bounce(Position pointer) {
-		return this.neighbors(pointer).get(new Random().nextInt(this.neighbors(pointer).size()));
+		return adjacency;
 	}
 
-	
-	private enum Direction {
-		UP,
-		DOWN,
-		LEFT,
-		RIGHT;
+	private Map<Position, Boolean> initVisitedMap() {
+		Map<Position, Boolean> visited = new HashMap<>();
+		// Simply iterate all the node
+		for (int i = 0; i < this.map.getRows(); i++) {
+			for (int j = 0; j < this.map.getCols(); j++) {
+				visited.put(new Position(i, j), false);
+			}
+		}
+		return visited;
 	}
-
+	
+	private boolean isNeighbor(Position posA, Position posB, Map<Position, List<Position>> adjacency) {
+		return adjacency.get(posA).contains(posB);
+	}
 }

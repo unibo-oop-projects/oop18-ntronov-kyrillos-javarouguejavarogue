@@ -64,7 +64,7 @@ public class Launcher extends Application {
 				// TODO Add tilesize to config
 				ConfigWindowView view = (ConfigWindowView) data;
 				view.close();
-				new ConfigView(configModel.getResolution(), 16, 1.25);
+				new ConfigView(configModel.getResolution(), 16, 1.75);
 				// Launch the Game Window in a new Stage.
 				Stage gameStage = new Stage();
 				launchGame(gameStage);

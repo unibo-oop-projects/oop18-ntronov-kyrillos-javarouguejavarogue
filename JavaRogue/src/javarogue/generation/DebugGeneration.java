@@ -20,7 +20,7 @@ public class DebugGeneration {
 				switch(k) {
 				case 0: matrix.set(i, j, Tile.DEBUG);
 					break;
-				case 1: matrix.set(i, j, Tile.DOOR);
+				case 1: matrix.set(i, j, Tile.BLOCK_GREY);
 					break;
 				case 2: matrix.set(i, j, Tile.VOID);
 					break;
