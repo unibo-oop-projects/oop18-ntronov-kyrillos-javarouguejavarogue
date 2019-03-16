@@ -161,6 +161,16 @@ public enum Tile {
 			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
 		}
 		
+	},
+	WATER{
+
+		@Override
+		public Position getOrigin() {
+			int tilesetRow = 3;
+			int tilesetColumn = 0;
+			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
+		}
+		
 	};
 
 	/**
