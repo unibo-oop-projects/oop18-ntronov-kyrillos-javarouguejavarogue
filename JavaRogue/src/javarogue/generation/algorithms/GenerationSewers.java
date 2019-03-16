@@ -155,33 +155,42 @@ public class GenerationSewers implements GenerationAlgorithm {
 			for (int j = 0; j < this.dungeon.getCols(); j++) {
 				// If a tile is a floor, check if N + S or W + E is a door
 				if (this.dungeon.get(i, j).equals(Tile.FLOOR)) {
-					if (i - 1 >= 0 && i + 1 < this.dungeon.getRows()) {
-						if (!this.dungeon.get(i - 1, j).equals(Tile.BLOCK)
-								&& !this.dungeon.get(i + 1, j).equals(Tile.BLOCK)
-								&& !this.dungeon.get(i - 1, j).equals(Tile.FLOOR)
-								&& !this.dungeon.get(i + 1, j).equals(Tile.FLOOR)
-								&& !this.dungeon.get(i - 1, j).equals(Tile.WATER)
-								&& !this.dungeon.get(i + 1, j).equals(Tile.WATER)) {
-							this.dungeon.set(i, j, Tile.DOOR_VERT);
+					boolean adjDoor = false;
+					for (Position p : this.getNeighbors(new Position(i, j))) {
+						if (this.dungeon.get(p.getX(), p.getY()).equals(Tile.DOOR_HORZ)
+								|| this.dungeon.get(p.getX(), p.getY()).equals(Tile.DOOR_HORZ)) {
+							adjDoor = true;
 						}
 					}
-					if (j - 1 >= 0 && j + 1 < this.dungeon.getCols()) {
-						if (!this.dungeon.get(i, j - 1).equals(Tile.BLOCK)
-								&& !this.dungeon.get(i, j + 1).equals(Tile.BLOCK)
-								&& !this.dungeon.get(i, j - 1).equals(Tile.FLOOR)
-								&& !this.dungeon.get(i, j + 1).equals(Tile.FLOOR)
-								&& !this.dungeon.get(i, j - 1).equals(Tile.WATER)
-								&& !this.dungeon.get(i, j + 1).equals(Tile.WATER)) {
-							this.dungeon.set(i, j, Tile.DOOR_HORZ);
+					if (!adjDoor) {
+						if (i - 1 >= 0 && i + 1 < this.dungeon.getRows()) {
+							if (!this.dungeon.get(i - 1, j).equals(Tile.BLOCK)
+									&& !this.dungeon.get(i + 1, j).equals(Tile.BLOCK)
+									&& !this.dungeon.get(i - 1, j).equals(Tile.FLOOR)
+									&& !this.dungeon.get(i + 1, j).equals(Tile.FLOOR)
+									&& !this.dungeon.get(i - 1, j).equals(Tile.WATER)
+									&& !this.dungeon.get(i + 1, j).equals(Tile.WATER)) {
+								this.dungeon.set(i, j, Tile.DOOR_VERT);
+							}
+						}
+						if (j - 1 >= 0 && j + 1 < this.dungeon.getCols()) {
+							if (!this.dungeon.get(i, j - 1).equals(Tile.BLOCK)
+									&& !this.dungeon.get(i, j + 1).equals(Tile.BLOCK)
+									&& !this.dungeon.get(i, j - 1).equals(Tile.FLOOR)
+									&& !this.dungeon.get(i, j + 1).equals(Tile.FLOOR)
+									&& !this.dungeon.get(i, j - 1).equals(Tile.WATER)
+									&& !this.dungeon.get(i, j + 1).equals(Tile.WATER)) {
+								this.dungeon.set(i, j, Tile.DOOR_HORZ);
+							}
 						}
 					}
 				}
 			}
 		}
 	}
-	
+
 	private void makeFeatures() {
-		//Roll for feature, 50% nothing, 50% pool, 25% canal
+		// Roll for feature, 50% nothing, 50% pool, 25% canal
 		int roll = new Random().nextInt(100);
 		if (roll < 25) {
 			this.makeCanals();

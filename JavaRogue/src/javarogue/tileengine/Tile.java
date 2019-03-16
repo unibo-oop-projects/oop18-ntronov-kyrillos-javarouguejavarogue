@@ -167,7 +167,7 @@ public enum Tile {
 		@Override
 		public Position getOrigin() {
 			int tilesetRow = 3;
-			int tilesetColumn = 0;
+			int tilesetColumn = 1;
 			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
 		}
 		
