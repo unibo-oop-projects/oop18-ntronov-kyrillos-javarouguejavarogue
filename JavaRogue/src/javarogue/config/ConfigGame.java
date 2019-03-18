@@ -2,6 +2,6 @@ package javarogue.config;
 
 public class ConfigGame {
 
-	public static int levelSize = 30;
+	public static int levelSize = 40;
 	
 }

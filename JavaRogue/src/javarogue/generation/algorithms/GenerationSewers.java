@@ -11,6 +11,10 @@ import javarogue.generation.corridor.Corridor;
 import javarogue.generation.corridor.CorridorSimple;
 import javarogue.generation.rooms.Room;
 import javarogue.generation.rooms.SimpleRoom;
+import javarogue.generation.rooms.SimpleRoomAngelFountain;
+import javarogue.generation.rooms.SimpleRoomRatNest;
+import javarogue.generation.rooms.SimpleRoomSlime;
+import javarogue.generation.rooms.SimpleRoomThievesDen;
 import javarogue.tileengine.Tile;
 import javarogue.utility.Matrix;
 import javarogue.utility.Position;
@@ -18,11 +22,17 @@ import javarogue.utility.Position;
 public class GenerationSewers implements GenerationAlgorithm {
 
 	private Matrix<Tile> dungeon;
+	private Matrix<Tile> objects;
 	private List<Room> rooms = new LinkedList<>();
 	private final int MIN_ROOMS = 10;
+	
+	private boolean hasThievesDen = false;
+	private boolean hasAngelFountain = false;
+	private int ratNestCount = 0;
+	private int slimeRoomCount = 0;
 
 	@Override
-	public Matrix<Tile> generate() {
+	public Matrix<Tile> generateTiles() {
 		// Create the level.
 		dungeon = new Matrix<Tile>(ConfigGame.levelSize, ConfigGame.levelSize);
 		// Prepare for generation
@@ -34,13 +44,34 @@ public class GenerationSewers implements GenerationAlgorithm {
 		// Connect all the rooms with corridors
 		this.connectRooms();
 		// Add missing walls
-		this.wallUp();
-		// Make doors
-		this.makeDoors();
-		// Place stairs
-		this.makeStairs();
+		this.makeWalls();
+		// Repalce some tiles for random alts
+		this.makeAltTiles();
 		// Finally, return.
 		return dungeon;
+	}
+	
+	@Override
+	public Matrix<Tile> generateObjects(){
+		// Create the objects layer
+		objects = new Matrix<Tile>(ConfigGame.levelSize, ConfigGame.levelSize);
+		// Prepare for overlaying
+		objects.fill(Tile.ALPHA);
+		// Generate room objects
+		this.makeObjects();
+		// Make doors
+		this.makeDoors();
+		// Place Traps
+		//this.makeTraps();
+		// Place loot
+		this.makeLoot();
+		// Replace some objects for random objects
+		this.makeAltObjects();
+		// Place stairs
+		this.makeStairs();
+		// Place monsters
+		//this.makeMonsters();
+		return this.objects;
 	}
 
 	// TODO implement a failsafe
@@ -64,9 +95,46 @@ public class GenerationSewers implements GenerationAlgorithm {
 	
 	private Room randomSewerRoom(Position origin) {
 		// Selects a room type
-		// 100% room
-		//int roll = 1 + new Random().nextInt(100);
-		return new SimpleRoom(origin);
+		// 50% empty room
+		// 10% RatNest
+		// 10% ThivesDen
+		// 10% SlimeRoom
+		// 10& Angelfountain
+		int roll = new Random().nextInt(100);
+		SimpleRoom room = new SimpleRoom(origin);
+		if(roll < 50) {
+			return room;
+		} else if(roll < 60) {
+			if(this.ratNestCount < 2) {
+				this.ratNestCount++;
+				return new SimpleRoomRatNest(room);				
+			} else {
+				return room;
+			}			
+		} else if(roll < 70) {
+			if(!this.hasThievesDen) {
+				this.hasThievesDen = true;
+				return new SimpleRoomThievesDen(room);				
+			} else {
+				return room;
+			}			
+		} else if(roll < 80) {
+			if(this.slimeRoomCount < 2) {
+				this.slimeRoomCount++;
+				return new SimpleRoomSlime(room);				
+			} else {
+				return room;
+			}	
+		} else if(roll < 90) {
+			if(!this.hasAngelFountain) {
+				this.hasAngelFountain = true;
+				return new SimpleRoomAngelFountain(room);
+			} else {
+				return room;
+			}
+		} else {
+			return room;
+		}
 	}
 	
 	private void draw(Map<Position, Tile> tiles) {
@@ -91,7 +159,7 @@ public class GenerationSewers implements GenerationAlgorithm {
 		return room.getFloor().get(new Random().nextInt(room.getFloor().size()));
 	}
 	
-	private void wallUp() {
+	private void makeWalls() {
 		// Iterate over matrix
 		for(int i = 0; i < this.dungeon.getRows(); i++) {
 			for(int j = 0; j < this.dungeon.getCols(); j++) {
@@ -170,7 +238,7 @@ public class GenerationSewers implements GenerationAlgorithm {
 									&& !this.dungeon.get(i + 1, j).equals(Tile.FLOOR)
 									&& !this.dungeon.get(i - 1, j).equals(Tile.WATER)
 									&& !this.dungeon.get(i + 1, j).equals(Tile.WATER)) {
-								this.dungeon.set(i, j, Tile.DOOR_VERT);
+								this.objects.set(i, j, Tile.DOOR_VERT);
 							}
 						}
 						if (j - 1 >= 0 && j + 1 < this.dungeon.getCols()) {
@@ -180,7 +248,7 @@ public class GenerationSewers implements GenerationAlgorithm {
 									&& !this.dungeon.get(i, j + 1).equals(Tile.FLOOR)
 									&& !this.dungeon.get(i, j - 1).equals(Tile.WATER)
 									&& !this.dungeon.get(i, j + 1).equals(Tile.WATER)) {
-								this.dungeon.set(i, j, Tile.DOOR_HORZ);
+								this.objects.set(i, j, Tile.DOOR_HORZ);
 							}
 						}
 					}
@@ -253,7 +321,43 @@ public class GenerationSewers implements GenerationAlgorithm {
 			}
 		}
 	}
-	
+
+	private void makeAltTiles() {
+		// Random tile replacement
+		// Roll for whole floor
+		int floorRoll = new Random().nextInt(100);
+		Tile floor = Tile.FLOOR;
+		if(floorRoll < 20) {
+			floor = Tile.FLOOR_ALT_1;
+		} else if(floorRoll < 25) {
+			floor = Tile.FLOOR_ALT_2;
+		}
+		for (int i = 0; i < this.dungeon.getRows(); i++) {
+			for (int j = 0; j < this.dungeon.getCols(); j++) {
+				Tile t = this.dungeon.get(i, j);
+				if (t == Tile.BLOCK) {
+					// Blocks
+					int roll = new Random().nextInt(100);
+					if (roll < 15) {
+						this.dungeon.set(i, j, Tile.BLOCK_ALT);
+					}
+				} else if (t == Tile.WATER) {
+					// Water
+					int roll = new Random().nextInt(100);
+					if (roll < 1) {
+						this.dungeon.set(i, j, Tile.WATER_ALT_1);
+					} else if (roll < 4) {
+						this.dungeon.set(i, j, Tile.WATER_ALT_2);
+					} else if (roll < 10) {
+						this.dungeon.set(i, j, Tile.WATER_ALT_3);
+					}
+				} else if ( floor != Tile.FLOOR && t == Tile.FLOOR) {
+					this.dungeon.set(i, j, floor);
+				}
+			}
+		}
+	}
+
 	private void makeStairs() {
 		// Simply, find two room points and place stairs
 		Room randomA = this.rooms.get(new Random().nextInt(this.rooms.size()));
@@ -266,8 +370,53 @@ public class GenerationSewers implements GenerationAlgorithm {
 		Position entrance = randomA.getFloor().get(new Random().nextInt(randomA.getFloor().size()));
 		Position exit = randomB.getFloor().get(new Random().nextInt(randomB.getFloor().size()));
 		// Draw
-		this.dungeon.set(entrance.getX(), entrance.getY(), Tile.STAIRS_UP);
-		this.dungeon.set(exit.getX(), exit.getY(), Tile.STAIRS_DOWN);
+		this.objects.set(entrance.getX(), entrance.getY(), Tile.STAIRS_UP);
+		this.objects.set(exit.getX(), exit.getY(), Tile.STAIRS_DOWN);
 		
+	}
+	
+	private void makeObjects() {
+		for(Room r : this.rooms) {
+			if(r.getObjectCoordinates() != null) {
+				for(Entry<Position, Tile> e : r.getObjectCoordinates().entrySet()) {
+					this.objects.set(e.getKey().getX(), e.getKey().getY(), e.getValue());
+				}
+			}
+		}
+	}
+
+	private void makeTraps() {
+
+	}
+	
+	private void makeLoot() {
+		// 3 to 5 loot
+		for(int i = 0; i < 3 + new Random().nextInt(2); i++) {
+			// Random room
+			Room rand = this.rooms.get(new Random().nextInt(this.rooms.size()));
+			// Random pos
+			Position pos = this.getRandomPoint(rand);
+			// Place it
+			this.objects.set(pos.getX(), pos.getY() , Tile.CHEST);
+		}
+	}
+
+	private void makeAltObjects() {
+		// Doors
+		for (int i = 0; i < this.objects.getRows(); i++) {
+			for (int j = 0; j < this.objects.getCols(); j++) {
+				if(this.objects.get(i, j) == Tile.DOOR_HORZ) {
+					int roll = new Random().nextInt(100);
+					if(roll < 10) {
+						this.objects.set(i, j, Tile.DOOR_HORZ_ALT);
+					}
+				} else if(this.objects.get(i, j) == Tile.DOOR_VERT) {
+					int roll = new Random().nextInt(100);
+					if(roll < 15) {
+						this.objects.set(i, j, Tile.DOOR_VERT_ALT);
+					}
+				}
+			}
+		}
 	}
 }

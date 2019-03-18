@@ -14,6 +14,8 @@ import javarogue.utility.Matrix;
  */
 public interface DungeonFactory {
 
-	public Matrix<Tile> generateSewers();
+	public Matrix<Tile> generateSewersTiles();
+	
+	public Matrix<Tile> generateSewersObjects();
 	
 }

@@ -5,6 +5,8 @@ import javarogue.utility.Matrix;
 
 public interface GenerationAlgorithm {
 
-	public Matrix<Tile> generate();
+	public Matrix<Tile> generateTiles();
+	
+	public Matrix<Tile> generateObjects();
 	
 }

@@ -61,7 +61,7 @@ public class Launcher extends Application {
 				// TODO Add tilesize to config
 				ConfigWindowView view = (ConfigWindowView) data;
 				view.close();
-				new ConfigView(configModel.getResolution(), 16, 1.75);
+				new ConfigView(configModel.getResolution(), 16, 1.5);
 				// Launch the Game Window in a new Stage.
 				Stage gameStage = new Stage();
 				launchGame(gameStage);
@@ -82,7 +82,8 @@ public class Launcher extends Application {
 		gameView.open();
 		//TODO TMP Debug and testing implementaion
 				DungeonFactory dungeons = new DungeonFactoryImpl();			
-				gameView.drawMatrix(dungeons.generateSewers());
+				gameView.drawMatrix(dungeons.generateSewersTiles());
+				gameView.drawMatrix(dungeons.generateSewersObjects());
 	}
 
 }

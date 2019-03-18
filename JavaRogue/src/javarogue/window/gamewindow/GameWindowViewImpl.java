@@ -57,7 +57,8 @@ public class GameWindowViewImpl implements GameWindowView {
 		//TODO DBG FUNCTION
 		DungeonFactory gen = new DungeonFactoryImpl();
 		scene.setOnKeyPressed(e ->{
-			this.drawMatrix(gen.generateSewers());
+			this.drawMatrix(gen.generateSewersTiles());
+			this.drawMatrix(gen.generateSewersObjects());
 		});
 		return scene;
 	}

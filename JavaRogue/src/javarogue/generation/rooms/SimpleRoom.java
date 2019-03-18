@@ -25,8 +25,8 @@ public class SimpleRoom implements Room {
 	public SimpleRoom(Position origin) {
 		tiles = new HashMap<>();
 		this.origin = origin;
-		this.width = 4 + new Random().nextInt(5);
-		this.height = 4 + new Random().nextInt(5);
+		this.width = 6 + new Random().nextInt(3);
+		this.height = 6 + new Random().nextInt(3);
 	}
 
 	@Override
