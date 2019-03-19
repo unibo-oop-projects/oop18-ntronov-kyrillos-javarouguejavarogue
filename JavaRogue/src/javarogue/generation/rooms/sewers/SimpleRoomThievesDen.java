@@ -1,20 +1,22 @@
-package javarogue.generation.rooms;
+package javarogue.generation.rooms.sewers;
 
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
 
+import javarogue.generation.rooms.Room;
+import javarogue.generation.rooms.SimpleRoom;
 import javarogue.tileengine.Tile;
 import javarogue.utility.Matrix;
 import javarogue.utility.Position;
 
-public class SimpleRoomSlime implements Room {
-
+public class SimpleRoomThievesDen implements Room {
+	
 	private SimpleRoom base;
 	private Map<Position, Tile> objects;
 	
-	public SimpleRoomSlime(SimpleRoom base) {
+	public SimpleRoomThievesDen(SimpleRoom base) {
 		this.objects = new HashMap<>();
 		this.base = base;
 	}
@@ -27,18 +29,17 @@ public class SimpleRoomSlime implements Room {
 	@Override
 	public void generate() {
 		this.base.generate();
-		// Add 2 - 6 slimes and fill the floor with slime residue
-		int slimes = 2 + new Random().nextInt(4);
+		// Add 3 - 6 thieves and 2 - 3
+		int thieves = 3 + new Random().nextInt(3);
+		int chests = 2 + new Random().nextInt(1);
 		// Select random floor and place
-		for(Position p : this.getFloor()) {
-			int roll = new Random().nextInt(3);
-			if(roll == 0) {
-				this.objects.put(p, Tile.OBJECT_2);
-			}		
-		}		
-		for (int i = 0; i < slimes; i++) {
+		for (int i = 0; i < thieves; i++) {
 			Position random = this.getFloor().get(new Random().nextInt(this.getFloor().size()));
-			this.objects.put(random, Tile.ENEMY_1);
+			this.objects.put(random, Tile.ENEMY_3);
+		}
+		for (int i = 0; i < chests; i++) {
+			Position random = this.getFloor().get(new Random().nextInt(this.getFloor().size()));
+			this.objects.put(random, Tile.CHEST);
 		}
 	}
 
@@ -66,5 +67,6 @@ public class SimpleRoomSlime implements Room {
 	public List<Position> getFloor() {
 		return this.base.getFloor();
 	}
+	
 	
 }

@@ -1,4 +1,4 @@
-package javarogue.generation.rooms;
+package javarogue.generation.rooms.sewers;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -6,6 +6,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Random;
 
+import javarogue.generation.rooms.Room;
+import javarogue.generation.rooms.SimpleRoom;
 import javarogue.tileengine.Tile;
 import javarogue.utility.Matrix;
 import javarogue.utility.Position;

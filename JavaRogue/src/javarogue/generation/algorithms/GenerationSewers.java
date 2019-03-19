@@ -11,10 +11,11 @@ import javarogue.generation.corridor.Corridor;
 import javarogue.generation.corridor.CorridorSimple;
 import javarogue.generation.rooms.Room;
 import javarogue.generation.rooms.SimpleRoom;
-import javarogue.generation.rooms.SimpleRoomAngelFountain;
-import javarogue.generation.rooms.SimpleRoomRatNest;
-import javarogue.generation.rooms.SimpleRoomSlime;
-import javarogue.generation.rooms.SimpleRoomThievesDen;
+import javarogue.generation.rooms.sewers.SimpleRoomAngelFountain;
+import javarogue.generation.rooms.sewers.SimpleRoomCages;
+import javarogue.generation.rooms.sewers.SimpleRoomRatNest;
+import javarogue.generation.rooms.sewers.SimpleRoomSlime;
+import javarogue.generation.rooms.sewers.SimpleRoomThievesDen;
 import javarogue.tileengine.Tile;
 import javarogue.utility.Matrix;
 import javarogue.utility.Position;
@@ -57,20 +58,20 @@ public class GenerationSewers implements GenerationAlgorithm {
 		objects = new Matrix<Tile>(ConfigGame.levelSize, ConfigGame.levelSize);
 		// Prepare for overlaying
 		objects.fill(Tile.ALPHA);
-		// Generate room objects
-		this.makeObjects();
 		// Make doors
 		this.makeDoors();
 		// Place Traps
-		//this.makeTraps();
+		this.makeTraps();
 		// Place loot
 		this.makeLoot();
+		// Generate room objects
+		this.makeObjects();
 		// Replace some objects for random objects
 		this.makeAltObjects();
 		// Place stairs
 		this.makeStairs();
 		// Place monsters
-		//this.makeMonsters();
+		this.makeMonsters();
 		return this.objects;
 	}
 
@@ -97,10 +98,11 @@ public class GenerationSewers implements GenerationAlgorithm {
 		// Selects a room type
 		// 50% empty room
 		// 10% RatNest
-		// 10% ThivesDen
+		// 5% ThievesDen
 		// 10% SlimeRoom
-		// 10& Angelfountain
-		int roll = new Random().nextInt(100);
+		// 5% Angelfountain
+		// 10% Cages
+		int roll = new Random().nextInt(99);
 		SimpleRoom room = new SimpleRoom(origin);
 		if(roll < 50) {
 			return room;
@@ -111,27 +113,29 @@ public class GenerationSewers implements GenerationAlgorithm {
 			} else {
 				return room;
 			}			
-		} else if(roll < 70) {
+		} else if(roll < 65) {
 			if(!this.hasThievesDen) {
 				this.hasThievesDen = true;
 				return new SimpleRoomThievesDen(room);				
 			} else {
 				return room;
 			}			
-		} else if(roll < 80) {
+		} else if(roll < 75) {
 			if(this.slimeRoomCount < 2) {
 				this.slimeRoomCount++;
 				return new SimpleRoomSlime(room);				
 			} else {
 				return room;
 			}	
-		} else if(roll < 90) {
+		} else if(roll < 85) {
 			if(!this.hasAngelFountain) {
 				this.hasAngelFountain = true;
 				return new SimpleRoomAngelFountain(room);
 			} else {
 				return room;
 			}
+		} else if (roll < 90) {
+			return new SimpleRoomCages(room);
 		} else {
 			return room;
 		}
@@ -362,7 +366,10 @@ public class GenerationSewers implements GenerationAlgorithm {
 		// Simply, find two room points and place stairs
 		Room randomA = this.rooms.get(new Random().nextInt(this.rooms.size()));
 		Room randomB = this.rooms.get(new Random().nextInt(this.rooms.size()));
-		// Make sure they are not the same room
+		// Make sure they are not the same room and start room is empty
+		while(randomA.getObjectCoordinates() != null) {
+			randomA = this.rooms.get(new Random().nextInt(this.rooms.size()));
+		}
 		while(randomA.equals(randomB)) {
 			randomB = this.rooms.get(new Random().nextInt(this.rooms.size()));
 		}
@@ -378,26 +385,90 @@ public class GenerationSewers implements GenerationAlgorithm {
 	private void makeObjects() {
 		for(Room r : this.rooms) {
 			if(r.getObjectCoordinates() != null) {
+				// Special rooms
 				for(Entry<Position, Tile> e : r.getObjectCoordinates().entrySet()) {
 					this.objects.set(e.getKey().getX(), e.getKey().getY(), e.getValue());
 				}
+			} else {
+				// Empty rooms
+				Room randRoom = this.rooms.get(new Random().nextInt(this.rooms.size()));
+				Position randPos = randRoom.getFloor().get(new Random().nextInt(randRoom.getFloor().size()));
+				while(this.objects.get(randPos.getX(), randPos.getY()) != Tile.ALPHA) {
+					randPos = randRoom.getFloor().get(new Random().nextInt(randRoom.getFloor().size()));
+				}
+				// Random:
+				// Shrine	10%
+				// Fountain	10%
+				// Nothing 80%
+				int roll = new Random().nextInt(100);
+				if(roll < 10) {
+					this.objects.set(randPos.getX(), randPos.getY(), Tile.SHRINE);
+				} else if(roll < 20) {
+					this.objects.set(randPos.getX(), randPos.getY(), Tile.FOUNTAIN);
+				}		
 			}
 		}
 	}
 
 	private void makeTraps() {
-
+		for (int i = 0; i < this.dungeon.getRows(); i++) {
+			for (int j = 0; j < this.dungeon.getCols(); j++) {
+				if (this.dungeon.get(i, j) == Tile.FLOOR || this.dungeon.get(i, j) == Tile.FLOOR_ALT_1
+						|| this.dungeon.get(i, j) == Tile.FLOOR_ALT_2 && this.objects.get(i, j) == Tile.ALPHA) {
+					int roll = new Random().nextInt(100);
+					if (roll < 3) {
+						this.objects.set(i, j, Tile.TRAP);
+					}
+				}
+			}
+		}
 	}
 	
 	private void makeLoot() {
 		// 3 to 5 loot
-		for(int i = 0; i < 3 + new Random().nextInt(2); i++) {
+		for(int i = 0; i < 4 + new Random().nextInt(2); i++) {
 			// Random room
 			Room rand = this.rooms.get(new Random().nextInt(this.rooms.size()));
 			// Random pos
 			Position pos = this.getRandomPoint(rand);
 			// Place it
 			this.objects.set(pos.getX(), pos.getY() , Tile.CHEST);
+		}
+	}
+	
+	private void makeMonsters() {
+		for (int i = 0; i < this.dungeon.getRows(); i++) {
+			for (int j = 0; j < this.dungeon.getCols(); j++) {
+				if (this.dungeon.get(i, j) == Tile.FLOOR || this.dungeon.get(i, j) == Tile.FLOOR_ALT_1
+						|| this.dungeon.get(i, j) == Tile.FLOOR_ALT_2 && this.objects.get(i, j) == Tile.ALPHA) {
+					int roll= new Random().nextInt(100);
+					if(roll < 4) {
+						roll = new Random().nextInt(99);
+						// Roll for monster:
+						// Slime		35%
+						// Rat			35%
+						// Thief		4%
+						// Goblin		24%
+						// Trash Golem	2%
+						if (roll < 35) {
+							// Slime
+							this.objects.set(i, j, Tile.ENEMY_1);
+						} else if (roll < 70) {
+							// Rat
+							this.objects.set(i, j, Tile.ENEMY_2);
+						} else if (roll < 74) {
+							// Thief
+							this.objects.set(i, j, Tile.ENEMY_3);
+						} else if (roll < 98) {
+							// Goblin
+							this.objects.set(i, j, Tile.ENEMY_4);
+						} else {
+							// Trash Golem
+							this.objects.set(i, j, Tile.ENEMY_5);
+						}
+					}				
+				}
+			}
 		}
 	}
 

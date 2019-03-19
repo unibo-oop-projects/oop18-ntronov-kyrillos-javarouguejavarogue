@@ -1,20 +1,21 @@
-package javarogue.generation.rooms;
+package javarogue.generation.rooms.sewers;
 
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
 
+import javarogue.generation.rooms.Room;
+import javarogue.generation.rooms.SimpleRoom;
 import javarogue.tileengine.Tile;
 import javarogue.utility.Matrix;
 import javarogue.utility.Position;
 
-public class SimpleRoomRatNest implements Room {
-
+public class SimpleRoomCages implements Room {
 	private SimpleRoom base;
 	private Map<Position, Tile> objects;
 	
-	public SimpleRoomRatNest(SimpleRoom base) {
+	public SimpleRoomCages(SimpleRoom base) {
 		this.objects = new HashMap<>();
 		this.base = base;
 	}
@@ -27,18 +28,13 @@ public class SimpleRoomRatNest implements Room {
 	@Override
 	public void generate() {
 		this.base.generate();
-		// Add 2 - 3 rat nests and 2- 4 rats
-		int nests = 2 + new Random().nextInt(1);
-		int rats = 2 + new Random().nextInt(2);
 		// Select random floor and place
-		for (int i = 0; i < nests; i++) {
-			Position random = this.getFloor().get(new Random().nextInt(this.getFloor().size()));
-			this.objects.put(random, Tile.OBJECT_1);
-		}
-		for (int i = 0; i < rats; i++) {
-			Position random = this.getFloor().get(new Random().nextInt(this.getFloor().size()));
-			this.objects.put(random, Tile.ENEMY_2);
-		}
+		for(Position p : this.getFloor()) {
+			int roll = new Random().nextInt(3);
+			if(roll == 0) {
+				this.objects.put(p, Tile.OBJECT_3);
+			}		
+		}		
 	}
 
 	@Override
@@ -65,7 +61,4 @@ public class SimpleRoomRatNest implements Room {
 	public List<Position> getFloor() {
 		return this.base.getFloor();
 	}
-	
-	
-	
 }
