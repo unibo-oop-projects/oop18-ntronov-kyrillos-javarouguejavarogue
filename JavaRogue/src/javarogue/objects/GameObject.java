@@ -10,6 +10,13 @@ public abstract class GameObject {
 	protected ObjectState state;
 	protected Position position;
 	
+	
+	public GameObject(Position position, ObjectType type, Tile tile) {
+		this.position = position;
+		this.type = type;
+		this.tile = tile;
+	}
+	
 	/**
 	 * 
 	 * @return The tile used to draw the object on the screen
@@ -46,6 +53,6 @@ public abstract class GameObject {
 	 * Performs the object action.
 	 * This could affect the player, an enemy or the environment
 	 */
-	abstract void DoAction();
+	public abstract void DoAction();
 	
 }
