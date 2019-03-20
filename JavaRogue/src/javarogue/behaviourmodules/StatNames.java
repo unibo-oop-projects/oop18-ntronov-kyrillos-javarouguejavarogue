@@ -1,7 +1,7 @@
 package javarogue.behaviourmodules;
 /**
- * Enumeration for the Statistics' names.
+ * Enumeration for the statistic names
  */
 public enum StatNames {
-	ATTACK, DEFENSE, SKILL;
+	ATTACK, DEFENSE;
 }
