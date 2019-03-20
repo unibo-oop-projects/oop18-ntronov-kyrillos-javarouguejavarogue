@@ -1,26 +1,28 @@
 package javarogue.objects;
 
 import javarogue.tileengine.Tile;
+import javarogue.utility.Position;
 
 public abstract class GameObject {
 	
-	protected Tile _tile = null;
-	protected ObjectType _type = null;
-	protected ObjectState _state = null;
+	protected Tile tile;
+	protected ObjectType type;
+	protected ObjectState state;
+	protected Position position;
 	
 	/**
 	 * 
 	 * @return The tile used to draw the object on the screen
 	 */
 	public Tile GetTile() {
-		return _tile;
+		return tile;
 	}
 	
 	/**
 	 * @return the object type
 	 */
 	public ObjectType GetType() {
-		return _type;
+		return type;
 	}
 	
 	/**
@@ -29,7 +31,15 @@ public abstract class GameObject {
 	 * what the player can do with it
 	 */
 	public ObjectState GetState() {
-		return _state;
+		return state;
+	}
+	
+	/**
+	 * 
+	 * @return The object position in the map
+	 */
+	public Position GetPosition() {
+		return position;
 	}
 	
 	/**
