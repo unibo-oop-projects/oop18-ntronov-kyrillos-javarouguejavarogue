@@ -33,4 +33,10 @@ public interface BodyPart {
 	 * @return the current set of statistics
 	 */
 	Map<StatNames, Integer> getStatistics();
+	
+	/**
+	 * Method that allows the possibility to equip an object
+	 * @param toEquip the object to be equipped
+	 */
+	//void equipObject(GameObject toEquip);
 }

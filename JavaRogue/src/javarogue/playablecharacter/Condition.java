@@ -33,4 +33,8 @@ public enum Condition {
 	public double getConditionModifier() {
 		return this.conditionModifier;
 	}
+	
+	public String toString() {
+		return "Current Condition is " +this.getConditionName();
+	}
 }

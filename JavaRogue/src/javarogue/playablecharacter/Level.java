@@ -20,5 +20,4 @@ public interface Level {
 	 * @param toAdd the experience to be added to the total
 	 */
 	public void addExperience(int toAdd);
-	
 }
