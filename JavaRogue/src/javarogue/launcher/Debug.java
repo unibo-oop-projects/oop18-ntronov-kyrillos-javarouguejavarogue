@@ -8,12 +8,18 @@ public class Debug {
 		//Test matrix
 		Matrix<Integer> m = new Matrix<>(10, 10);
 		m.fill(0);	
-		m.doubleFor(1, m.getRows() - 1, 1, 1, m.getCols() - 1, 1,(i, j) -> {
-			if(i % 2 == 0) {
-				m.set(i, j, 1);
+		for(int i = 0; i < m.getRows(); i++) {
+			for(int j = 0; j < m.getCols(); j++) {
+				if(j % 2 == 0) {
+					m.set(i, j, 1);
+				}
+			}
+		}
+		m.doubleFor((i, j) -> {
+			if(j % 2 == 0) {
+				m.set(i, j, 2);
 			}
 		});
 		System.out.println(m);
 	}
-	
 }
