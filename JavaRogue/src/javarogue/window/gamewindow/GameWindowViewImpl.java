@@ -20,7 +20,7 @@ public class GameWindowViewImpl implements GameWindowView {
 	private Stage stage;
 	private GraphicsContext graphics;
 	//TODO TEMPORARY implementaion
-	private TileSet tileSet = new TileSet("res/tileset.png");
+	private TileSet tileSet = new TileSet("res/tileset_1.png");
 	
 	@Override
 	public void setController(GameWindowController controller) {

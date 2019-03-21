@@ -11,6 +11,7 @@ public class Position {
 	private int y;
 
 	/**
+	 * Builds a position with provided x and y arguments.
 	 * 
 	 * @param x
 	 * @param y
@@ -21,6 +22,7 @@ public class Position {
 	}
 
 	/**
+	 * Returns position's 'x' element.
 	 * 
 	 * @return x
 	 */
@@ -30,29 +32,31 @@ public class Position {
 
 	/**
 	 * 
+	 * Returns position's 'y' element.
+	 * 
 	 * @return y
 	 */
 	public int getY() {
 		return this.y;
 	}
-	
+
 	@Override
 	public boolean equals(Object o) {
-		if(o == null) {
+		if (o == null) {
 			return false;
-		} else if(o instanceof Position) {
-			Position p = (Position)o;
+		} else if (o instanceof Position) {
+			Position p = (Position) o;
 			return this.x == p.x && this.y == p.y;
 		} else {
 			return false;
-		}		
+		}
 	}
-	
+
 	@Override
 	public int hashCode() {
 		return Integer.hashCode(x) + Integer.hashCode(y);
 	}
-	
+
 	@Override
 	public String toString() {
 		return "(" + this.x + "," + this.y + ")";

@@ -10,9 +10,9 @@ package javarogue.utility;
 public interface Command {
 
 	/**
-	 * Executes the defined code sequence.
+	 * Executes the passed code sequence.
 	 * 
-	 * @param data is the passed argument. It can be cast to the appropriate class,
+	 * @param data Data is the argument passed by the receiver. It can be cast,
 	 *             but the responsibility of the cast is on the user who
 	 *             implements the method.
 	 */

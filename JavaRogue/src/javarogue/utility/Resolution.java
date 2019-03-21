@@ -2,7 +2,9 @@ package javarogue.utility;
 
 /**
  * 
- * Represents various resolutions of a window.
+ * Represents various resolutions of a window. Has a method to provide window
+ * width and height. Overrides toString to represent resolution in a
+ * conventional way.
  *
  */
 public enum Resolution {
