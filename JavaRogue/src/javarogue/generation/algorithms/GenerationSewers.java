@@ -25,7 +25,7 @@ public class GenerationSewers implements GenerationAlgorithm {
 	private Matrix<Tile> dungeon;
 	private Matrix<Tile> objects;
 	private List<Room> rooms = new LinkedList<>();
-	private final int MIN_ROOMS = 10;
+	private int MIN_ROOMS = 10;
 	
 	private boolean hasThievesDen = false;
 	private boolean hasAngelFountain = false;

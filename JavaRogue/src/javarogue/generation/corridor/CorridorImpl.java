@@ -3,8 +3,9 @@ package javarogue.generation.corridor;
 import java.util.LinkedList;
 import java.util.List;
 
-import javarogue.pathfinding.PathFinding;
-import javarogue.pathfinding.PathFindingBFS;
+import javarogue.pathfinding.PathFinder;
+import javarogue.pathfinding.PathFinderBFS;
+import javarogue.pathfinding.PathFinderContext;
 import javarogue.tileengine.Tile;
 import javarogue.utility.Matrix;
 import javarogue.utility.Position;
@@ -34,21 +35,24 @@ public class CorridorImpl implements Corridor {
 		this.destination = destination;
 	}
 
+	/**
+	 * Generate the corridor on the provided tile map using BFS.
+	 */
 	@Override
 	public void generate() {
 		// Simply find the shortestPath between origin and destination and draws it
-		PathFinding pathFinder = new PathFindingBFS(this.map, new LinkedList<Tile>(), this.origin, this.destination);
-		this.path = pathFinder.makePath();
+		PathFinderContext pathFinder = new PathFinderContext(new PathFinderBFS(), map);
+		this.path = pathFinder.findPath(this.origin, this.destination).get();
 		this.draw(path);
 	}
 
 	private void draw(List<Position> path) {
 		// Simply iterate the path list and add floor tiles to the map accordingly
-		for(Position pos : path) {
+		for (Position pos : path) {
 			this.map.set(pos.getX(), pos.getY(), Tile.FLOOR);
 		}
 	}
-	
+
 	private boolean isInBounds(Position pos) {
 		return pos.getX() >= 0 && pos.getY() >= 0 && pos.getX() < this.map.getRows() && pos.getY() < this.map.getCols();
 	}

@@ -4,6 +4,7 @@ import java.util.HashMap;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Queue;
 import java.util.Stack;
 
@@ -11,30 +12,21 @@ import javarogue.tileengine.Tile;
 import javarogue.utility.Matrix;
 import javarogue.utility.Position;
 
-public class PathFindingBFS implements PathFinding {
-
-	// Referenced level
-	private Matrix<Tile> map;
-	// Exclusion list, tiles in the list are to be considered non-traversable
-	private List<Tile> exclusionList;
-	private Position origin;
-	private Position destination;
-	
-	public PathFindingBFS(Matrix<Tile> map, List<Tile> exclusionList, Position origin, Position destination) {
-		this.map = map;
-		this.exclusionList = exclusionList;
-		this.origin = origin;
-		this.destination = destination;
-	}
+/**
+ * 
+ * BFS shortest path algorithm.
+ *
+ */
+public class PathFinderBFS implements PathFinder {
 	
 	@Override
-	public List<Position> makePath() {
+	public Optional<List<Position>> makePath(Matrix<Tile> map, List<Tile> exclusionList, Position origin, Position destination) {
 		// Initialize path list
 		List<Position> path = new LinkedList<>();
 		// Make an adjacency list
-		Map<Position, List<Position>> adjacency = this.makeAdjacencyList();
+		Map<Position, List<Position>> adjacency = this.makeAdjacencyList(map, exclusionList);
 		// Mark all the vertices as not visited
-		Map<Position, Boolean> visited = this.initVisitedMap();
+		Map<Position, Boolean> visited = this.initVisitedMap(map);
 		// Create a queue for BFS
 		Queue<Position> queue = new LinkedList<>();
 		// Create a path stack
@@ -85,45 +77,49 @@ public class PathFindingBFS implements PathFinding {
 				current = candidate;
 				// Is path over?
 				if (candidate.equals(origin)) {
-					return path;
+					if(path.size() <= 1) {
+						return Optional.empty();
+					} else {
+						return Optional.of(path);
+					}
 				}
 			}
 		}
 		// Finally, return path
-		return path;
+		return Optional.empty();
 	}
 
-	private Map<Position, List<Position>> makeAdjacencyList() {
+	private Map<Position, List<Position>> makeAdjacencyList(Matrix<Tile> map, List<Tile> exclusionList) {
 		Map<Position, List<Position>> adjacency = new HashMap<>();
-		this.map.doubleFor((i, j) -> {
+		map.doubleFor((i, j) -> {
 			// Init entry
 			Position current = new Position(i, j);
 			adjacency.put(current, new LinkedList<>());
 			// Check neighbors one by one:
 			// Up
-			if (i - 1 >= 0 && !this.exclusionList.contains(this.map.get(i - 1, j))) {
+			if (i - 1 >= 0 && !exclusionList.contains(map.get(i - 1, j))) {
 				adjacency.get(current).add(new Position(i - 1, j));
 			}
 			// Down
-			if (i + 1 < this.map.getRows() && !this.exclusionList.contains(this.map.get(i + 1, j))) {
+			if (i + 1 < map.getRows() && !exclusionList.contains(map.get(i + 1, j))) {
 				adjacency.get(current).add(new Position(i + 1, j));
 			}
 			// Left
-			if (j - 1 >= 0 && !this.exclusionList.contains(this.map.get(i, j - 1))) {
+			if (j - 1 >= 0 && !exclusionList.contains(map.get(i, j - 1))) {
 				adjacency.get(current).add(new Position(i, j - 1));
 			}
 			// Right
-			if (j + 1 < this.map.getCols() && !this.exclusionList.contains(this.map.get(i, j + 1))) {
+			if (j + 1 < map.getCols() && !exclusionList.contains(map.get(i, j + 1))) {
 				adjacency.get(current).add(new Position(i, j + 1));
 			}
 		});
 		return adjacency;
 	}
 
-	private Map<Position, Boolean> initVisitedMap() {
+	private Map<Position, Boolean> initVisitedMap(Matrix<Tile> map) {
 		Map<Position, Boolean> visited = new HashMap<>();
 		// Simply iterate all the nodes
-		this.map.doubleFor((i, j) -> {
+		map.doubleFor((i, j) -> {
 			visited.put(new Position(i, j), false);
 		});
 		return visited;
