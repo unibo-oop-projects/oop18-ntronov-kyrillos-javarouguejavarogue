@@ -13,6 +13,7 @@ public abstract class GameObject {
 	
 	public GameObject(Position position, ObjectType type, Tile tile) {
 		this.position = position;
+		this.state = ObjectState.ACTIVE;
 		this.type = type;
 		this.tile = tile;
 	}
