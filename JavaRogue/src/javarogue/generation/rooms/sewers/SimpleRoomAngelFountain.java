@@ -9,7 +9,6 @@ import java.util.Random;
 import javarogue.generation.rooms.Room;
 import javarogue.generation.rooms.SimpleRoom;
 import javarogue.tileengine.Tile;
-import javarogue.utility.Matrix;
 import javarogue.utility.Position;
 
 public class SimpleRoomAngelFountain implements Room {
@@ -42,16 +41,6 @@ public class SimpleRoomAngelFountain implements Room {
 		this.objects.put(new Position(random.getX(), random.getY() + 1), Tile.OBJECT_XL_NE);
 		this.objects.put(new Position(random.getX() + 1, random.getY()), Tile.OBJECT_XL_SW);
 		this.objects.put(new Position(random.getX() + 1, random.getY() + 1), Tile.OBJECT_XL_SE);
-	}
-
-	@Override
-	public void setReferenceTileMap(Matrix<Tile> map) {
-		this.base.setReferenceTileMap(map);
-	}
-
-	@Override
-	public void setOrigin(Position origin) {
-		this.base.setOrigin(origin);
 	}
 
 	@Override

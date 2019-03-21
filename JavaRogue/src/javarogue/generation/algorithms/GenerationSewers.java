@@ -40,7 +40,7 @@ public class GenerationSewers implements GenerationAlgorithm {
 		dungeon.fill(Tile.VOID);
 		// Add terrain features
 		this.makeFeatures();
-		// Make some simple rooms TODO figure out how many rooms to put
+		// Make some simple rooms
 		this.generateRooms(this.MIN_ROOMS + new Random().nextInt(3));
 		// Connect all the rooms with corridors
 		this.connectRooms();
@@ -75,7 +75,6 @@ public class GenerationSewers implements GenerationAlgorithm {
 		return this.objects;
 	}
 
-	// TODO implement a failsafe
 	private void generateRooms(int num) {
 		Position randomOrigin;
 		// While generated rooms are less than num
@@ -84,7 +83,6 @@ public class GenerationSewers implements GenerationAlgorithm {
 			randomOrigin = new Position(new Random().nextInt(ConfigGame.levelSize), new Random().nextInt(ConfigGame.levelSize));
 			// Init a room
 			Room room = this.randomSewerRoom(randomOrigin);
-			room.setReferenceTileMap(this.dungeon);
 			// Try to make a room
 			if(room.canBeGenerated()) {
 				room.generate();
@@ -100,10 +98,10 @@ public class GenerationSewers implements GenerationAlgorithm {
 		// 10% RatNest
 		// 5% ThievesDen
 		// 10% SlimeRoom
-		// 5% Angelfountain
+		// 5% Angel fountain
 		// 10% Cages
 		int roll = new Random().nextInt(99);
-		SimpleRoom room = new SimpleRoom(origin);
+		SimpleRoom room = new SimpleRoom(origin, this.dungeon);
 		if(roll < 50) {
 			return room;
 		} else if(roll < 60) {
@@ -384,6 +382,7 @@ public class GenerationSewers implements GenerationAlgorithm {
 	
 	private void makeObjects() {
 		for(Room r : this.rooms) {
+			//TODO super weird bug, if I change != null to isempty or optional everything breaks.
 			if(r.getObjectCoordinates() != null) {
 				// Special rooms
 				for(Entry<Position, Tile> e : r.getObjectCoordinates().entrySet()) {

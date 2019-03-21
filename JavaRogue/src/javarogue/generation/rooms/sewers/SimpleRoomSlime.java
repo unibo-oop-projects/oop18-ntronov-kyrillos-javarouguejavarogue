@@ -8,7 +8,6 @@ import java.util.Random;
 import javarogue.generation.rooms.Room;
 import javarogue.generation.rooms.SimpleRoom;
 import javarogue.tileengine.Tile;
-import javarogue.utility.Matrix;
 import javarogue.utility.Position;
 
 public class SimpleRoomSlime implements Room {
@@ -42,16 +41,6 @@ public class SimpleRoomSlime implements Room {
 			Position random = this.getFloor().get(new Random().nextInt(this.getFloor().size()));
 			this.objects.put(random, Tile.ENEMY_1);
 		}
-	}
-
-	@Override
-	public void setReferenceTileMap(Matrix<Tile> map) {
-		this.base.setReferenceTileMap(map);
-	}
-
-	@Override
-	public void setOrigin(Position origin) {
-		this.base.setOrigin(origin);
 	}
 
 	@Override

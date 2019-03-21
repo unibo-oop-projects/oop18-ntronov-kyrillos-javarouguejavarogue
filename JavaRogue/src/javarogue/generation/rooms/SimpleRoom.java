@@ -13,6 +13,11 @@ import javarogue.tileengine.Tile;
 import javarogue.utility.Matrix;
 import javarogue.utility.Position;
 
+/**
+ * 
+ * A simple rectangle room.
+ *
+ */
 public class SimpleRoom implements Room {
 
 	private Matrix<Tile> map;
@@ -22,8 +27,14 @@ public class SimpleRoom implements Room {
 	private Map<Position, Tile> tiles;
 	private List<Position> floor;
 
-	public SimpleRoom(Position origin) {
+	/**
+	 * Builds a new rectangle room.
+	 * @param origin The top-right corner of the room.
+	 * @param map The referenced tile map.
+	 */
+	public SimpleRoom(Position origin, Matrix<Tile> map) {
 		tiles = new HashMap<>();
+		this.map = map;
 		this.origin = origin;
 		this.width = 6 + new Random().nextInt(3);
 		this.height = 6 + new Random().nextInt(3);
@@ -70,18 +81,8 @@ public class SimpleRoom implements Room {
 
 	@Override
 	public Map<Position, Tile> getObjectCoordinates() {
-		// TODO Auto-generated method stub
+		// Simple room has no special objects
 		return null;
-	}
-
-	@Override
-	public void setReferenceTileMap(Matrix<Tile> map) {
-		this.map = map;
-	}
-
-	@Override
-	public void setOrigin(Position origin) {
-		this.origin = origin;
 	}
 	
 	@Override
@@ -150,7 +151,6 @@ public class SimpleRoom implements Room {
 		for (int i = 1; i < this.height - 1; i++) {
 			Position posW = new Position(this.origin.getX() + i, this.origin.getY());
 			Position posE = new Position(this.origin.getX() + i, this.origin.getY() + this.width - 1);
-			//TODO fix weird West wall
 			this.tiles.put(posW, Tile.WALL_W);
 			this.tiles.put(posE, Tile.WALL_E);
 		}

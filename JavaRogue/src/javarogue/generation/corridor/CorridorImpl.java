@@ -1,9 +1,7 @@
 package javarogue.generation.corridor;
 
-import java.util.LinkedList;
 import java.util.List;
 
-import javarogue.pathfinding.PathFinder;
 import javarogue.pathfinding.PathFinderBFS;
 import javarogue.pathfinding.PathFinderContext;
 import javarogue.tileengine.Tile;
