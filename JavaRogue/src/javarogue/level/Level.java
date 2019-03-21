@@ -1,6 +1,8 @@
 package javarogue.level;
 
 import javarogue.generation.algorithms.GenerationAlgorithm;
+//TMP
+import javarogue.generation.algorithms.GenerationSewers;
 import javarogue.tileengine.Tile;
 import javarogue.tileengine.TileSet;
 import javarogue.utility.Matrix;
@@ -25,6 +27,9 @@ public class Level {
 	}
 	
 	public void generate() {
+		//TODO tmp debug
+		this.generator = new GenerationSewers();
+		
 		this.tileMap = this.generator.generateTiles();
 		this.objectMap = this.generator.generateObjects();
 	}
