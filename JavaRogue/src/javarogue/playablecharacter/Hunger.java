@@ -20,4 +20,8 @@ public interface Hunger {
 	 * @param toAdd the amount to be added.
 	 */
 	void addFood(int toAdd);
+	/**
+	 * Method that allows to fully refill the Hunger level
+	 */
+	void refill();
 }

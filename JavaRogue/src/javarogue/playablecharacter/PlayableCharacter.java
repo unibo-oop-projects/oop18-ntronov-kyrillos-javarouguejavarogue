@@ -16,16 +16,16 @@ import javarogue.utility.Position;
  */
 public class PlayableCharacter {
 
-	public Position position;
-	public Level characterLevel; //livello del personaggio
+	private Position position;
+	private Level characterLevel; //livello del personaggio
 	private final List<BodyPart> bodyParts;
-	public Optional<BodyPart> selectedBodyPart;
+	private Optional<BodyPart> selectedBodyPart;
 	private final Skill skill;
-	//public List<GameObject> inventory; //inventario: bisogna aspettare
-	public Map<StatNames, Integer> statistics;
-	public Condition condition;
+	//private List<GameObject> inventory; //inventario: bisogna aspettare
+	private Map<StatNames, Integer> statistics;
+	private Condition condition;
 	private Hunger hunger;
-	public Movable movement;
+	private Movable movement;
 	
 	public PlayableCharacter() {
 		this.characterLevel = new LevelImpl();
@@ -37,15 +37,39 @@ public class PlayableCharacter {
 		this.movement = new MovableImpl();
 	}
 	
+	public Position getPosition() {
+		return this.position;
+	}
+	
+	public Level getLevel() {
+		return this.characterLevel;
+	}
+	
 	public List<BodyPart> getBodyParts() {
 		return Collections.unmodifiableList(this.bodyParts);
+	}
+	
+	public Optional<BodyPart> getSelectedBodyPart(){
+		return this.selectedBodyPart;
 	}
 	
 	public Skill getSkill() {
 		return this.skill;
 	}
 	
+	public Map<StatNames, Integer> getStatistics(){
+		return Collections.unmodifiableMap(this.statistics);
+	}
+	
+	public Condition getCondition() {
+		return this.condition;
+	}
+	
 	public Hunger getHunger() {
 		return this.hunger;
+	}
+	
+	public Movable getMovement() {
+		return this.movement;
 	}
 }

@@ -28,5 +28,11 @@ public class HungerImpl implements Hunger{
 		final int uncappedReturnHungerLevel = this.hungerLevel + toAdd;
 		this.hungerLevel = uncappedReturnHungerLevel > MAX_HUNGER ? MAX_HUNGER : uncappedReturnHungerLevel;
 	}
+	@Override
+	public void refill() {
+		// TODO Auto-generated method stub
+		this.hungerLevel = MAX_HUNGER;
+		
+	}
 
 }
