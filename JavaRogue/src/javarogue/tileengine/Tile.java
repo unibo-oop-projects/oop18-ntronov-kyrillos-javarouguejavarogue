@@ -7,9 +7,9 @@ import javarogue.utility.Position;
  * 
  * The collection of possible tiles to be "cut" out of the tileset. The
  * implementation is image-independent as long as the new tileset image respects
- * the same grid order of tile types. Use the handy getOrigin() function to get
- * the upper-right corner in the image. Config must be initialized prior to any
- * tile operation!
+ * the same grid order of tile types. Use the getOrigin() function to get
+ * the upper-right corner in the image. ConfigView provides the tileSize.
+ * 
  *
  */
 public enum Tile {
@@ -443,7 +443,7 @@ public enum Tile {
 	/**
 	 * 
 	 * @return The origin (upper-right corner) of the tile relative to the tileset.
-	 *         It respects the tile size provided in the Config.
+	 *         It respects the tile size provided in the ViewConfig.
 	 */
 	public abstract Position getOrigin();
 

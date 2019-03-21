@@ -21,32 +21,31 @@ public class TileSet {
 	// The tileset loaded as a JavaFX image.
 	private Image tileset;
 	// Tileset size constants.
-	//IMPORTANT: Remember to update once th tileset size has been finalized.
+	//IMPORTANT: Remember to update once the tileset size has been finalized.
 	private final int tilesetWidth = 128;
 	private final int tilesetHeight = 128;
 
 	/**
 	 * Loads a tileset.
 	 * 
-	 * @param path
+	 * @param path The path to the tileset image.
+	 * @throws FileNotFoundException 
 	 */
 	public TileSet(String path) {
 		//Tries to load a tileset, if fails, launches the exception and crashes.
 		try {
 			this.tileset = new Image(new FileInputStream(new File(path)), this.tilesetWidth, this.tilesetHeight, true, true);
 		} catch (FileNotFoundException e) {
-			System.err.println("Tileset not found!");
-			System.exit(-1);
+			throw new IllegalStateException("Tileset not found!");
 		}
 	}
 
 	/**
 	 * Returns a cropped image of the passed tile. Tile cropping coordinates are
-	 * handled by the Tile enum and tile size by Config. Config must be built prior
-	 * to use.
+	 * handled by the Tile and tile size by GameConfig.
 	 * 
-	 * @param The tile to be "cut" out.
-	 * @return The image of a tile.
+	 * @param tile The tile to be "cut" out.
+	 * @return The cropped image of a tile.
 	 */
 	public Image getTile(Tile tile) {
 		Position origin = tile.getOrigin();
