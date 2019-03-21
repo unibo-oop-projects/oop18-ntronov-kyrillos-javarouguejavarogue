@@ -8,7 +8,7 @@ import java.util.Random;
 
 import javarogue.config.ConfigGame;
 import javarogue.generation.corridor.Corridor;
-import javarogue.generation.corridor.CorridorSimple;
+import javarogue.generation.corridor.CorridorImpl;
 import javarogue.generation.rooms.Room;
 import javarogue.generation.rooms.SimpleRoom;
 import javarogue.generation.rooms.sewers.SimpleRoomAngelFountain;
@@ -153,7 +153,7 @@ public class GenerationSewers implements GenerationAlgorithm {
 		for(int i = 0; i < this.rooms.size(); i++) {
 			Position start = this.getRandomPoint(this.rooms.get(i));
 			Position finish = this.getRandomPoint(this.rooms.get((i + 1) % this.rooms.size()));
-			Corridor corridor = new CorridorSimple(start, finish, this.dungeon);
+			Corridor corridor = new CorridorImpl(start, finish, this.dungeon);
 			corridor.generate();
 		}
 	}

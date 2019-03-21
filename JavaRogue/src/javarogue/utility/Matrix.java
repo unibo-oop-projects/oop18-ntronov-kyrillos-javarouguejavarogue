@@ -116,7 +116,7 @@ public class Matrix<X> implements Iterable<X> {
 	 * modify the elements of the matrix.
 	 * 
 	 * @param command a MatrixCommand command that provides current iteration's i
-	 *                (rows index) and j (columns index) counters;
+	 *                (rows index) and j (columns index) counters.
 	 */
 	public void doubleFor(MatrixCommand command) {
 		for (int i = 0; i < this.rows; i++) {
@@ -131,11 +131,11 @@ public class Matrix<X> implements Iterable<X> {
 	 * modify the elements of the matrix.
 	 * 
 	 * @param rowsStart Rows starting offset. (i = rowsStart)
-	 * @param rowsEnd	Rows end condition (i < rowsEnd)
-	 * @param rowsStep  Rows counter step (i = i + rowsStep)
+	 * @param rowsEnd	Rows end condition. (i < rowsEnd)
+	 * @param rowsStep  Rows counter step. (i = i + rowsStep)
 	 * @param colsStart	Columns starting offset. (j = rowsStart)
-	 * @param colsEnd	Columns end condition (j < rowsEnd)
-	 * @param colsStep  Rows counter step (j = j + colsStep)
+	 * @param colsEnd	Columns end condition. (j < rowsEnd)
+	 * @param colsStep  Rows counter step. (j = j + colsStep)
 	 * @param command
 	 */
 	public void doubleFor(int rowsStart, int rowsEnd, int rowsStep, int colsStart, int colsEnd, int colsStep,

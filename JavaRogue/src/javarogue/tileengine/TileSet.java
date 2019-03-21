@@ -21,7 +21,7 @@ public class TileSet {
 	// The tileset loaded as a JavaFX image.
 	private Image tileset;
 	// Tileset size constants.
-	//IMPORTANT: Remember to update once the tileset size has been finalized.
+	// IMPORTANT: Remember to update once the tileset size has been finalized.
 	private final int tilesetWidth = 128;
 	private final int tilesetHeight = 128;
 
@@ -29,12 +29,13 @@ public class TileSet {
 	 * Loads a tileset.
 	 * 
 	 * @param path The path to the tileset image.
-	 * @throws FileNotFoundException 
+	 * @throws FileNotFoundException
 	 */
 	public TileSet(String path) {
-		//Tries to load a tileset, if fails, launches the exception and crashes.
+		// Tries to load a tileset, if fails, launches the exception and crashes.
 		try {
-			this.tileset = new Image(new FileInputStream(new File(path)), this.tilesetWidth, this.tilesetHeight, true, true);
+			this.tileset = new Image(new FileInputStream(new File(path)), this.tilesetWidth, this.tilesetHeight, true,
+					true);
 		} catch (FileNotFoundException e) {
 			throw new IllegalStateException("Tileset not found!");
 		}

@@ -1,17 +1,17 @@
 package javarogue.generation.corridor;
 
-import javarogue.tileengine.Tile;
-import javarogue.utility.Matrix;
-import javarogue.utility.Position;
-
+/**
+ * 
+ * A corridor is a game generation object that represents a path connecting two
+ * rooms.
+ *
+ */
 public interface Corridor {
 
-	public void setReferenceTileMap(Matrix<Tile> map);
-	
-	public void setOrigin(Position origin);
-	
-	public void setDestination(Position destination);
-	
+	/**
+	 * Generates the corridor on the referenced tile map.
+	 * 
+	 */
 	public void generate();
-	
+
 }

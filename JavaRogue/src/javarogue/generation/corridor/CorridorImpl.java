@@ -11,41 +11,33 @@ import javarogue.tileengine.Tile;
 import javarogue.utility.Matrix;
 import javarogue.utility.Position;
 
-public class CorridorSimple implements Corridor {
+public class CorridorImpl implements Corridor {
 
 	private Matrix<Tile> map;
 	private Position origin;
 	private Position destination;
 	private List<Position> path;
 
-	public CorridorSimple() {
-
-	}
-
-	public CorridorSimple(Position origin, Position destination, Matrix<Tile> map) {
+	/**
+	 * 
+	 * @param origin		Origin of the corridor.
+	 * @param destination	Destination if the corridor.
+	 * @param map			Tile map in which to generate the corridor
+	 */
+	public CorridorImpl(Position origin, Position destination, Matrix<Tile> map) {
 		this.map = map;
+		if(!this.isInBounds(origin)) {
+			throw new IllegalArgumentException("Supplied origin is invalid!");
+		} else if(!this.isInBounds(destination)) {
+			throw new IllegalArgumentException("Supplied destination is invalid");
+		}
 		this.origin = origin;
-		this.destination = destination;
-	}
-
-	@Override
-	public void setReferenceTileMap(Matrix<Tile> map) {
-		this.map = map;
-	}
-
-	@Override
-	public void setOrigin(Position origin) {
-		this.origin = origin;
-	}
-
-	@Override
-	public void setDestination(Position destination) {
 		this.destination = destination;
 	}
 
 	@Override
 	public void generate() {
-		// Simply find the shortestPath between orig and dest and drawi it
+		// Simply find the shortestPath between origin and destination and draws it
 		this.path = this.makePath();
 		this.draw(path);
 	}
@@ -163,8 +155,12 @@ public class CorridorSimple implements Corridor {
 		}
 		return visited;
 	}
-	
+
 	private boolean isNeighbor(Position posA, Position posB, Map<Position, List<Position>> adjacency) {
 		return adjacency.get(posA).contains(posB);
+	}
+
+	private boolean isInBounds(Position pos) {
+		return pos.getX() >= 0 && pos.getY() >= 0 && pos.getX() < this.map.getRows() && pos.getY() < this.map.getCols();
 	}
 }

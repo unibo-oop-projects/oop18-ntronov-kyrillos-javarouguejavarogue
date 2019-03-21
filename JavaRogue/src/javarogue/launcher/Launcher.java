@@ -3,8 +3,9 @@ package javarogue.launcher;
 import javafx.application.Application;
 import javafx.stage.Stage;
 import javarogue.config.ConfigView;
-import javarogue.generation.DungeonFactory;
-import javarogue.generation.DungeonFactoryImpl;
+import javarogue.generation.algorithms.GenerationSewers;
+import javarogue.level.Level;
+import javarogue.tileengine.TileSet;
 import javarogue.utility.Command;
 import javarogue.window.configwindow.ConfigWindowController;
 import javarogue.window.configwindow.ConfigWindowControllerImpl;
@@ -81,9 +82,9 @@ public class Launcher extends Application {
 		// Finally, show the window.
 		gameView.open();
 		//TODO TMP Debug and testing implementaion
-				DungeonFactory dungeons = new DungeonFactoryImpl();			
-				gameView.drawMatrix(dungeons.generateSewersTiles());
-				gameView.drawMatrix(dungeons.generateSewersObjects());
+		Level level = new Level(new GenerationSewers(), new TileSet("res/tileset.png"), 0, 0, 0);
+		level.generate();
+		gameView.drawLevel(level);
 	}
 
 }

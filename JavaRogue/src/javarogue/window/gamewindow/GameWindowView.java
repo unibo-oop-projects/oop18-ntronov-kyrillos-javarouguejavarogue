@@ -1,8 +1,8 @@
 package javarogue.window.gamewindow;
 
 import javafx.stage.Stage;
-import javarogue.tileengine.Tile;
-import javarogue.utility.Matrix;
+import javarogue.level.Level;
+import javarogue.tileengine.TileSet;
 
 public interface GameWindowView {
 
@@ -14,7 +14,6 @@ public interface GameWindowView {
 
 	public void close();
 	
-	//TODO TEMPORARY METHODS FOR DEBUG
-	public void drawMatrix(Matrix<Tile> matrix);
+	public void drawLevel(Level level);
 
 }

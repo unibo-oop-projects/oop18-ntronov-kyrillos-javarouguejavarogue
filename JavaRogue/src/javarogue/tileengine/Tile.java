@@ -7,14 +7,14 @@ import javarogue.utility.Position;
  * 
  * The collection of possible tiles to be "cut" out of the tileset. The
  * implementation is image-independent as long as the new tileset image respects
- * the same grid order of tile types. Use the getOrigin() function to get
- * the upper-right corner in the image. ConfigView provides the tileSize.
+ * the same grid order of tile types. Use the getOrigin() function to get the
+ * upper-right corner in the image. ConfigView provides the tileSize.
  * 
  *
  */
 public enum Tile {
 
-	VOID{
+	VOID {
 		@Override
 		public Position getOrigin() {
 			int tilesetRow = 0;
@@ -22,7 +22,7 @@ public enum Tile {
 			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
 		}
 	},
-	CORNER_NW{
+	CORNER_NW {
 
 		@Override
 		public Position getOrigin() {
@@ -30,9 +30,9 @@ public enum Tile {
 			int tilesetColumn = 1;
 			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
 		}
-		
+
 	},
-	WALL_N{
+	WALL_N {
 
 		@Override
 		public Position getOrigin() {
@@ -40,9 +40,9 @@ public enum Tile {
 			int tilesetColumn = 2;
 			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
 		}
-		
+
 	},
-	CORNER_NE{
+	CORNER_NE {
 
 		@Override
 		public Position getOrigin() {
@@ -50,9 +50,9 @@ public enum Tile {
 			int tilesetColumn = 3;
 			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
 		}
-		
+
 	},
-	BLOCK{
+	BLOCK {
 
 		@Override
 		public Position getOrigin() {
@@ -60,9 +60,9 @@ public enum Tile {
 			int tilesetColumn = 4;
 			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
 		}
-		
+
 	},
-	BLOCK_ALT{
+	BLOCK_ALT {
 
 		@Override
 		public Position getOrigin() {
@@ -70,9 +70,9 @@ public enum Tile {
 			int tilesetColumn = 5;
 			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
 		}
-		
+
 	},
-	FLOOR_ALT_1{
+	FLOOR_ALT_1 {
 
 		@Override
 		public Position getOrigin() {
@@ -80,9 +80,9 @@ public enum Tile {
 			int tilesetColumn = 6;
 			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
 		}
-		
+
 	},
-	FLOOR_ALT_2{
+	FLOOR_ALT_2 {
 
 		@Override
 		public Position getOrigin() {
@@ -90,9 +90,9 @@ public enum Tile {
 			int tilesetColumn = 7;
 			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
 		}
-		
+
 	},
-	STAIRS_DOWN{
+	STAIRS_DOWN {
 
 		@Override
 		public Position getOrigin() {
@@ -100,9 +100,9 @@ public enum Tile {
 			int tilesetColumn = 0;
 			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
 		}
-		
+
 	},
-	WALL_W{
+	WALL_W {
 
 		@Override
 		public Position getOrigin() {
@@ -110,9 +110,9 @@ public enum Tile {
 			int tilesetColumn = 1;
 			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
 		}
-		
+
 	},
-	FLOOR{
+	FLOOR {
 
 		@Override
 		public Position getOrigin() {
@@ -120,9 +120,9 @@ public enum Tile {
 			int tilesetColumn = 2;
 			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
 		}
-		
+
 	},
-	WALL_E{
+	WALL_E {
 
 		@Override
 		public Position getOrigin() {
@@ -130,9 +130,9 @@ public enum Tile {
 			int tilesetColumn = 3;
 			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
 		}
-		
+
 	},
-	DOOR_VERT{
+	DOOR_VERT {
 
 		@Override
 		public Position getOrigin() {
@@ -140,9 +140,9 @@ public enum Tile {
 			int tilesetColumn = 4;
 			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
 		}
-		
+
 	},
-	DOOR_VERT_ALT{
+	DOOR_VERT_ALT {
 		@Override
 		public Position getOrigin() {
 			int tilesetRow = 1;
@@ -150,7 +150,7 @@ public enum Tile {
 			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
 		}
 	},
-	WATER{
+	WATER {
 
 		@Override
 		public Position getOrigin() {
@@ -158,9 +158,9 @@ public enum Tile {
 			int tilesetColumn = 6;
 			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
 		}
-		
+
 	},
-	WATER_ALT_1{
+	WATER_ALT_1 {
 
 		@Override
 		public Position getOrigin() {
@@ -168,9 +168,9 @@ public enum Tile {
 			int tilesetColumn = 7;
 			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
 		}
-		
+
 	},
-	STAIRS_UP{
+	STAIRS_UP {
 
 		@Override
 		public Position getOrigin() {
@@ -178,9 +178,9 @@ public enum Tile {
 			int tilesetColumn = 0;
 			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
 		}
-		
+
 	},
-	CORNER_SW{
+	CORNER_SW {
 
 		@Override
 		public Position getOrigin() {
@@ -188,9 +188,9 @@ public enum Tile {
 			int tilesetColumn = 1;
 			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
 		}
-		
+
 	},
-	WALL_S{
+	WALL_S {
 
 		@Override
 		public Position getOrigin() {
@@ -198,9 +198,9 @@ public enum Tile {
 			int tilesetColumn = 2;
 			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
 		}
-		
+
 	},
-	CORNER_SE{
+	CORNER_SE {
 
 		@Override
 		public Position getOrigin() {
@@ -208,9 +208,9 @@ public enum Tile {
 			int tilesetColumn = 3;
 			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
 		}
-		
+
 	},
-	DOOR_HORZ{
+	DOOR_HORZ {
 
 		@Override
 		public Position getOrigin() {
@@ -218,9 +218,9 @@ public enum Tile {
 			int tilesetColumn = 4;
 			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
 		}
-		
+
 	},
-	DOOR_HORZ_ALT{
+	DOOR_HORZ_ALT {
 
 		@Override
 		public Position getOrigin() {
@@ -228,9 +228,9 @@ public enum Tile {
 			int tilesetColumn = 5;
 			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
 		}
-		
+
 	},
-	WATER_ALT_2{
+	WATER_ALT_2 {
 
 		@Override
 		public Position getOrigin() {
@@ -238,9 +238,9 @@ public enum Tile {
 			int tilesetColumn = 6;
 			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
 		}
-		
+
 	},
-	WATER_ALT_3{
+	WATER_ALT_3 {
 
 		@Override
 		public Position getOrigin() {
@@ -248,9 +248,9 @@ public enum Tile {
 			int tilesetColumn = 7;
 			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
 		}
-		
+
 	},
-	ALPHA{
+	ALPHA {
 
 		@Override
 		public Position getOrigin() {
@@ -258,9 +258,9 @@ public enum Tile {
 			int tilesetColumn = 0;
 			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
 		}
-		
-	},	
-	TRAP{
+
+	},
+	TRAP {
 
 		@Override
 		public Position getOrigin() {
@@ -268,9 +268,9 @@ public enum Tile {
 			int tilesetColumn = 1;
 			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
 		}
-		
+
 	},
-	CHEST{
+	CHEST {
 
 		@Override
 		public Position getOrigin() {
@@ -278,9 +278,9 @@ public enum Tile {
 			int tilesetColumn = 2;
 			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
 		}
-		
+
 	},
-	FOUNTAIN{
+	FOUNTAIN {
 
 		@Override
 		public Position getOrigin() {
@@ -288,9 +288,9 @@ public enum Tile {
 			int tilesetColumn = 3;
 			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
 		}
-		
+
 	},
-	SHRINE{
+	SHRINE {
 
 		@Override
 		public Position getOrigin() {
@@ -298,10 +298,10 @@ public enum Tile {
 			int tilesetColumn = 4;
 			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
 		}
-		
+
 	},
 	// Sewers: Slime
-	ENEMY_1{
+	ENEMY_1 {
 
 		@Override
 		public Position getOrigin() {
@@ -309,10 +309,10 @@ public enum Tile {
 			int tilesetColumn = 0;
 			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
 		}
-		
+
 	},
 	// Sewers: Rat
-	ENEMY_2{
+	ENEMY_2 {
 
 		@Override
 		public Position getOrigin() {
@@ -320,10 +320,10 @@ public enum Tile {
 			int tilesetColumn = 1;
 			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
 		}
-		
+
 	},
 	// Sewers: Thieve
-	ENEMY_3{
+	ENEMY_3 {
 
 		@Override
 		public Position getOrigin() {
@@ -331,10 +331,10 @@ public enum Tile {
 			int tilesetColumn = 2;
 			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
 		}
-		
+
 	},
 	// Sewers: Goblin
-	ENEMY_4{
+	ENEMY_4 {
 
 		@Override
 		public Position getOrigin() {
@@ -342,10 +342,10 @@ public enum Tile {
 			int tilesetColumn = 3;
 			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
 		}
-		
+
 	},
 	// Sewers: Trash Golem
-	ENEMY_5{
+	ENEMY_5 {
 
 		@Override
 		public Position getOrigin() {
@@ -353,10 +353,10 @@ public enum Tile {
 			int tilesetColumn = 4;
 			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
 		}
-		
+
 	},
 	// Sewers: Rat Nest
-	OBJECT_1{
+	OBJECT_1 {
 
 		@Override
 		public Position getOrigin() {
@@ -364,10 +364,10 @@ public enum Tile {
 			int tilesetColumn = 0;
 			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
 		}
-		
+
 	},
 	// Sewers: Slime Residue
-	OBJECT_2{
+	OBJECT_2 {
 
 		@Override
 		public Position getOrigin() {
@@ -375,10 +375,10 @@ public enum Tile {
 			int tilesetColumn = 1;
 			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
 		}
-		
+
 	},
 	// Sewers: ?
-	OBJECT_3{
+	OBJECT_3 {
 
 		@Override
 		public Position getOrigin() {
@@ -386,10 +386,10 @@ public enum Tile {
 			int tilesetColumn = 2;
 			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
 		}
-		
+
 	},
 	// Sewers: Cage
-	OBJECT_4{
+	OBJECT_4 {
 
 		@Override
 		public Position getOrigin() {
@@ -397,9 +397,9 @@ public enum Tile {
 			int tilesetColumn = 3;
 			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
 		}
-		
+
 	},
-	OBJECT_XL_NW{
+	OBJECT_XL_NW {
 
 		@Override
 		public Position getOrigin() {
@@ -407,9 +407,9 @@ public enum Tile {
 			int tilesetColumn = 0;
 			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
 		}
-		
+
 	},
-	OBJECT_XL_NE{
+	OBJECT_XL_NE {
 
 		@Override
 		public Position getOrigin() {
@@ -417,9 +417,9 @@ public enum Tile {
 			int tilesetColumn = 1;
 			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
 		}
-		
+
 	},
-	OBJECT_XL_SW{
+	OBJECT_XL_SW {
 
 		@Override
 		public Position getOrigin() {
@@ -427,9 +427,9 @@ public enum Tile {
 			int tilesetColumn = 0;
 			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
 		}
-		
+
 	},
-	OBJECT_XL_SE{
+	OBJECT_XL_SE {
 
 		@Override
 		public Position getOrigin() {
@@ -437,7 +437,7 @@ public enum Tile {
 			int tilesetColumn = 1;
 			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
 		}
-		
+
 	};
 
 	/**
