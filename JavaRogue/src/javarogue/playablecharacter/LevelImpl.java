@@ -8,6 +8,7 @@ public class LevelImpl implements Level {
 	private int currentLevel;
 	private int totalExperience;
 	private int currentExperience;
+	private final int levelCap = EXPERIENCE_TO_LEVEL_UP.length;
 	
 	public LevelImpl() {
 		// TODO Auto-generated constructor stub
@@ -33,14 +34,15 @@ public class LevelImpl implements Level {
 		// TODO Auto-generated method stub
 		this.totalExperience += toAdd;
 		int stillToAdd = toAdd;
-		while (stillToAdd > 0) {
+		while (stillToAdd > 0 && this.currentLevel <= this.levelCap) {
 			if (EXPERIENCE_TO_LEVEL_UP[this.currentLevel] <= this.totalExperience + stillToAdd) {
 				this.totalExperience = EXPERIENCE_TO_LEVEL_UP[this.currentLevel];
 				stillToAdd -= EXPERIENCE_TO_LEVEL_UP[this.currentLevel];
 				raiseLevel();
-			}
-			this.currentExperience += stillToAdd;
-			stillToAdd = 0;
+			} else {
+				this.currentExperience += stillToAdd;
+				stillToAdd = 0;
+			}		
 		}
 	}
 	/**

@@ -2,6 +2,7 @@ package javarogue.playablecharacter;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -9,6 +10,7 @@ import java.util.Optional;
 import javarogue.behaviourmodules.Movable;
 import javarogue.behaviourmodules.MovableImpl;
 import javarogue.behaviourmodules.StatNames;
+import javarogue.utility.Matrix;
 import javarogue.utility.Position;
 
 /**
@@ -27,16 +29,45 @@ public class PlayableCharacter {
 	private Hunger hunger;
 	private Movable movement;
 	
-	public PlayableCharacter() {
+	public PlayableCharacter(Matrix<Integer> movementMatrix) {
 		this.characterLevel = new LevelImpl();
 		this.bodyParts = new ArrayList<>();
+		addBodyParts();
 		this.selectedBodyPart = Optional.empty();
 		this.skill = Skill.NONE;
+		this.statistics = new HashMap<StatNames, Integer>();
+		calculateStats();
 		this.condition = Condition.HEALTHY;
 		this.hunger = new HungerImpl();
-		this.movement = new MovableImpl();
+		this.movement = new MovableImpl(movementMatrix);
 	}
 	
+	private void calculateStats() {
+		// TODO Auto-generated method stub
+		for (BodyPart part : this.bodyParts) {
+			final Map<StatNames, Integer> partStats = part.getStatistics();
+			if (this.statistics.isEmpty()) {
+				this.statistics.putAll(partStats);
+			}
+			else {
+				partStats.forEach((key, value) -> this.statistics.merge(key, value, Integer::sum));
+			}
+		}
+	}
+
+	private void addBodyParts() {
+		// TODO Auto-generated method stub
+		final Map<StatNames, Integer> baseStats = new HashMap<StatNames, Integer>();
+		baseStats.put(StatNames.HP, 20);
+		baseStats.put(StatNames.ATTACK, 5);
+		baseStats.put(StatNames.DEFENSE, 5);
+		this.bodyParts.add(new BodyPartImpl("HEAD", baseStats));
+		this.bodyParts.add(new BodyPartImpl("BODY", baseStats));
+		this.bodyParts.add(new BodyPartImpl("LEGS", baseStats));
+		this.bodyParts.add(new BodyPartImpl("HANDS", baseStats));
+		this.bodyParts.add(new BodyPartImpl("FEET", baseStats));
+	}
+
 	public Position getPosition() {
 		return this.position;
 	}
