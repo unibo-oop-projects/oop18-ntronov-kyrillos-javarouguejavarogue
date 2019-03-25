@@ -4,7 +4,7 @@ import javafx.stage.Stage;
 
 /**
  * 
- * View of the config window. Handles opening and closing of the config window
+ * View of the configuration window. Handles opening and closing of the configuration window
  * and drawing the selection components.
  *
  */
