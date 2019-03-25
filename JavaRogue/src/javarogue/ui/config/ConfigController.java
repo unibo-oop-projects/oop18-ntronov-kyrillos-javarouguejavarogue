@@ -29,6 +29,10 @@ public interface ConfigController {
 	 *            Resolution to be saved.
 	 */
 	public void saveResolution(Resolution resolution);
+	
+	public List<String> getTileSets();
+	
+	public void saveTileSet(String tileset);
 
 	/**
 	 * Attempts to launch game window, if all the configuration settings are valid,

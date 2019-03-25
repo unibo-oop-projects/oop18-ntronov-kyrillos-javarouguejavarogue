@@ -13,14 +13,16 @@ public interface GameModel {
 
 	/**
 	 * 
-	 * @param level
+	 * Generates the Level data
+	 * 
+	 * @param level Depth of the level to generate.
 	 */
 	public void generateLevel(int level);
-	
+
 	/**
 	 * 
-	 * @return
+	 * @return Optional of the generated Level or Empty if none has been generated.
 	 */
 	public Optional<Level> getLevel();
-	
+
 }

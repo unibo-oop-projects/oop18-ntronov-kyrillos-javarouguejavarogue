@@ -26,4 +26,8 @@ public interface ConfigModel {
 	 */
 	public Optional<Resolution> getResolution();
 	
+	public void setTileset(String path);
+	
+	public Optional<String> getTileset();
+	
 }

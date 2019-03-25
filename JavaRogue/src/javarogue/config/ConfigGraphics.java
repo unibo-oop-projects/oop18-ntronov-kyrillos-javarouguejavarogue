@@ -30,8 +30,14 @@ public class ConfigGraphics {
 	 * The scale of rendered image.
 	 */
 	public static Double renderScale = null;
-	
+	/**
+	 * The scale of the saved Tileset, impacts performance!
+	 */
 	public static Integer rasterScale = null;
+	/**
+	 * 
+	 */
+	public static String tilesetPath = null;
 
 	/**
 	 * Set config's values. Must be called prior to launching the game window.
@@ -39,12 +45,14 @@ public class ConfigGraphics {
 	 * @param resolution selected resolution
 	 * @param tileSize   selected tile size
 	 */
-	public ConfigGraphics(Resolution resolution, int tileSize, double renderScale, Integer rasterScale) {
+	public ConfigGraphics(Resolution resolution, int tileSize, double renderScale, Integer rasterScale, String tilesetPath) {
 		ConfigGraphics.resolutionWidth = resolution.getWidth();
 		ConfigGraphics.resolutionHeight = resolution.getHeight();
 		ConfigGraphics.tileSize = tileSize;
 		ConfigGraphics.renderScale = renderScale;
 		ConfigGraphics.rasterScale = rasterScale;
+		ConfigGraphics.tilesetPath = "res/tileset_" + tilesetPath + ".png";
+		System.out.println(ConfigGraphics.tilesetPath);
 	}
 
 }

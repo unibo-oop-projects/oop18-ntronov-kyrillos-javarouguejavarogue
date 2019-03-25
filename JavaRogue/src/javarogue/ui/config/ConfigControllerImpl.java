@@ -30,12 +30,27 @@ public class ConfigControllerImpl implements ConfigController {
 	public void saveResolution(Resolution resolution) {
 		this.model.setResolution(resolution);
 	}
+	
+	@Override
+	public List<String> getTileSets() {
+		return Arrays.asList("Default", "ASCII", "Custom");
+	}
+
+	@Override
+	public void saveTileSet(String tileset) {
+		this.model.setTileset(tileset);
+	}
 
 	@Override
 	public boolean launchGame() {
 		if (this.checkValidConfig()) {
 			// Build config
-			new ConfigGraphics(this.model.getResolution().get(), 16, 1.75, 5);
+			new ConfigGraphics(
+			this.model.getResolution().get(),
+			16,
+			1.75,
+			5,
+			this.model.getTileset().get());
 			// launch game window
 			// MVC init
 			GameModel gameModel = new GameModelImpl();
@@ -58,5 +73,4 @@ public class ConfigControllerImpl implements ConfigController {
 		}
 		return valid;
 	}
-
 }

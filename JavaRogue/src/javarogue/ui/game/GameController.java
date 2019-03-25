@@ -12,6 +12,7 @@ import javarogue.level.Level;
 public interface GameController {
 
 	/**
+	 * Links Model
 	 * 
 	 * @param model
 	 */
@@ -19,14 +20,16 @@ public interface GameController {
 
 	/**
 	 * 
-	 * @param level
+	 * Generates the Level data
+	 * 
+	 * @param level Depth of the level to generate.
 	 */
 	public void generateLevel(int level);
-	
+
 	/**
 	 * 
-	 * @return
+	 * @return Optional of the generated Level or Empty if none has been generated.
 	 */
 	public Optional<Level> getCurrentLevel();
-	
+
 }

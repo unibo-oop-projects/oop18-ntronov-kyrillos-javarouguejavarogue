@@ -62,12 +62,10 @@ public class GameViewImpl implements GameView {
 	
 	private void drawMatrix(Matrix<Tile> matrix, TileSet tileset) {
 		double scale = ConfigGraphics.renderScale;
-		for (int i = 0; i < matrix.getRows(); i++) {
-			for (int j = 0; j < matrix.getRows(); j++) {
-				this.graphics.drawImage(tileset.getTile(matrix.get(i, j)), j * ConfigGraphics.tileSize * scale,
-						i * ConfigGraphics.tileSize * scale, ConfigGraphics.tileSize * scale, ConfigGraphics.tileSize * scale);
-			}
-		}
+		matrix.doubleFor((i, j) -> {
+			this.graphics.drawImage(tileset.getTile(matrix.get(i, j)), j * ConfigGraphics.tileSize * scale,
+					i * ConfigGraphics.tileSize * scale, ConfigGraphics.tileSize * scale, ConfigGraphics.tileSize * scale);
+		});
 	}
 	
 }

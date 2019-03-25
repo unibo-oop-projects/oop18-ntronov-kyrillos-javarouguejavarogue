@@ -50,20 +50,34 @@ public class ConfigViewImpl implements ConfigView {
 		root.setHgap(10);
 		root.setVgap(10);
 		root.setPadding(new Insets(25, 25, 25, 25));
-		// Make title
-		Text title = new Text("Select Resolution");
-		title.setFont(Font.font("Tahoma", 20));
-		root.add(title, 0, 0);
+		// Make resolutions title
+		Text titleRes = new Text("Select Resolution");
+		titleRes.setFont(Font.font("Tahoma", 20));
+		root.add(titleRes, 0, 0);
 		// Make Resolution List
-		ListView<Resolution> list = new ListView<>();
-		list.setItems(FXCollections.observableArrayList(controller.getResolutionList()));
-		list.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<Resolution>() {
+		ListView<Resolution> listRes = new ListView<>();
+		listRes.setItems(FXCollections.observableArrayList(controller.getResolutionList()));
+		listRes.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<Resolution>() {
 			@Override
 			public void changed(ObservableValue<? extends Resolution> observable, Resolution oldValue, Resolution newValue) {
 				controller.saveResolution(newValue);
 			}
 		});
-		root.add(list, 0, 2);
+		root.add(listRes, 0, 2);
+		// Make tilesets title
+		Text titleTiles = new Text("Select Tileset");
+		titleTiles.setFont(Font.font("Tahoma", 20));
+		root.add(titleTiles, 1, 0);
+		// Make tilesets List
+		ListView<String> listTiles = new ListView<>();
+		listTiles.setItems(FXCollections.observableArrayList(controller.getTileSets()));
+		listTiles.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<String>() {
+			@Override
+			public void changed(ObservableValue<? extends String> observable, String oldValue, String newValue) {
+				controller.saveTileSet(newValue);
+			}
+		});
+		root.add(listTiles, 1, 2);
 		// Make start button
 		Button button = new Button("Start");
 		button.setPrefWidth(300);
@@ -83,7 +97,7 @@ public class ConfigViewImpl implements ConfigView {
 		});
 		root.add(button, 0, 3);
 		// Set Scene
-		return new Scene(root, 300, 400);
+		return new Scene(root, 500, 400);
 	}
 
 }
