@@ -1,6 +1,6 @@
 package javarogue.tileengine;
 
-import javarogue.config.ConfigView;
+import javarogue.config.ConfigGraphics;
 import javarogue.utility.Position;
 
 /**
@@ -19,7 +19,7 @@ public enum Tile {
 		public Position getOrigin() {
 			int tilesetRow = 0;
 			int tilesetColumn = 0;
-			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
+			return new Position(tilesetColumn * ConfigGraphics.tileSize, tilesetRow * ConfigGraphics.tileSize);
 		}
 	},
 	CORNER_NW {
@@ -28,7 +28,7 @@ public enum Tile {
 		public Position getOrigin() {
 			int tilesetRow = 0;
 			int tilesetColumn = 1;
-			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
+			return new Position(tilesetColumn * ConfigGraphics.tileSize, tilesetRow * ConfigGraphics.tileSize);
 		}
 
 	},
@@ -38,7 +38,7 @@ public enum Tile {
 		public Position getOrigin() {
 			int tilesetRow = 0;
 			int tilesetColumn = 2;
-			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
+			return new Position(tilesetColumn * ConfigGraphics.tileSize, tilesetRow * ConfigGraphics.tileSize);
 		}
 
 	},
@@ -48,7 +48,7 @@ public enum Tile {
 		public Position getOrigin() {
 			int tilesetRow = 0;
 			int tilesetColumn = 3;
-			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
+			return new Position(tilesetColumn * ConfigGraphics.tileSize, tilesetRow * ConfigGraphics.tileSize);
 		}
 
 	},
@@ -58,7 +58,7 @@ public enum Tile {
 		public Position getOrigin() {
 			int tilesetRow = 0;
 			int tilesetColumn = 4;
-			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
+			return new Position(tilesetColumn * ConfigGraphics.tileSize, tilesetRow * ConfigGraphics.tileSize);
 		}
 
 	},
@@ -68,7 +68,7 @@ public enum Tile {
 		public Position getOrigin() {
 			int tilesetRow = 0;
 			int tilesetColumn = 5;
-			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
+			return new Position(tilesetColumn * ConfigGraphics.tileSize, tilesetRow * ConfigGraphics.tileSize);
 		}
 
 	},
@@ -78,7 +78,7 @@ public enum Tile {
 		public Position getOrigin() {
 			int tilesetRow = 0;
 			int tilesetColumn = 6;
-			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
+			return new Position(tilesetColumn * ConfigGraphics.tileSize, tilesetRow * ConfigGraphics.tileSize);
 		}
 
 	},
@@ -88,7 +88,7 @@ public enum Tile {
 		public Position getOrigin() {
 			int tilesetRow = 0;
 			int tilesetColumn = 7;
-			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
+			return new Position(tilesetColumn * ConfigGraphics.tileSize, tilesetRow * ConfigGraphics.tileSize);
 		}
 
 	},
@@ -98,7 +98,7 @@ public enum Tile {
 		public Position getOrigin() {
 			int tilesetRow = 1;
 			int tilesetColumn = 0;
-			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
+			return new Position(tilesetColumn * ConfigGraphics.tileSize, tilesetRow * ConfigGraphics.tileSize);
 		}
 
 	},
@@ -108,7 +108,7 @@ public enum Tile {
 		public Position getOrigin() {
 			int tilesetRow = 1;
 			int tilesetColumn = 1;
-			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
+			return new Position(tilesetColumn * ConfigGraphics.tileSize, tilesetRow * ConfigGraphics.tileSize);
 		}
 
 	},
@@ -118,7 +118,7 @@ public enum Tile {
 		public Position getOrigin() {
 			int tilesetRow = 1;
 			int tilesetColumn = 2;
-			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
+			return new Position(tilesetColumn * ConfigGraphics.tileSize, tilesetRow * ConfigGraphics.tileSize);
 		}
 
 	},
@@ -128,7 +128,7 @@ public enum Tile {
 		public Position getOrigin() {
 			int tilesetRow = 1;
 			int tilesetColumn = 3;
-			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
+			return new Position(tilesetColumn * ConfigGraphics.tileSize, tilesetRow * ConfigGraphics.tileSize);
 		}
 
 	},
@@ -138,7 +138,7 @@ public enum Tile {
 		public Position getOrigin() {
 			int tilesetRow = 1;
 			int tilesetColumn = 4;
-			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
+			return new Position(tilesetColumn * ConfigGraphics.tileSize, tilesetRow * ConfigGraphics.tileSize);
 		}
 
 	},
@@ -147,7 +147,7 @@ public enum Tile {
 		public Position getOrigin() {
 			int tilesetRow = 1;
 			int tilesetColumn = 5;
-			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
+			return new Position(tilesetColumn * ConfigGraphics.tileSize, tilesetRow * ConfigGraphics.tileSize);
 		}
 	},
 	WATER {
@@ -156,7 +156,7 @@ public enum Tile {
 		public Position getOrigin() {
 			int tilesetRow = 1;
 			int tilesetColumn = 6;
-			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
+			return new Position(tilesetColumn * ConfigGraphics.tileSize, tilesetRow * ConfigGraphics.tileSize);
 		}
 
 	},
@@ -166,7 +166,7 @@ public enum Tile {
 		public Position getOrigin() {
 			int tilesetRow = 1;
 			int tilesetColumn = 7;
-			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
+			return new Position(tilesetColumn * ConfigGraphics.tileSize, tilesetRow * ConfigGraphics.tileSize);
 		}
 
 	},
@@ -176,7 +176,7 @@ public enum Tile {
 		public Position getOrigin() {
 			int tilesetRow = 2;
 			int tilesetColumn = 0;
-			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
+			return new Position(tilesetColumn * ConfigGraphics.tileSize, tilesetRow * ConfigGraphics.tileSize);
 		}
 
 	},
@@ -186,7 +186,7 @@ public enum Tile {
 		public Position getOrigin() {
 			int tilesetRow = 2;
 			int tilesetColumn = 1;
-			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
+			return new Position(tilesetColumn * ConfigGraphics.tileSize, tilesetRow * ConfigGraphics.tileSize);
 		}
 
 	},
@@ -196,7 +196,7 @@ public enum Tile {
 		public Position getOrigin() {
 			int tilesetRow = 2;
 			int tilesetColumn = 2;
-			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
+			return new Position(tilesetColumn * ConfigGraphics.tileSize, tilesetRow * ConfigGraphics.tileSize);
 		}
 
 	},
@@ -206,7 +206,7 @@ public enum Tile {
 		public Position getOrigin() {
 			int tilesetRow = 2;
 			int tilesetColumn = 3;
-			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
+			return new Position(tilesetColumn * ConfigGraphics.tileSize, tilesetRow * ConfigGraphics.tileSize);
 		}
 
 	},
@@ -216,7 +216,7 @@ public enum Tile {
 		public Position getOrigin() {
 			int tilesetRow = 2;
 			int tilesetColumn = 4;
-			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
+			return new Position(tilesetColumn * ConfigGraphics.tileSize, tilesetRow * ConfigGraphics.tileSize);
 		}
 
 	},
@@ -226,7 +226,7 @@ public enum Tile {
 		public Position getOrigin() {
 			int tilesetRow = 2;
 			int tilesetColumn = 5;
-			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
+			return new Position(tilesetColumn * ConfigGraphics.tileSize, tilesetRow * ConfigGraphics.tileSize);
 		}
 
 	},
@@ -236,7 +236,7 @@ public enum Tile {
 		public Position getOrigin() {
 			int tilesetRow = 2;
 			int tilesetColumn = 6;
-			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
+			return new Position(tilesetColumn * ConfigGraphics.tileSize, tilesetRow * ConfigGraphics.tileSize);
 		}
 
 	},
@@ -246,7 +246,7 @@ public enum Tile {
 		public Position getOrigin() {
 			int tilesetRow = 2;
 			int tilesetColumn = 7;
-			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
+			return new Position(tilesetColumn * ConfigGraphics.tileSize, tilesetRow * ConfigGraphics.tileSize);
 		}
 
 	},
@@ -256,7 +256,7 @@ public enum Tile {
 		public Position getOrigin() {
 			int tilesetRow = 3;
 			int tilesetColumn = 0;
-			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
+			return new Position(tilesetColumn * ConfigGraphics.tileSize, tilesetRow * ConfigGraphics.tileSize);
 		}
 
 	},
@@ -266,7 +266,7 @@ public enum Tile {
 		public Position getOrigin() {
 			int tilesetRow = 3;
 			int tilesetColumn = 1;
-			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
+			return new Position(tilesetColumn * ConfigGraphics.tileSize, tilesetRow * ConfigGraphics.tileSize);
 		}
 
 	},
@@ -276,7 +276,7 @@ public enum Tile {
 		public Position getOrigin() {
 			int tilesetRow = 3;
 			int tilesetColumn = 2;
-			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
+			return new Position(tilesetColumn * ConfigGraphics.tileSize, tilesetRow * ConfigGraphics.tileSize);
 		}
 
 	},
@@ -286,7 +286,7 @@ public enum Tile {
 		public Position getOrigin() {
 			int tilesetRow = 3;
 			int tilesetColumn = 3;
-			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
+			return new Position(tilesetColumn * ConfigGraphics.tileSize, tilesetRow * ConfigGraphics.tileSize);
 		}
 
 	},
@@ -296,7 +296,7 @@ public enum Tile {
 		public Position getOrigin() {
 			int tilesetRow = 3;
 			int tilesetColumn = 4;
-			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
+			return new Position(tilesetColumn * ConfigGraphics.tileSize, tilesetRow * ConfigGraphics.tileSize);
 		}
 
 	},
@@ -307,7 +307,7 @@ public enum Tile {
 		public Position getOrigin() {
 			int tilesetRow = 4;
 			int tilesetColumn = 0;
-			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
+			return new Position(tilesetColumn * ConfigGraphics.tileSize, tilesetRow * ConfigGraphics.tileSize);
 		}
 
 	},
@@ -318,7 +318,7 @@ public enum Tile {
 		public Position getOrigin() {
 			int tilesetRow = 4;
 			int tilesetColumn = 1;
-			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
+			return new Position(tilesetColumn * ConfigGraphics.tileSize, tilesetRow * ConfigGraphics.tileSize);
 		}
 
 	},
@@ -329,7 +329,7 @@ public enum Tile {
 		public Position getOrigin() {
 			int tilesetRow = 4;
 			int tilesetColumn = 2;
-			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
+			return new Position(tilesetColumn * ConfigGraphics.tileSize, tilesetRow * ConfigGraphics.tileSize);
 		}
 
 	},
@@ -340,7 +340,7 @@ public enum Tile {
 		public Position getOrigin() {
 			int tilesetRow = 4;
 			int tilesetColumn = 3;
-			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
+			return new Position(tilesetColumn * ConfigGraphics.tileSize, tilesetRow * ConfigGraphics.tileSize);
 		}
 
 	},
@@ -351,7 +351,7 @@ public enum Tile {
 		public Position getOrigin() {
 			int tilesetRow = 4;
 			int tilesetColumn = 4;
-			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
+			return new Position(tilesetColumn * ConfigGraphics.tileSize, tilesetRow * ConfigGraphics.tileSize);
 		}
 
 	},
@@ -362,7 +362,7 @@ public enum Tile {
 		public Position getOrigin() {
 			int tilesetRow = 5;
 			int tilesetColumn = 0;
-			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
+			return new Position(tilesetColumn * ConfigGraphics.tileSize, tilesetRow * ConfigGraphics.tileSize);
 		}
 
 	},
@@ -373,7 +373,7 @@ public enum Tile {
 		public Position getOrigin() {
 			int tilesetRow = 5;
 			int tilesetColumn = 1;
-			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
+			return new Position(tilesetColumn * ConfigGraphics.tileSize, tilesetRow * ConfigGraphics.tileSize);
 		}
 
 	},
@@ -384,7 +384,7 @@ public enum Tile {
 		public Position getOrigin() {
 			int tilesetRow = 5;
 			int tilesetColumn = 2;
-			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
+			return new Position(tilesetColumn * ConfigGraphics.tileSize, tilesetRow * ConfigGraphics.tileSize);
 		}
 
 	},
@@ -395,7 +395,7 @@ public enum Tile {
 		public Position getOrigin() {
 			int tilesetRow = 5;
 			int tilesetColumn = 3;
-			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
+			return new Position(tilesetColumn * ConfigGraphics.tileSize, tilesetRow * ConfigGraphics.tileSize);
 		}
 
 	},
@@ -405,7 +405,7 @@ public enum Tile {
 		public Position getOrigin() {
 			int tilesetRow = 6;
 			int tilesetColumn = 0;
-			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
+			return new Position(tilesetColumn * ConfigGraphics.tileSize, tilesetRow * ConfigGraphics.tileSize);
 		}
 
 	},
@@ -415,7 +415,7 @@ public enum Tile {
 		public Position getOrigin() {
 			int tilesetRow = 6;
 			int tilesetColumn = 1;
-			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
+			return new Position(tilesetColumn * ConfigGraphics.tileSize, tilesetRow * ConfigGraphics.tileSize);
 		}
 
 	},
@@ -425,7 +425,7 @@ public enum Tile {
 		public Position getOrigin() {
 			int tilesetRow = 7;
 			int tilesetColumn = 0;
-			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
+			return new Position(tilesetColumn * ConfigGraphics.tileSize, tilesetRow * ConfigGraphics.tileSize);
 		}
 
 	},
@@ -435,7 +435,7 @@ public enum Tile {
 		public Position getOrigin() {
 			int tilesetRow = 7;
 			int tilesetColumn = 1;
-			return new Position(tilesetColumn * ConfigView.tileSize, tilesetRow * ConfigView.tileSize);
+			return new Position(tilesetColumn * ConfigGraphics.tileSize, tilesetRow * ConfigGraphics.tileSize);
 		}
 
 	};

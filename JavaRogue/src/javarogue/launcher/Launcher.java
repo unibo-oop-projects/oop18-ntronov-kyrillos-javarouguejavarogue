@@ -2,19 +2,12 @@ package javarogue.launcher;
 
 import javafx.application.Application;
 import javafx.stage.Stage;
-import javarogue.config.ConfigView;
-import javarogue.generation.algorithms.GenerationSewers;
-import javarogue.level.Level;
-import javarogue.tileengine.TileSet;
-import javarogue.utility.Command;
-import javarogue.window.configwindow.ConfigWindowController;
-import javarogue.window.configwindow.ConfigWindowControllerImpl;
-import javarogue.window.configwindow.ConfigWindowModel;
-import javarogue.window.configwindow.ConfigWindowModelImpl;
-import javarogue.window.configwindow.ConfigWindowView;
-import javarogue.window.configwindow.ConfigWindowViewImpl;
-import javarogue.window.gamewindow.GameWindowView;
-import javarogue.window.gamewindow.GameWindowViewImpl;
+import javarogue.ui.config.ConfigController;
+import javarogue.ui.config.ConfigControllerImpl;
+import javarogue.ui.config.ConfigModel;
+import javarogue.ui.config.ConfigModelImpl;
+import javarogue.ui.config.ConfigView;
+import javarogue.ui.config.ConfigViewImpl;
 
 /**
  * 
@@ -30,61 +23,21 @@ public class Launcher extends Application {
 		launch();
 	}
 
-	// TODO Decide what to do with PrimaryStage
 	@Override
 	public void start(Stage PrimaryStage) throws Exception {
-		// Create a new Stage, the top-layer container in JavaFX, to show the config
-		// window.
-		Stage configStage = new Stage();
-		// Launch the config window as the passed Stage
-		launchConfig(configStage);
+		// Launch the configuration window
+		launchConfig();
 	}
 
-	// Initialize MVC, set the scene in the passed stage
-	private void launchConfig(Stage configStage) {
-		// MVC init
-		ConfigWindowController configController = new ConfigWindowControllerImpl();
-		ConfigWindowModel configModel = new ConfigWindowModelImpl();
-		ConfigWindowView configView = new ConfigWindowViewImpl();
-		configController.setModel(configModel);
-		configController.setView(configView);
-		configView.setController(configController);
-		configView.setStage(configStage);
-		/*
-		 * Define a Command with Lambda. The Command is passed as config's "Start"
-		 * button behavior. Data is cast to ConfigView. TODO decide whether having a
-		 * cast is worth it.
-		 */
-		Command startCommand = new Command() {
-
-			@Override
-			public void execute(Object data) {
-				// TODO Add tilesize to config
-				ConfigWindowView view = (ConfigWindowView) data;
-				view.close();
-				new ConfigView(configModel.getResolution(), 16, 1.5);
-				// Launch the Game Window in a new Stage.
-				Stage gameStage = new Stage();
-				launchGame(gameStage);
-			}
-
-		};
-		configController.setStartButtonCommand(startCommand);
-		// Finally, show the window.
-		configView.open();
-	}
-
-	// TODO implement M and C.
-	private void launchGame(Stage gameStage) {
-		// MVC init
-		GameWindowView gameView = new GameWindowViewImpl();
-		gameView.setStage(gameStage);
-		// Finally, show the window.
-		gameView.open();
-		//TODO TMP Debug and testing implementaion
-		Level level = new Level(new GenerationSewers(), new TileSet("res/tileset.png"), 0, 0, 0);
-		level.generate();
-		gameView.drawLevel(level);
+	private void launchConfig() {
+		// init MVC
+		ConfigController controller = new ConfigControllerImpl();
+		ConfigModel model = new ConfigModelImpl();
+		ConfigView view = new ConfigViewImpl();
+		controller.setModel(model);
+		view.setController(controller);
+		// Show view
+		view.open();
 	}
 
 }

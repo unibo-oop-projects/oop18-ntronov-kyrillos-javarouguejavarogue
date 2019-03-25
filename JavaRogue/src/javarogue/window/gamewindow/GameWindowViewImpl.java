@@ -5,7 +5,7 @@ import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.layout.GridPane;
 import javafx.stage.Stage;
-import javarogue.config.ConfigView;
+import javarogue.config.ConfigGraphics;
 import javarogue.generation.DungeonFactory;
 import javarogue.generation.DungeonFactoryImpl;
 import javarogue.level.Level;
@@ -32,8 +32,8 @@ public class GameWindowViewImpl implements GameWindowView {
 
 	@Override
 	public void open() {
-		this.stage.setWidth(ConfigView.resolutionWidth);
-		this.stage.setHeight(ConfigView.resolutionHeight);
+		this.stage.setWidth(ConfigGraphics.resolutionWidth);
+		this.stage.setHeight(ConfigGraphics.resolutionHeight);
 		this.stage.setScene(this.buildScene());
 		this.stage.setResizable(false);
 		this.stage.show();
@@ -66,11 +66,11 @@ public class GameWindowViewImpl implements GameWindowView {
 	}
 
 	private void drawMatrix(Matrix<Tile> matrix, Level level) {
-		double scale = ConfigView.renderScale;
+		double scale = ConfigGraphics.renderScale;
 		for (int i = 0; i < matrix.getRows(); i++) {
 			for (int j = 0; j < matrix.getRows(); j++) {
-				this.graphics.drawImage(level.getTileSet().getTile(matrix.get(i, j)), j * ConfigView.tileSize * scale,
-						i * ConfigView.tileSize * scale, ConfigView.tileSize * scale, ConfigView.tileSize * scale);
+				this.graphics.drawImage(level.getTileSet().getTile(matrix.get(i, j)), j * ConfigGraphics.tileSize * scale,
+						i * ConfigGraphics.tileSize * scale, ConfigGraphics.tileSize * scale, ConfigGraphics.tileSize * scale);
 			}
 		}
 	}

@@ -12,7 +12,7 @@ import javarogue.utility.Resolution;
  * set to null prior to calling the builder.
  *
  */
-public class ConfigView {
+public class ConfigGraphics {
 
 	/**
 	 * The game window resolution width in pixels.
@@ -35,11 +35,11 @@ public class ConfigView {
 	 * @param resolution selected resolution
 	 * @param tileSize   selected tile size
 	 */
-	public ConfigView(Resolution resolution, int tileSize, double renderScale) {
-		ConfigView.resolutionWidth = resolution.getWidth();
-		ConfigView.resolutionHeight = resolution.getHeight();
-		ConfigView.tileSize = tileSize;
-		ConfigView.renderScale = renderScale;
+	public ConfigGraphics(Resolution resolution, int tileSize, double renderScale) {
+		ConfigGraphics.resolutionWidth = resolution.getWidth();
+		ConfigGraphics.resolutionHeight = resolution.getHeight();
+		ConfigGraphics.tileSize = tileSize;
+		ConfigGraphics.renderScale = renderScale;
 	}
 
 }

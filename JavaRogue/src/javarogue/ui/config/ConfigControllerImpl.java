@@ -8,7 +8,7 @@ import javarogue.utility.Resolution;
 public class ConfigControllerImpl implements ConfigController {
 
 	private ConfigModel model;
-	
+
 	@Override
 	public void setModel(ConfigModel model) {
 		this.model = model;
@@ -26,8 +26,20 @@ public class ConfigControllerImpl implements ConfigController {
 
 	@Override
 	public boolean launchGame() {
-		// TODO Auto-generated method stub
-		return false;
+		// TODO launch game
+		if (this.checkValidConfig()) {
+			return true;
+		} else {
+			return false;
+		}
+	}
+
+	private boolean checkValidConfig() {
+		boolean valid = true;
+		if (!this.model.getResolution().isPresent()) {
+			valid = false;
+		}
+		return valid;
 	}
 
 }

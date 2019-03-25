@@ -76,6 +76,8 @@ public class ConfigViewImpl implements ConfigView {
 					alert.setHeaderText(null);
 					alert.setContentText("Please, select all the options.");
 					alert.showAndWait();
+				} else {
+					close();
 				}
 			}
 		});
