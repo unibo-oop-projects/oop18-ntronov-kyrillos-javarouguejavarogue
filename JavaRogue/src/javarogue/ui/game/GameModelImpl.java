@@ -13,14 +13,28 @@ public class GameModelImpl implements GameModel {
 	
 	@Override
 	public void generateLevel(int level) {
-		// TODO implement level system
-		this.level = Optional.of(new Level(new GenerationSewers(), new TileSet(ConfigGraphics.tilesetPath), 40, 40, 10));
+		this.level = Optional.of(this.makeLevelParameters(level));
 		this.level.get().generate();
 	}
 
 	@Override
 	public Optional<Level> getLevel() {
 		return this.level;
+	}
+	
+	private Level makeLevelParameters(int level) {
+		// TODO Expand level system
+		Level newLevel;
+		switch(level) {
+		case 0: newLevel = new Level(new GenerationSewers(30, 30, 8), new TileSet(ConfigGraphics.tilesetPath), 40, 40, 10);
+			break;
+		case 1: newLevel = new Level(new GenerationSewers(40, 40, 10), new TileSet(ConfigGraphics.tilesetPath), 40, 40, 10);
+			break;
+		case 2: newLevel = new Level(new GenerationSewers(50, 50, 14), new TileSet(ConfigGraphics.tilesetPath), 40, 40, 10);
+			break;
+		default: newLevel = null;		
+		}
+		return newLevel;
 	}
 
 }

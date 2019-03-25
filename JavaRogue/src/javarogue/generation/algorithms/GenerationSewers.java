@@ -6,7 +6,6 @@ import java.util.Map;
 import java.util.Map.Entry;
 import java.util.Random;
 
-import javarogue.config.ConfigGame;
 import javarogue.generation.corridor.Corridor;
 import javarogue.generation.corridor.CorridorImpl;
 import javarogue.generation.rooms.Room;
@@ -24,24 +23,33 @@ public class GenerationSewers implements GenerationAlgorithm {
 
 	private Matrix<Tile> dungeon;
 	private Matrix<Tile> objects;
-	private List<Room> rooms = new LinkedList<>();
-	private int MIN_ROOMS = 10;
+	private List<Room> rooms;
+	private int roomNumber;
+	private int width;
+	private int height;
 	
 	private boolean hasThievesDen = false;
 	private boolean hasAngelFountain = false;
 	private int ratNestCount = 0;
 	private int slimeRoomCount = 0;
+	
+	public GenerationSewers(int width, int height, int roomNumber) {
+		this.rooms = new LinkedList<>();
+		this.width = width;
+		this.height = height;
+		this.roomNumber = roomNumber;
+	}
 
 	@Override
 	public Matrix<Tile> generateTiles() {
 		// Create the level.
-		dungeon = new Matrix<Tile>(ConfigGame.levelSize, ConfigGame.levelSize);
+		dungeon = new Matrix<Tile>(this.height, this.width);
 		// Prepare for generation
 		dungeon.fill(Tile.VOID);
 		// Add terrain features
 		this.makeFeatures();
 		// Make some simple rooms
-		this.generateRooms(this.MIN_ROOMS + new Random().nextInt(3));
+		this.generateRooms(this.roomNumber + new Random().nextInt(3));
 		// Connect all the rooms with corridors
 		this.connectRooms();
 		// Add missing walls
@@ -55,7 +63,7 @@ public class GenerationSewers implements GenerationAlgorithm {
 	@Override
 	public Matrix<Tile> generateObjects(){
 		// Create the objects layer
-		objects = new Matrix<Tile>(ConfigGame.levelSize, ConfigGame.levelSize);
+		objects = new Matrix<Tile>(this.height, this.width);
 		// Prepare for overlaying
 		objects.fill(Tile.ALPHA);
 		// Make doors
@@ -80,7 +88,7 @@ public class GenerationSewers implements GenerationAlgorithm {
 		// While generated rooms are less than num
 		while(rooms.size() < num) {
 			// Select a random point within game boundries
-			randomOrigin = new Position(new Random().nextInt(ConfigGame.levelSize), new Random().nextInt(ConfigGame.levelSize));
+			randomOrigin = new Position(new Random().nextInt(this.height), new Random().nextInt(this.width));
 			// Init a room
 			Room room = this.randomSewerRoom(randomOrigin);
 			// Try to make a room
@@ -382,7 +390,7 @@ public class GenerationSewers implements GenerationAlgorithm {
 	
 	private void makeObjects() {
 		for(Room r : this.rooms) {
-			//TODO super weird bug, if I change != null to isempty or optional everything breaks.
+			//TODO super weird bug, if I change != null to is empty or optional everything breaks.
 			if(r.getObjectCoordinates() != null) {
 				// Special rooms
 				for(Entry<Position, Tile> e : r.getObjectCoordinates().entrySet()) {

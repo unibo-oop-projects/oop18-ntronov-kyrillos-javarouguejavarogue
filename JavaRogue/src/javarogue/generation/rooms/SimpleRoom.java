@@ -7,7 +7,6 @@ import java.util.Map;
 import java.util.Random;
 import java.util.Map.Entry;
 
-import javarogue.config.ConfigGame;
 import javarogue.generation.rooms.Room;
 import javarogue.tileengine.Tile;
 import javarogue.utility.Matrix;
@@ -107,13 +106,13 @@ public class SimpleRoom implements Room {
 		int originRow = origin.getX();
 		int originCol = origin.getY();
 		// Check if origin is in bounds (should be handled by the caller...).
-		if(originRow < 0 || originRow >= ConfigGame.levelSize || originCol < 0 || originCol >= ConfigGame.levelSize) {
+		if(originRow < 0 || originRow >= this.map.getRows() || originCol < 0 || originCol >= this.map.getCols()) {
 			isInBounds = false;
 		} else {
 			// If origin is in bounds, check if max height and max width are in bounds.
 			int maxRow = origin.getX() + this.height;
 			int maxCol = origin.getY() + this.width;
-			if(maxRow < 0 || maxRow >= ConfigGame.levelSize || maxCol < 0 || maxCol >= ConfigGame.levelSize) {
+			if(maxRow < 0 || maxRow >= this.map.getRows() || maxCol < 0 || maxCol >= this.map.getCols()) {
 				isInBounds = false;
 			}
 		}

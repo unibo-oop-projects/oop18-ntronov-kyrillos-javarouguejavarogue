@@ -16,6 +16,8 @@ public class GameViewImpl implements GameView {
 	private GameController controller;
 	private GraphicsContext graphics;
 	private Stage stage;
+	// TODO remember to remove
+	int i = 0;
 	
 	@Override
 	public void setController(GameController controller) {
@@ -52,9 +54,10 @@ public class GameViewImpl implements GameView {
 		GridPane pane = new GridPane();
 		pane.add(canvas, 0, 0);
 		// TODO tmp implementation
-		Scene scene = new Scene(pane);
-		scene.setOnKeyPressed(e -> {
-			controller.generateLevel(0);
+		Scene scene = new Scene(pane);		
+		scene.setOnKeyPressed(e -> {		
+			controller.generateLevel(i);
+			i = (i + 1) % 3;
 			this.render();
 		});
 		return scene;

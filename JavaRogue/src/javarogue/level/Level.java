@@ -27,9 +27,6 @@ public class Level {
 	}
 	
 	public void generate() {
-		//TODO tmp debug
-		this.generator = new GenerationSewers();
-		
 		this.tileMap = this.generator.generateTiles();
 		this.objectMap = this.generator.generateObjects();
 	}

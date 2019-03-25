@@ -12,10 +12,7 @@ import javarogue.utility.Matrix;
  * Temple - depth 6 
  *
  */
-public interface DungeonFactory {
+public interface LevelFactory {
 
-	public Matrix<Tile> generateSewersTiles();
-	
-	public Matrix<Tile> generateSewersObjects();
 	
 }
