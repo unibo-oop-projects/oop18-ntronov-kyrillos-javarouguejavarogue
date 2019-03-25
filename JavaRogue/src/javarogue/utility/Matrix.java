@@ -70,11 +70,9 @@ public class Matrix<X> implements Iterable<X> {
 	 * @param filler The element to fill the matrix with.
 	 */
 	public void fill(X filler) {
-		for (int i = 0; i < rows; i++) {
-			for (int j = 0; j < cols; j++) {
-				this.set(i, j, filler);
-			}
-		}
+		this.doubleFor((i, j) -> {
+			this.set(i, j, filler);
+		});
 	}
 
 	/**
