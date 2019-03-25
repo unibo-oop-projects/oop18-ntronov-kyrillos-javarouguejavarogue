@@ -22,8 +22,8 @@ public class TileSet {
 	private Image tileset;
 	// Tileset size constants.
 	// IMPORTANT: Remember to update once the tileset size has been finalized.
-	private final int tilesetWidth = 128;
-	private final int tilesetHeight = 128;
+	private final int tilesetWidth = 128 * ConfigGraphics.rasterScale;
+	private final int tilesetHeight = 128 * ConfigGraphics.rasterScale;
 
 	/**
 	 * Loads a tileset.
@@ -50,8 +50,8 @@ public class TileSet {
 	 */
 	public Image getTile(Tile tile) {
 		Position origin = tile.getOrigin();
-		return new WritableImage(tileset.getPixelReader(), origin.getX(), origin.getY(), ConfigGraphics.tileSize,
-				ConfigGraphics.tileSize);
+		return new WritableImage(tileset.getPixelReader(), origin.getX()  * ConfigGraphics.rasterScale, origin.getY()  * ConfigGraphics.rasterScale, ConfigGraphics.tileSize * ConfigGraphics.rasterScale,
+				ConfigGraphics.tileSize * ConfigGraphics.rasterScale);
 	}
 
 }

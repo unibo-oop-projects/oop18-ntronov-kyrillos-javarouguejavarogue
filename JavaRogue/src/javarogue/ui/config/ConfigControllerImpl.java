@@ -35,7 +35,7 @@ public class ConfigControllerImpl implements ConfigController {
 	public boolean launchGame() {
 		if (this.checkValidConfig()) {
 			// Build config
-			new ConfigGraphics(this.model.getResolution().get(), 16, 2);
+			new ConfigGraphics(this.model.getResolution().get(), 16, 1.75, 5);
 			// launch game window
 			// MVC init
 			GameModel gameModel = new GameModelImpl();

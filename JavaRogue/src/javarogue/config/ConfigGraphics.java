@@ -26,8 +26,12 @@ public class ConfigGraphics {
 	 * The tileset's single tile size (16 x 16, 32 x 32 etc...)
 	 */
 	public static Integer tileSize = null;
-	
+	/**
+	 * The scale of rendered image.
+	 */
 	public static Double renderScale = null;
+	
+	public static Integer rasterScale = null;
 
 	/**
 	 * Set config's values. Must be called prior to launching the game window.
@@ -35,11 +39,12 @@ public class ConfigGraphics {
 	 * @param resolution selected resolution
 	 * @param tileSize   selected tile size
 	 */
-	public ConfigGraphics(Resolution resolution, int tileSize, double renderScale) {
+	public ConfigGraphics(Resolution resolution, int tileSize, double renderScale, Integer rasterScale) {
 		ConfigGraphics.resolutionWidth = resolution.getWidth();
 		ConfigGraphics.resolutionHeight = resolution.getHeight();
 		ConfigGraphics.tileSize = tileSize;
 		ConfigGraphics.renderScale = renderScale;
+		ConfigGraphics.rasterScale = rasterScale;
 	}
 
 }

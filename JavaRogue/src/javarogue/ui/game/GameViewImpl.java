@@ -55,7 +55,6 @@ public class GameViewImpl implements GameView {
 		Scene scene = new Scene(pane);
 		scene.setOnKeyPressed(e -> {
 			controller.generateLevel(0);
-			System.out.println(controller.getCurrentLevel());
 			this.render();
 		});
 		return scene;
