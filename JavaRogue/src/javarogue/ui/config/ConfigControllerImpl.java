@@ -4,6 +4,12 @@ import java.util.Arrays;
 import java.util.List;
 
 import javarogue.config.ConfigGraphics;
+import javarogue.ui.game.GameController;
+import javarogue.ui.game.GameControllerImpl;
+import javarogue.ui.game.GameModel;
+import javarogue.ui.game.GameModelImpl;
+import javarogue.ui.game.GameView;
+import javarogue.ui.game.GameViewImpl;
 import javarogue.utility.Resolution;
 
 public class ConfigControllerImpl implements ConfigController {
@@ -29,8 +35,16 @@ public class ConfigControllerImpl implements ConfigController {
 	public boolean launchGame() {
 		if (this.checkValidConfig()) {
 			// Build config
-			new ConfigGraphics(this.model.getResolution().get(), 16, 0.75);
+			new ConfigGraphics(this.model.getResolution().get(), 16, 2);
 			// launch game window
+			// MVC init
+			GameModel gameModel = new GameModelImpl();
+			GameController gameController = new GameControllerImpl();
+			GameView gameView = new GameViewImpl();
+			gameController.setModel(gameModel);
+			gameView.setController(gameController);
+			// Show window
+			gameView.open();
 			return true;
 		} else {
 			return false;

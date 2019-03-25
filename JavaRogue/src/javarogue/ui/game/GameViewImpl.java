@@ -38,6 +38,7 @@ public class GameViewImpl implements GameView {
 	public void open() {
 		this.stage = new Stage();
 		this.stage.setScene(this.buildScene());
+		this.stage.show();
 	}
 
 	@Override
@@ -53,6 +54,9 @@ public class GameViewImpl implements GameView {
 		// TODO tmp implementation
 		Scene scene = new Scene(pane);
 		scene.setOnKeyPressed(e -> {
+			controller.generateLevel(0);
+			System.out.println(controller.getCurrentLevel());
+			this.render();
 		});
 		return scene;
 	}
