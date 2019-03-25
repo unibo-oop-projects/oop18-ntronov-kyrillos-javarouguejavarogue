@@ -18,7 +18,7 @@ public class GameViewImpl implements GameView {
 	private Stage stage;
 	// TODO remember to remove
 	int i = 0;
-	
+
 	@Override
 	public void setController(GameController controller) {
 		this.controller = controller;
@@ -27,7 +27,7 @@ public class GameViewImpl implements GameView {
 	@Override
 	public void render() {
 		Level level;
-		if(!this.controller.getCurrentLevel().isPresent()) {
+		if (!this.controller.getCurrentLevel().isPresent()) {
 			throw new IllegalStateException("Cannot render non-existing level!");
 		} else {
 			level = this.controller.getCurrentLevel().get();
@@ -47,28 +47,29 @@ public class GameViewImpl implements GameView {
 	public void close() {
 		this.stage.close();
 	}
-	
+
 	private Scene buildScene() {
 		Canvas canvas = new Canvas(ConfigGraphics.resolutionWidth, ConfigGraphics.resolutionHeight);
 		this.graphics = canvas.getGraphicsContext2D();
 		GridPane pane = new GridPane();
 		pane.add(canvas, 0, 0);
 		// TODO tmp implementation
-		Scene scene = new Scene(pane);		
-		scene.setOnKeyPressed(e -> {		
+		Scene scene = new Scene(pane);
+		scene.setOnKeyPressed(e -> {
 			controller.generateLevel(i);
 			i = (i + 1) % 3;
 			this.render();
 		});
 		return scene;
 	}
-	
+
 	private void drawMatrix(Matrix<Tile> matrix, TileSet tileset) {
 		double scale = ConfigGraphics.renderScale;
 		matrix.doubleFor((i, j) -> {
 			this.graphics.drawImage(tileset.getTile(matrix.get(i, j)), j * ConfigGraphics.tileSize * scale,
-					i * ConfigGraphics.tileSize * scale, ConfigGraphics.tileSize * scale, ConfigGraphics.tileSize * scale);
+					i * ConfigGraphics.tileSize * scale, ConfigGraphics.tileSize * scale,
+					ConfigGraphics.tileSize * scale);
 		});
 	}
-	
+
 }
