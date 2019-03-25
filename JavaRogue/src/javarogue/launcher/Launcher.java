@@ -17,7 +17,11 @@ import javarogue.ui.config.ConfigViewImpl;
  */
 public class Launcher extends Application {
 
-	// Entry point
+	/**
+	 * Entry point of the application
+	 * 
+	 * @param arguments
+	 */
 	public static void main(String... args) {
 		// Launch JavaFX application
 		launch();
@@ -29,6 +33,9 @@ public class Launcher extends Application {
 		launchConfig();
 	}
 
+	/**
+	 * Launches Configuration
+	 */
 	private void launchConfig() {
 		// init MVC
 		ConfigController controller = new ConfigControllerImpl();

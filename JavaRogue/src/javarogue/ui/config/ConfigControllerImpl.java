@@ -3,6 +3,7 @@ package javarogue.ui.config;
 import java.util.Arrays;
 import java.util.List;
 
+import javarogue.config.ConfigGraphics;
 import javarogue.utility.Resolution;
 
 public class ConfigControllerImpl implements ConfigController {
@@ -26,8 +27,10 @@ public class ConfigControllerImpl implements ConfigController {
 
 	@Override
 	public boolean launchGame() {
-		// TODO launch game
 		if (this.checkValidConfig()) {
+			// Build config
+			new ConfigGraphics(this.model.getResolution().get(), 16, 0.75);
+			// launch game window
 			return true;
 		} else {
 			return false;
