@@ -18,8 +18,8 @@ public class HungerImpl implements Hunger{
 	@Override
 	public void decrease() {
 		// TODO Auto-generated method stub
-		this.hungerLevel--;
-		
+		if (this.hungerLevel > 0)
+			this.hungerLevel--;
 	}
 
 	@Override
