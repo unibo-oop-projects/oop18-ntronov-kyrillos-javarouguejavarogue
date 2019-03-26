@@ -1,3 +1,4 @@
+package javarogue.character;
 
 public abstract class Character {
 	private int posX;

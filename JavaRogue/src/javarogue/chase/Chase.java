@@ -1,4 +1,7 @@
+package javarogue.chase;
+
 import java.util.Random;
+import javarogue.character.*;
 
 public class Chase{
 	
@@ -27,36 +30,27 @@ public class Chase{
 		final double hypotenuse = Math.sqrt(Math.pow(distX,2)+Math.pow(distY,2));
 		
 		if(hypotenuse<enemy.getRadius()) {
-			enemy.setActivation(true);
+//chase character
 		}
 		else {
-			enemy.setActivation(false);
+//nothing
 		}
 		return;
 	}
 	
 	public void moveX() {
-		if(enemy.getActivation()==true) {
 			if(distX<0)
 				enemy.setPosX(enemy.getPosX()+1);
 			else
 				enemy.setPosX(enemy.getPosX()-1);
-			return;
-		}
-		else
-			return;
-		
+			return;		
 	}
 	
 	public void moveY() {
-		if(enemy.getActivation()==true) {
 			if(distY<0)
 				enemy.setPosY(enemy.getPosY()+1);
 			else
 				enemy.setPosY(enemy.getPosY()-1);
-			return;
-		}
-		else
 			return;
 	}
 	
