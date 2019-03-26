@@ -1,7 +1,6 @@
 package javarogue.playablecharacter;
 
 import java.util.Map;
-import java.util.Optional;
 
 import javarogue.behaviourmodules.StatNames;
 
@@ -39,4 +38,8 @@ public interface BodyPart {
 	 * @param toEquip the object to be equipped
 	 */
 	//void equipObject(GameObject toEquip);
+	/**
+	 * Method that allows the bodyPart to levelUp and raise its stats
+	 */
+	void levelUpPart();
 }

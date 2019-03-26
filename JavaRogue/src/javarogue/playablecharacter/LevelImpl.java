@@ -1,4 +1,7 @@
 package javarogue.playablecharacter;
+
+import java.util.List;
+
 /**
  *  Class that implements the interface Level
  */
@@ -9,6 +12,8 @@ public class LevelImpl implements Level {
 	private int totalExperience;
 	private int currentExperience;
 	private final int levelCap = EXPERIENCE_TO_LEVEL_UP.length;
+	private PlayableCharacter character;
+	private List<BodyPart> characterBodyParts;
 	
 	public LevelImpl() {
 		// TODO Auto-generated constructor stub
@@ -48,10 +53,23 @@ public class LevelImpl implements Level {
 	/**
 	 * Method that permits the level to be raised.
 	 */
-	private void raiseLevel() {
+	@Override
+	public void raiseLevel() {
 		// TODO Auto-generated method stub
 		this.currentLevel++;
 		this.currentExperience = 0;
+		for (final BodyPart bp : this.characterBodyParts) {
+			bp.levelUpPart();
+		}
+		this.character.raiseStats();
+		
+	}
+
+	@Override
+	public void addCharacter(PlayableCharacter character) {
+		// TODO Auto-generated method stub
+		this.character = character;
+		this.characterBodyParts = character.getBodyParts();
 	}
 
 }

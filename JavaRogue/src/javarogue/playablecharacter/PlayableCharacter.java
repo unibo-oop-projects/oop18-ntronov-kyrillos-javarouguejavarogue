@@ -19,15 +19,15 @@ import javarogue.utility.Position;
 public class PlayableCharacter {
 
 	private Position position;
-	private Level characterLevel; //livello del personaggio
+	private final Level characterLevel; //livello del personaggio
 	private final List<BodyPart> bodyParts;
-	private Optional<BodyPart> selectedBodyPart;
+	private final Optional<BodyPart> selectedBodyPart;
 	private final Skill skill;
 	//private List<GameObject> inventory; //inventario: bisogna aspettare
-	private Map<StatNames, Integer> statistics;
-	private Condition condition;
-	private Hunger hunger;
-	private Movable movement;
+	private final Map<StatNames, Integer> statistics;
+	private final Condition condition;
+	private final Hunger hunger;
+	private final Movable movement;
 	
 	public PlayableCharacter(Matrix<Integer> movementMatrix) {
 		this.characterLevel = new LevelImpl();
@@ -40,11 +40,12 @@ public class PlayableCharacter {
 		this.condition = Condition.HEALTHY;
 		this.hunger = new HungerImpl();
 		this.movement = new MovableImpl(movementMatrix);
+		this.characterLevel.addCharacter(this);
 	}
 	
 	private void calculateStats() {
 		// TODO Auto-generated method stub
-		for (BodyPart part : this.bodyParts) {
+		for (final BodyPart part : this.bodyParts) {
 			final Map<StatNames, Integer> partStats = part.getStatistics();
 			if (this.statistics.isEmpty()) {
 				this.statistics.putAll(partStats);
@@ -53,6 +54,10 @@ public class PlayableCharacter {
 				partStats.forEach((key, value) -> this.statistics.merge(key, value, Integer::sum));
 			}
 		}
+	}
+	
+	public void raiseStats() {
+		
 	}
 
 	private void addBodyParts() {

@@ -2,6 +2,7 @@ package javarogue.playablecharacter;
 /**
  * Interface that models the concept of level, that can grow up and, 
  * after adding a certain amount of experience, goes up.
+ * It is also the Subject interface of an Observer Pattern. The observer is the class affected by the level.
  */
 public interface Level {
 
@@ -20,4 +21,13 @@ public interface Level {
 	 * @param toAdd the experience to be added to the total
 	 */
 	public void addExperience(int toAdd);
+	/**
+	 * Method that registers the character. It is the add method of the subject
+	 * @param character the character.
+	 */
+	public void addCharacter(PlayableCharacter character);
+	/**
+	 * Method that tells the character to levelUp
+	 */
+	public void raiseLevel();
 }

@@ -10,8 +10,8 @@ import javarogue.behaviourmodules.StatNames;
 public class BodyPartImpl implements BodyPart{
 
 	private final String name;
-	private Condition condition;
-	private Map<StatNames, Integer> statistics;
+	private final Condition condition;
+	private final Map<StatNames, Integer> statistics;
 	//private Optional<GameObject> equippedObject
 	
 	public BodyPartImpl(String name, Map<StatNames, Integer> baseStats) {	
@@ -36,6 +36,11 @@ public class BodyPartImpl implements BodyPart{
 	public Map<StatNames, Integer> getStatistics() {
 		// TODO Auto-generated method stub
 		return Collections.unmodifiableMap(this.statistics);
+	}
+	@Override
+	public void levelUpPart() {
+		// TODO Auto-generated method stub
+		
 	}
 
 }
