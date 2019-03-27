@@ -166,11 +166,27 @@ public class Matrix<X> implements Iterable<X> {
 		return this.rows;
 	}
 
+	/**
+	 * Checks if an element is contained in the matrix.
+	 * 
+	 * @param element
+	 * @return true if the element is contained, false otherwise.
+	 */
+	public boolean contains(X element) {
+		boolean flag = false;
+		for (X e : this) {
+			if (e.equals(element)) {
+				flag = true;
+			}
+		}
+		return flag;
+	}
+
 	@Override
 	public String toString() {
 		String out = "";
 		for (int i = 0; i < rows; i++) {
-			if(i > 0) {
+			if (i > 0) {
 				out = out.concat("\n");
 			}
 			for(int j = 0; j < cols; j++) {
