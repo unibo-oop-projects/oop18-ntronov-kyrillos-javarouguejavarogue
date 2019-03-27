@@ -30,8 +30,16 @@ public interface ConfigController {
 	 */
 	public void saveResolution(Resolution resolution);
 	
+	/**
+	 * 
+	 * @return Available tilesets.
+	 */
 	public List<String> getTileSets();
 	
+	/**
+	 * 
+	 * @param tileset Tileset to be saved.
+	 */
 	public void saveTileSet(String tileset);
 
 	/**

@@ -1,8 +1,8 @@
 package javarogue.level;
 
 import javarogue.generation.algorithms.GenerationAlgorithm;
+import javarogue.generation.algorithms.GenerationSewers;
 import javarogue.tileengine.Tile;
-import javarogue.tileengine.TileSet;
 import javarogue.utility.Matrix;
 
 public class Level {
@@ -10,11 +10,18 @@ public class Level {
 	private Matrix<Tile> tileMap;
 	private Matrix<Tile> objectMap;
 	private GenerationAlgorithm generator;
-	private TileSet tileSet;
+	private int depth;
 
-	public Level(GenerationAlgorithm generator, TileSet tileSet) {
-		this.generator = generator;
-		this.tileSet = tileSet;
+	/**
+	 * 
+	 * Builds a level of provided depth.
+	 * 
+	 * @param generator
+	 * @param tileSet
+	 */
+	public Level(int depth) {
+		this.depth = depth;
+		this.generator = this.determineGeneration(this.depth);
 	}
 
 	public void generate() {
@@ -30,8 +37,22 @@ public class Level {
 		return this.objectMap;
 	}
 
-	public TileSet getTileSet() {
-		return this.tileSet;
+	private GenerationAlgorithm determineGeneration(int depth) {
+		GenerationAlgorithm gen;
+		switch (depth) {
+		case 0:
+			gen = new GenerationSewers(30, 30, 8);
+			break;
+		case 1:
+			gen = new GenerationSewers(40, 40, 10);
+			break;
+		case 2:
+			gen = new GenerationSewers(50, 50, 12);
+			break;
+		default:
+			gen = null;
+		}
+		return gen;
 	}
 
 }

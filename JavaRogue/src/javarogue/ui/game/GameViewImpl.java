@@ -16,6 +16,7 @@ public class GameViewImpl implements GameView {
 	private GameController controller;
 	private GraphicsContext graphics;
 	private Stage stage;
+	private TileSet tileset;
 	// TODO remember to remove
 	int i = 0;
 
@@ -32,12 +33,16 @@ public class GameViewImpl implements GameView {
 		} else {
 			level = this.controller.getCurrentLevel().get();
 		}
-		this.drawMatrix(level.getTileMap(), level.getTileSet());
-		this.drawMatrix(level.getObjectMap(), level.getTileSet());
+		this.graphics.clearRect(0, 0, this.stage.getWidth(), this.stage.getHeight());
+		this.drawMatrix(level.getTileMap());
+		this.drawMatrix(level.getObjectMap());
 	}
 
 	@Override
 	public void open() {
+		// Load tileset
+		this.tileset = new TileSet(ConfigGraphics.tilesetPath);
+		// Make window
 		this.stage = new Stage();
 		this.stage.setScene(this.buildScene());
 		this.stage.show();
@@ -53,17 +58,16 @@ public class GameViewImpl implements GameView {
 		this.graphics = canvas.getGraphicsContext2D();
 		GridPane pane = new GridPane();
 		pane.add(canvas, 0, 0);
-		// TODO tmp implementation
 		Scene scene = new Scene(pane);
+		// TODO tmp implementation
 		scene.setOnKeyPressed(e -> {
 			controller.generateLevel(i);
-			i = (i + 1) % 4;
 			this.render();
 		});
 		return scene;
 	}
 
-	private void drawMatrix(Matrix<Tile> matrix, TileSet tileset) {
+	private void drawMatrix(Matrix<Tile> matrix) {
 		double scale = ConfigGraphics.renderScale;
 		matrix.doubleFor((i, j) -> {
 			this.graphics.drawImage(tileset.getTile(matrix.get(i, j)), j * ConfigGraphics.tileSize * scale,
