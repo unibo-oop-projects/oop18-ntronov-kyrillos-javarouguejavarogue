@@ -12,7 +12,7 @@ public class Level {
 	private GenerationAlgorithm generator;
 	private TileSet tileSet;
 
-	public Level(GenerationAlgorithm generator, TileSet tileSet, int width, int height, int roomNumber) {
+	public Level(GenerationAlgorithm generator, TileSet tileSet) {
 		this.generator = generator;
 		this.tileSet = tileSet;
 	}

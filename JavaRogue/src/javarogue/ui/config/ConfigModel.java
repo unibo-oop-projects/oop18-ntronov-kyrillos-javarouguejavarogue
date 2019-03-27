@@ -29,5 +29,5 @@ public interface ConfigModel {
 	public void setTileset(String path);
 	
 	public Optional<String> getTileset();
-	
+		
 }

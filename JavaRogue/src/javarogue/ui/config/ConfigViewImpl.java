@@ -1,5 +1,7 @@
 package javarogue.ui.config;
 
+import java.io.File;
+
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
 import javafx.collections.FXCollections;
@@ -74,7 +76,17 @@ public class ConfigViewImpl implements ConfigView {
 		listTiles.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<String>() {
 			@Override
 			public void changed(ObservableValue<? extends String> observable, String oldValue, String newValue) {
-				controller.saveTileSet(newValue);
+				File check = new File("res/tileset_" + newValue + ".png");
+				if(check.exists()) {
+					controller.saveTileSet(newValue);
+				} else {
+					Alert alert = new Alert(AlertType.INFORMATION);
+					alert.setTitle("Warning!");
+					alert.setHeaderText(null);
+					alert.setContentText("res/tileset_" + newValue + ".png" + " does not exist");
+					alert.showAndWait();
+					listTiles.getSelectionModel().clearAndSelect(0);
+				}
 			}
 		});
 		root.add(listTiles, 1, 2);

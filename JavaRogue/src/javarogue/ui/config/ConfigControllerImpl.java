@@ -33,7 +33,7 @@ public class ConfigControllerImpl implements ConfigController {
 	
 	@Override
 	public List<String> getTileSets() {
-		return Arrays.asList("Default", "ASCII", "Custom");
+		return Arrays.asList("Default", "Alt", "Custom_16", "Custom_32");
 	}
 
 	@Override
@@ -45,12 +45,7 @@ public class ConfigControllerImpl implements ConfigController {
 	public boolean launchGame() {
 		if (this.checkValidConfig()) {
 			// Build config
-			new ConfigGraphics(
-			this.model.getResolution().get(),
-			16,
-			1.75,
-			5,
-			this.model.getTileset().get());
+			this.buildConfig();
 			// launch game window
 			// MVC init
 			GameModel gameModel = new GameModelImpl();
@@ -71,6 +66,18 @@ public class ConfigControllerImpl implements ConfigController {
 		if (!this.model.getResolution().isPresent()) {
 			valid = false;
 		}
+		if(!this.model.getTileset().isPresent()) {
+			valid = false;
+		}
 		return valid;
+	}
+	
+	private void buildConfig() {
+		new ConfigGraphics(
+				this.model.getResolution().get(),
+				16,
+				1.75,
+				5,
+				this.model.getTileset().get());
 	}
 }

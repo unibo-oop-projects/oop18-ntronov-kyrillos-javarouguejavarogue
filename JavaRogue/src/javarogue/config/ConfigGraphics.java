@@ -52,7 +52,6 @@ public class ConfigGraphics {
 		ConfigGraphics.renderScale = renderScale;
 		ConfigGraphics.rasterScale = rasterScale;
 		ConfigGraphics.tilesetPath = "res/tileset_" + tilesetPath + ".png";
-		System.out.println(ConfigGraphics.tilesetPath);
 	}
 
 }
