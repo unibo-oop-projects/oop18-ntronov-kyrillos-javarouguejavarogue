@@ -56,8 +56,14 @@ public class PlayableCharacter {
 		}
 	}
 	
+	/**
+	 * method that raises character's statistics.
+	 */
 	public void raiseStats() {
-		
+		for (final BodyPart part : this.bodyParts) {
+			final Map<StatNames, Integer> partStats = part.getStatistics();
+			partStats.forEach((key, value) -> this.statistics.merge(key, value, Integer::sum));
+		}
 	}
 
 	private void addBodyParts() {
