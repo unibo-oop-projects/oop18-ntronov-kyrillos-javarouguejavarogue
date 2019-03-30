@@ -47,12 +47,7 @@ public class PlayableCharacter {
 		// TODO Auto-generated method stub
 		for (final BodyPart part : this.bodyParts) {
 			final Map<StatNames, Integer> partStats = part.getStatistics();
-			if (this.statistics.isEmpty()) {
-				this.statistics.putAll(partStats);
-			}
-			else {
-				partStats.forEach((key, value) -> this.statistics.merge(key, value, Integer::sum));
-			}
+			partStats.forEach((key, value) -> this.statistics.merge(key, value, Integer::sum));
 		}
 	}
 	
@@ -60,10 +55,12 @@ public class PlayableCharacter {
 	 * method that raises character's statistics.
 	 */
 	public void raiseStats() {
-		for (final BodyPart part : this.bodyParts) {
+		this.statistics.clear();
+		/*for (final BodyPart part : this.bodyParts) {
 			final Map<StatNames, Integer> partStats = part.getStatistics();
 			partStats.forEach((key, value) -> this.statistics.merge(key, value, Integer::sum));
-		}
+		}*/
+		this.calculateStats();
 	}
 
 	private void addBodyParts() {
@@ -72,11 +69,11 @@ public class PlayableCharacter {
 		baseStats.put(StatNames.HP, 20);
 		baseStats.put(StatNames.ATTACK, 5);
 		baseStats.put(StatNames.DEFENSE, 5);
-		this.bodyParts.add(new BodyPartImpl("HEAD", baseStats));
-		this.bodyParts.add(new BodyPartImpl("BODY", baseStats));
-		this.bodyParts.add(new BodyPartImpl("LEGS", baseStats));
-		this.bodyParts.add(new BodyPartImpl("HANDS", baseStats));
-		this.bodyParts.add(new BodyPartImpl("FEET", baseStats));
+		this.bodyParts.add(new BodyPartImpl("HEAD", new HashMap<StatNames, Integer>(baseStats)));
+		this.bodyParts.add(new BodyPartImpl("BODY", new HashMap<StatNames, Integer>(baseStats)));
+		this.bodyParts.add(new BodyPartImpl("LEGS", new HashMap<StatNames, Integer>(baseStats)));
+		this.bodyParts.add(new BodyPartImpl("HANDS", new HashMap<StatNames, Integer>(baseStats)));
+		this.bodyParts.add(new BodyPartImpl("FEET", new HashMap<StatNames, Integer>(baseStats)));
 	}
 
 	public Position getPosition() {

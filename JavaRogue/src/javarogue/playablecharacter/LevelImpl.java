@@ -40,9 +40,10 @@ public class LevelImpl implements Level {
 		this.totalExperience += toAdd;
 		int stillToAdd = toAdd;
 		while (stillToAdd > 0 && this.currentLevel <= this.levelCap) {
-			if (EXPERIENCE_TO_LEVEL_UP[this.currentLevel] <= this.totalExperience + stillToAdd) {
-				this.totalExperience = EXPERIENCE_TO_LEVEL_UP[this.currentLevel];
-				stillToAdd -= EXPERIENCE_TO_LEVEL_UP[this.currentLevel];
+			//-1 because the array is not 1 based, while the "0" for the level is 1
+			if (EXPERIENCE_TO_LEVEL_UP[this.currentLevel - 1] <= this.totalExperience) {   
+				//this.totalExperience = EXPERIENCE_TO_LEVEL_UP[this.currentLevel - 1];
+				stillToAdd -= EXPERIENCE_TO_LEVEL_UP[this.currentLevel - 1];
 				raiseLevel();
 			} else {
 				this.currentExperience += stillToAdd;
@@ -61,8 +62,7 @@ public class LevelImpl implements Level {
 		for (final BodyPart bp : this.characterBodyParts) {
 			bp.levelUpPart();
 		}
-		this.character.raiseStats();
-		
+		this.character.raiseStats();	
 	}
 
 	@Override
@@ -72,4 +72,11 @@ public class LevelImpl implements Level {
 		this.characterBodyParts = character.getBodyParts();
 	}
 
+	/**
+	 * Method that
+	 * @return the character
+	 */
+	public PlayableCharacter getCharacter() {
+		return this.character;
+	}
 }
