@@ -7,16 +7,17 @@ import javafx.scene.layout.GridPane;
 import javafx.stage.Stage;
 import javarogue.config.ConfigGraphics;
 import javarogue.level.Level;
-import javarogue.tileengine.Tile;
-import javarogue.tileengine.TileSet;
-import javarogue.utility.Matrix;
+import javarogue.ui.game.components.Camera;
+import javarogue.utility.Position;
+import javarogue.utility.Direction;
 
 public class GameViewImpl implements GameView {
 
 	private GameController controller;
-	private GraphicsContext graphics;
+	private GraphicsContext context;
 	private Stage stage;
-	private TileSet tileset;
+	
+	private Camera camera;
 	// TODO remember to remove
 	int i = 0;
 
@@ -33,19 +34,20 @@ public class GameViewImpl implements GameView {
 		} else {
 			level = this.controller.getCurrentLevel().get();
 		}
-		this.graphics.clearRect(0, 0, this.stage.getWidth(), this.stage.getHeight());
-		this.drawMatrix(level.getTileMap());
-		this.drawMatrix(level.getObjectMap());
+		this.context.clearRect(0, 0, this.stage.getWidth(), this.stage.getHeight());
+		this.camera.setLevel(level);
+		this.camera.draw();
 	}
 
 	@Override
 	public void open() {
-		// Load tileset
-		this.tileset = new TileSet(ConfigGraphics.tilesetPath);
 		// Make window
 		this.stage = new Stage();
 		this.stage.setScene(this.buildScene());
 		this.stage.show();
+		// Init components
+		this.camera = new Camera(this.context);
+		this.camera.setOrigin(new Position(0,0));
 	}
 
 	@Override
@@ -55,25 +57,28 @@ public class GameViewImpl implements GameView {
 
 	private Scene buildScene() {
 		Canvas canvas = new Canvas(ConfigGraphics.resolutionWidth, ConfigGraphics.resolutionHeight);
-		this.graphics = canvas.getGraphicsContext2D();
+		this.context = canvas.getGraphicsContext2D();
 		GridPane pane = new GridPane();
 		pane.add(canvas, 0, 0);
 		Scene scene = new Scene(pane);
 		// TODO tmp implementation
 		scene.setOnKeyPressed(e -> {
-			controller.generateLevel(i);
+			switch(e.getCode()) {
+			case SPACE: controller.generateLevel(i);
+			break;
+			case UP: this.camera.move(Direction.UP);
+			break;
+			case DOWN: this.camera.move(Direction.DOWN);
+			break;
+			case LEFT: this.camera.move(Direction.LEFT);
+			break;
+			case RIGHT: this.camera.move(Direction.RIGHT);
+			break;
+			default:
+			}
 			this.render();
 		});
 		return scene;
-	}
-
-	private void drawMatrix(Matrix<Tile> matrix) {
-		double scale = ConfigGraphics.renderScale;
-		matrix.doubleFor((i, j) -> {
-			this.graphics.drawImage(tileset.getTile(matrix.get(i, j)), j * ConfigGraphics.tileSize * scale,
-					i * ConfigGraphics.tileSize * scale, ConfigGraphics.tileSize * scale,
-					ConfigGraphics.tileSize * scale);
-		});
 	}
 
 }
