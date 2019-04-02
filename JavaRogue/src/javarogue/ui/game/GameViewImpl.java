@@ -5,9 +5,11 @@ import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.layout.GridPane;
 import javafx.stage.Stage;
+import javafx.stage.StageStyle;
 import javarogue.config.ConfigGraphics;
 import javarogue.level.Level;
 import javarogue.ui.game.components.Camera;
+import javarogue.ui.game.components.MiniMap;
 import javarogue.utility.Position;
 import javarogue.utility.Direction;
 
@@ -18,6 +20,8 @@ public class GameViewImpl implements GameView {
 	private Stage stage;
 	
 	private Camera camera;
+	private MiniMap minimap;
+	
 	// TODO remember to remove
 	int i = 0;
 
@@ -37,6 +41,8 @@ public class GameViewImpl implements GameView {
 		this.context.clearRect(0, 0, this.stage.getWidth(), this.stage.getHeight());
 		this.camera.setLevel(level);
 		this.camera.draw();
+		this.minimap.setLevel(level);
+		this.minimap.draw();
 	}
 
 	@Override
@@ -44,10 +50,12 @@ public class GameViewImpl implements GameView {
 		// Make window
 		this.stage = new Stage();
 		this.stage.setScene(this.buildScene());
+		this.stage.setFullScreen(true);
 		this.stage.show();
 		// Init components
 		this.camera = new Camera(this.context);
 		this.camera.setOrigin(new Position(0,0));
+		this.minimap = new MiniMap(this.context);
 	}
 
 	@Override
@@ -65,6 +73,7 @@ public class GameViewImpl implements GameView {
 		scene.setOnKeyPressed(e -> {
 			switch(e.getCode()) {
 			case SPACE: controller.generateLevel(i);
+			i++;
 			break;
 			case UP: this.camera.move(Direction.UP);
 			break;

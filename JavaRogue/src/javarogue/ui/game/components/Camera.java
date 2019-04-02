@@ -40,8 +40,8 @@ public class Camera {
 
 	public void draw() {
 		// Draw tile matrix based on camera origin and scale
-		this.rowCount = 9;
-		this.colCount = 16;
+		this.rowCount = 11;
+		this.colCount = 18;
 		this.tileSize = this.context.getCanvas().getWidth() / colCount;
 		this.drawMatrix(this.level.getTileMap());
 		this.drawMatrix(this.level.getObjectMap());
