@@ -84,6 +84,7 @@ public class GenerationSewers implements GenerationAlgorithm {
 	}
 
 	private void generateRooms(int num) {
+		int failsafe = 0;
 		Position randomOrigin;
 		// While generated rooms are less than num
 		while(rooms.size() < num) {
@@ -96,6 +97,13 @@ public class GenerationSewers implements GenerationAlgorithm {
 				room.generate();
 				this.draw(room.getTileCoordinates());
 				this.rooms.add(room);
+			}
+			// Catch impossible generations
+			failsafe++;
+			if(failsafe > 1000) {
+				this.dungeon.fill(Tile.VOID);
+				this.rooms.clear();
+				failsafe = 0;
 			}
 		}
 	}
