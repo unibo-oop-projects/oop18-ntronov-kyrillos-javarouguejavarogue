@@ -29,7 +29,7 @@ public class PlayableCharacter {
 	private final Hunger hunger;
 	private final Movable movement;
 	
-	public PlayableCharacter(Matrix<Integer> movementMatrix) {
+	public PlayableCharacter(Matrix<Integer> movementMatrix, Position beginPosition) {
 		this.characterLevel = new LevelImpl();
 		this.bodyParts = new ArrayList<>();
 		addBodyParts();
@@ -39,7 +39,7 @@ public class PlayableCharacter {
 		calculateStats();
 		this.condition = Condition.HEALTHY;
 		this.hunger = new HungerImpl();
-		this.movement = new MovableImpl(movementMatrix);
+		this.movement = new MovableImpl(movementMatrix, beginPosition);
 		this.characterLevel.addCharacter(this);
 	}
 	
