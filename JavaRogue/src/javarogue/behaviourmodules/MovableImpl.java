@@ -30,7 +30,7 @@ public class MovableImpl implements Movable {
 			return;
 		} 
 		// check that doesn't move in a non available position
-		if (this.movementMatrix.get(this.currentPositon.getX() + direction.getRow(), this.currentPositon.getY() + direction.getColumn()) == 0) {
+		if (this.movementMatrix.get(this.currentPositon.getX() + direction.getRow(), this.currentPositon.getY() + direction.getColumn()) != 1) {
 			return;
 		}
 		this.currentPositon = new Position(this.currentPositon.getX() + direction.getRow(), this.currentPositon.getY() + direction.getColumn());

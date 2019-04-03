@@ -21,7 +21,7 @@ public class PlayableCharacter {
 	private Position position;
 	private final Level characterLevel; //livello del personaggio
 	private final List<BodyPart> bodyParts;
-	private final Optional<BodyPart> selectedBodyPart;
+	private Optional<BodyPart> selectedBodyPart;
 	private final Skill skill;
 	//private List<GameObject> inventory; //inventario: bisogna aspettare
 	private final Map<StatNames, Integer> statistics;
@@ -42,7 +42,9 @@ public class PlayableCharacter {
 		this.movement = new MovableImpl(movementMatrix, beginPosition);
 		this.characterLevel.addCharacter(this);
 	}
-	
+	/**
+	 * private method that calculates the total stats for the character
+	 */
 	private void calculateStats() {
 		// TODO Auto-generated method stub
 		for (final BodyPart part : this.bodyParts) {
@@ -63,6 +65,9 @@ public class PlayableCharacter {
 		this.calculateStats();
 	}
 
+	/**
+	 * private method that adds the body parts to the character
+	 */
 	private void addBodyParts() {
 		// TODO Auto-generated method stub
 		final Map<StatNames, Integer> baseStats = new HashMap<StatNames, Integer>();
@@ -75,40 +80,85 @@ public class PlayableCharacter {
 		this.bodyParts.add(new BodyPartImpl("HANDS", new HashMap<StatNames, Integer>(baseStats)));
 		this.bodyParts.add(new BodyPartImpl("FEET", new HashMap<StatNames, Integer>(baseStats)));
 	}
-
+	/**
+	 * method that
+	 * @return the position the character is in
+	 */
 	public Position getPosition() {
 		return this.position;
 	}
-	
+	/**
+	 * method that
+	 * @return the level of the character
+	 */
 	public Level getLevel() {
 		return this.characterLevel;
 	}
-	
+	/**
+	 * method that
+	 * @return the list of body parts
+	 */
 	public List<BodyPart> getBodyParts() {
 		return Collections.unmodifiableList(this.bodyParts);
 	}
-	
+	/**
+	 * method that selects a bodyParts
+	 * @param toSelect the part to be selected
+	 */
+	public void selectBodyPart(BodyPart toSelect) {
+		for (final BodyPart bp : this.bodyParts) {
+			if (bp.equals(toSelect)) {
+				this.selectedBodyPart = Optional.of(toSelect);
+			}
+		}
+	}
+	/**
+	 * method that
+	 * @return the selected body part
+	 */
 	public Optional<BodyPart> getSelectedBodyPart(){
 		return this.selectedBodyPart;
 	}
-	
+	/**
+	 * method that
+	 * @return the skill of the character
+	 */
 	public Skill getSkill() {
 		return this.skill;
 	}
-	
+	/**
+	 * method that
+	 * @return the overall statistics of the character
+	 */
 	public Map<StatNames, Integer> getStatistics(){
 		return Collections.unmodifiableMap(this.statistics);
 	}
-	
+	/**
+	 * method that
+	 * @return the condition which affects the character
+	 */
 	public Condition getCondition() {
 		return this.condition;
 	}
-	
+	/**
+	 * method that
+	 * @return the hunger level of the character
+	 */
 	public Hunger getHunger() {
 		return this.hunger;
 	}
-	
+	/**
+	 * method that
+	 * @return the movement component of the character
+	 */
 	public Movable getMovement() {
 		return this.movement;
+	}
+	/**
+	 * method that
+	 * @return the character
+	 */
+	public PlayableCharacter getCharacter() {
+		return this;
 	}
 }
