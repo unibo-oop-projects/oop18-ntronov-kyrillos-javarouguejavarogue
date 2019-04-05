@@ -21,9 +21,8 @@ public class Door extends GameObject {
 
 	@Override
 	public void DoAction() {
-		IsOpen = !IsOpen;
-		
-		// TODO change tile based on door state
+		IsOpen = true;
+		this.tile = Tile.ALPHA;
 	}
 
 }
