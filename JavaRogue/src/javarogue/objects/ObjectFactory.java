@@ -36,6 +36,7 @@ public class ObjectFactory {
 			obj = new Door(position, false);
 			break;
 		case CHEST:
+			obj = new Chest(position);
 			break;
 		default:
 				break;
