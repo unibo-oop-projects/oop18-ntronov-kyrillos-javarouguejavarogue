@@ -8,6 +8,7 @@ import javafx.stage.Stage;
 import javarogue.config.ConfigGraphics;
 import javarogue.level.Level;
 import javarogue.ui.game.components.Camera;
+import javarogue.ui.game.components.GUI;
 import javarogue.ui.game.components.MiniMap;
 import javarogue.utility.Position;
 import javarogue.utility.Direction;
@@ -20,6 +21,7 @@ public class GameViewImpl implements GameView {
 	
 	private Camera camera;
 	private MiniMap minimap;
+	private GUI gui;
 	
 	// TODO remember to remove
 	int i = 0;
@@ -42,6 +44,7 @@ public class GameViewImpl implements GameView {
 		this.camera.draw();
 		this.minimap.setLevel(level);
 		this.minimap.draw();
+		this.gui.draw();
 	}
 
 	@Override
@@ -56,6 +59,7 @@ public class GameViewImpl implements GameView {
 		this.camera = new Camera(this.context);
 		this.camera.setOrigin(new Position(0,0));
 		this.minimap = new MiniMap(this.context);
+		this.gui = new GUI(this.context);
 	}
 
 	@Override
