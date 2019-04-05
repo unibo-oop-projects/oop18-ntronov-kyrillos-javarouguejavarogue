@@ -75,18 +75,26 @@ public class GameViewImpl implements GameView {
 		Scene scene = new Scene(pane);
 		// TODO tmp implementation
 		scene.setOnKeyPressed(e -> {
-			switch(e.getCode()) {
-			case SPACE: controller.generateLevel(i);
-			i++;
-			break;
-			case UP: this.camera.move(Direction.UP);
-			break;
-			case DOWN: this.camera.move(Direction.DOWN);
-			break;
-			case LEFT: this.camera.move(Direction.LEFT);
-			break;
-			case RIGHT: this.camera.move(Direction.RIGHT);
-			break;
+			switch (e.getCode()) {
+			case SPACE:
+				controller.generateLevel(i);
+				i++;
+				break;
+			case UP:
+				this.camera.move(Direction.UP);
+				break;
+			case DOWN:
+				this.camera.move(Direction.DOWN);
+				break;
+			case LEFT:
+				this.camera.move(Direction.LEFT);
+				break;
+			case RIGHT:
+				this.camera.move(Direction.RIGHT);
+				break;
+			case I:
+				this.gui.changeInventoryState();
+				break;
 			default:
 			}
 			this.render();
