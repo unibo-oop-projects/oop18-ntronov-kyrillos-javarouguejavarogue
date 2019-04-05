@@ -5,7 +5,6 @@ import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.layout.GridPane;
 import javafx.stage.Stage;
-import javafx.stage.StageStyle;
 import javarogue.config.ConfigGraphics;
 import javarogue.level.Level;
 import javarogue.ui.game.components.Camera;
@@ -51,6 +50,7 @@ public class GameViewImpl implements GameView {
 		this.stage = new Stage();
 		this.stage.setScene(this.buildScene());
 		this.stage.setFullScreen(true);
+		this.stage.setFullScreenExitHint("");
 		this.stage.show();
 		// Init components
 		this.camera = new Camera(this.context);

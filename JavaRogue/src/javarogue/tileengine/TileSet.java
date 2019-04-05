@@ -3,6 +3,9 @@ package javarogue.tileengine;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.Map;
 
 import javafx.scene.image.Image;
 import javafx.scene.image.WritableImage;
@@ -24,6 +27,8 @@ public class TileSet {
 	// IMPORTANT: Remember to update once the tileset size has been finalized.
 	private final int tilesetWidth = 128 * ConfigGraphics.rasterScale;
 	private final int tilesetHeight = 128 * ConfigGraphics.rasterScale;
+	// Tile cache to preload and improve performance
+	private Map<Tile, Image> tileCache;
 
 	/**
 	 * Loads a tileset.
@@ -36,6 +41,7 @@ public class TileSet {
 		try {
 			this.tileset = new Image(new FileInputStream(new File(path)), this.tilesetWidth, this.tilesetHeight, true,
 					true);
+			this.initCache();
 		} catch (FileNotFoundException e) {
 			throw new IllegalStateException("Tileset not found!");
 		}
@@ -49,6 +55,19 @@ public class TileSet {
 	 * @return The cropped image of a tile.
 	 */
 	public Image getTile(Tile tile) {
+		return this.tileCache.get(tile);
+	}
+	
+	private void initCache() {
+		// Allocate resources
+		this.tileCache = new HashMap<>();
+		// Fill map with tiles
+		for(Tile t : Arrays.asList(Tile.values())) {
+			this.tileCache.put(t, this.extractTile(t));
+		}
+	}
+	
+	private Image extractTile(Tile tile) {
 		Position origin = tile.getOrigin();
 		return new WritableImage(tileset.getPixelReader(), origin.getX()  * ConfigGraphics.rasterScale, origin.getY()  * ConfigGraphics.rasterScale, ConfigGraphics.tileSize * ConfigGraphics.rasterScale,
 				ConfigGraphics.tileSize * ConfigGraphics.rasterScale);
