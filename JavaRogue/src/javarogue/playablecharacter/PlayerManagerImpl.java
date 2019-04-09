@@ -1,23 +1,27 @@
 package javarogue.playablecharacter;
 
-import javarogue.tileengine.Tile;
 import javarogue.utility.Direction;
-import javarogue.utility.Matrix;
 import javarogue.utility.Position;
 
+/**
+ * class that implements PlayerManager
+ */
 public class PlayerManagerImpl implements PlayerManager {
 
 	private PlayableCharacter character;
-	private Level currentLevel;
+	private javarogue.level.Level currentLevel;
+	private Position origin;
 	
 	@Override
-	public void makeCharacter() {
+	public void makeCharacter(Position originPosition) {
 		this.character = new PlayableCharacter();
+		this.character.makeMovement(currentLevel.getTileMap(), origin);
+		this.origin = originPosition;
 	}
 	
-	public void setLevel(Level level) {
+	@Override
+	public void setLevel(javarogue.level.Level level) {
 		this.currentLevel = level;
-		this.character.
 	}
 
 	@Override

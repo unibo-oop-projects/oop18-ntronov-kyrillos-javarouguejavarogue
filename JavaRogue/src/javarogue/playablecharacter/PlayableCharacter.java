@@ -8,7 +8,10 @@ import java.util.Map;
 import java.util.Optional;
 
 import javarogue.behaviourmodules.Movable;
+import javarogue.behaviourmodules.MovableImpl;
 import javarogue.behaviourmodules.StatNames;
+import javarogue.tileengine.Tile;
+import javarogue.utility.Matrix;
 import javarogue.utility.Position;
 
 /**
@@ -156,5 +159,19 @@ public class PlayableCharacter {
 	 */
 	public Movable getMovement() {
 		return this.getMovement();
+	}
+	/**
+	* Sets a position as the current
+	*/
+	public void setPosition(Position position) {
+		this.position = position;
+	}
+	/**
+	 * makes the character movable
+	 * @param levelMatrix the matrix
+	 * @param beginPosition the begin position
+	 */
+	public void makeMovement(Matrix<Tile> levelMatrix, Position beginPosition) {
+		this.movement = new MovableImpl(levelMatrix, beginPosition);
 	}
 }
