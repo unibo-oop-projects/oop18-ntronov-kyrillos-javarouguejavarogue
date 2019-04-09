@@ -1,7 +1,7 @@
 package javarogue.level;
 
 import javarogue.generation.algorithms.GenerationAlgorithm;
-import javarogue.generation.algorithms.GenerationSewers;
+import javarogue.generation.algorithms.Generation;
 import javarogue.tileengine.Tile;
 import javarogue.utility.Matrix;
 
@@ -41,13 +41,13 @@ public class Level {
 		GenerationAlgorithm gen;
 		switch (depth) {
 		case 0:
-			gen = new GenerationSewers(30, 30, 8);
+			gen = new Generation(30, 30, 8);
 			break;
 		case 1:
-			gen = new GenerationSewers(40, 40, 10);
+			gen = new Generation(40, 40, 10);
 			break;
 		case 2:
-			gen = new GenerationSewers(50, 50, 12);
+			gen = new Generation(50, 50, 12);
 			break;
 		default:
 			gen = null;

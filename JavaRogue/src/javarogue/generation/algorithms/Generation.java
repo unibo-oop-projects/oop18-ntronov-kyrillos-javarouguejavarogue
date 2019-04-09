@@ -10,16 +10,11 @@ import javarogue.generation.corridor.Corridor;
 import javarogue.generation.corridor.CorridorImpl;
 import javarogue.generation.rooms.Room;
 import javarogue.generation.rooms.SimpleRoom;
-import javarogue.generation.rooms.sewers.SimpleRoomAngelFountain;
-import javarogue.generation.rooms.sewers.SimpleRoomCages;
-import javarogue.generation.rooms.sewers.SimpleRoomRatNest;
-import javarogue.generation.rooms.sewers.SimpleRoomSlime;
-import javarogue.generation.rooms.sewers.SimpleRoomThievesDen;
 import javarogue.tileengine.Tile;
 import javarogue.utility.Matrix;
 import javarogue.utility.Position;
 
-public class GenerationSewers implements GenerationAlgorithm {
+public class Generation implements GenerationAlgorithm {
 
 	private Matrix<Tile> dungeon;
 	private Matrix<Tile> objects;
@@ -33,7 +28,7 @@ public class GenerationSewers implements GenerationAlgorithm {
 	private int ratNestCount = 0;
 	private int slimeRoomCount = 0;
 	
-	public GenerationSewers(int width, int height, int roomNumber) {
+	public Generation(int width, int height, int roomNumber) {
 		this.rooms = new LinkedList<>();
 		this.width = width;
 		this.height = height;
@@ -66,6 +61,7 @@ public class GenerationSewers implements GenerationAlgorithm {
 		objects = new Matrix<Tile>(this.height, this.width);
 		// Prepare for overlaying
 		objects.fill(Tile.ALPHA);
+		/*
 		// Make doors
 		this.makeDoors();
 		// Place Traps
@@ -80,6 +76,7 @@ public class GenerationSewers implements GenerationAlgorithm {
 		this.makeStairs();
 		// Place monsters
 		this.makeMonsters();
+		*/
 		return this.objects;
 	}
 
@@ -91,7 +88,7 @@ public class GenerationSewers implements GenerationAlgorithm {
 			// Select a random point within game boundries
 			randomOrigin = new Position(new Random().nextInt(this.height), new Random().nextInt(this.width));
 			// Init a room
-			Room room = this.randomSewerRoom(randomOrigin);
+			Room room = new SimpleRoom(randomOrigin, this.dungeon);
 			// Try to make a room
 			if(room.canBeGenerated()) {
 				room.generate();
@@ -108,52 +105,7 @@ public class GenerationSewers implements GenerationAlgorithm {
 		}
 	}
 	
-	private Room randomSewerRoom(Position origin) {
-		// Selects a room type
-		// 50% empty room
-		// 10% RatNest
-		// 5% ThievesDen
-		// 10% SlimeRoom
-		// 5% Angel fountain
-		// 10% Cages
-		int roll = new Random().nextInt(99);
-		SimpleRoom room = new SimpleRoom(origin, this.dungeon);
-		if(roll < 50) {
-			return room;
-		} else if(roll < 60) {
-			if(this.ratNestCount < 2) {
-				this.ratNestCount++;
-				return new SimpleRoomRatNest(room);				
-			} else {
-				return room;
-			}			
-		} else if(roll < 65) {
-			if(!this.hasThievesDen) {
-				this.hasThievesDen = true;
-				return new SimpleRoomThievesDen(room);				
-			} else {
-				return room;
-			}			
-		} else if(roll < 75) {
-			if(this.slimeRoomCount < 2) {
-				this.slimeRoomCount++;
-				return new SimpleRoomSlime(room);				
-			} else {
-				return room;
-			}	
-		} else if(roll < 85) {
-			if(!this.hasAngelFountain) {
-				this.hasAngelFountain = true;
-				return new SimpleRoomAngelFountain(room);
-			} else {
-				return room;
-			}
-		} else if (roll < 90) {
-			return new SimpleRoomCages(room);
-		} else {
-			return room;
-		}
-	}
+
 	
 	private void draw(Map<Position, Tile> tiles) {
 		// Simply iterate the map and copy tiles on the matrix accordingly
