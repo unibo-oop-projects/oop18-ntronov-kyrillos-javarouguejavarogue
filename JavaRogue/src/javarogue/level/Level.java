@@ -9,8 +9,8 @@ public class Level {
 
 	private Matrix<Tile> tileMap;
 	private Matrix<Tile> objectMap;
-	private GenerationAlgorithm generator;
-	private int depth;
+	private final GenerationAlgorithm generator;
+	private final int depth;
 
 	/**
 	 * 

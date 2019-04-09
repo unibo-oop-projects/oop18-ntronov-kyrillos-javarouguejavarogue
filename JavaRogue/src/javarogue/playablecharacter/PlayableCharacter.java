@@ -8,9 +8,7 @@ import java.util.Map;
 import java.util.Optional;
 
 import javarogue.behaviourmodules.Movable;
-import javarogue.behaviourmodules.MovableImpl;
 import javarogue.behaviourmodules.StatNames;
-import javarogue.utility.Matrix;
 import javarogue.utility.Position;
 
 /**
@@ -27,9 +25,10 @@ public class PlayableCharacter {
 	private final Map<StatNames, Integer> statistics;
 	private final Condition condition;
 	private final Hunger hunger;
-	private final Movable movement;
+	private Movable movement;
+	//private final Movable movement;
 	
-	public PlayableCharacter(Matrix<Integer> movementMatrix, Position beginPosition) {
+	public PlayableCharacter() {
 		this.characterLevel = new LevelImpl();
 		this.bodyParts = new ArrayList<>();
 		addBodyParts();
@@ -39,14 +38,12 @@ public class PlayableCharacter {
 		calculateStats();
 		this.condition = Condition.HEALTHY;
 		this.hunger = new HungerImpl();
-		this.movement = new MovableImpl(movementMatrix, beginPosition);
 		this.characterLevel.addCharacter(this);
 	}
 	/**
 	 * private method that calculates the total stats for the character
 	 */
 	private void calculateStats() {
-		// TODO Auto-generated method stub
 		for (final BodyPart part : this.bodyParts) {
 			final Map<StatNames, Integer> partStats = part.getStatistics();
 			partStats.forEach((key, value) -> this.statistics.merge(key, value, Integer::sum));
@@ -69,7 +66,6 @@ public class PlayableCharacter {
 	 * private method that adds the body parts to the character
 	 */
 	private void addBodyParts() {
-		// TODO Auto-generated method stub
 		final Map<StatNames, Integer> baseStats = new HashMap<StatNames, Integer>();
 		baseStats.put(StatNames.HP, 20);
 		baseStats.put(StatNames.ATTACK, 5);
@@ -81,28 +77,28 @@ public class PlayableCharacter {
 		this.bodyParts.add(new BodyPartImpl("FEET", new HashMap<StatNames, Integer>(baseStats)));
 	}
 	/**
-	 * method that
+	 * The position
 	 * @return the position the character is in
 	 */
 	public Position getPosition() {
 		return this.position;
 	}
 	/**
-	 * method that
+	 * The level
 	 * @return the level of the character
 	 */
 	public Level getLevel() {
 		return this.characterLevel;
 	}
 	/**
-	 * method that
+	 * The list of body parts
 	 * @return the list of body parts
 	 */
 	public List<BodyPart> getBodyParts() {
 		return Collections.unmodifiableList(this.bodyParts);
 	}
 	/**
-	 * method that selects a bodyParts
+	 * Selects a bodyParts
 	 * @param toSelect the part to be selected
 	 */
 	public void selectBodyPart(BodyPart toSelect) {
@@ -113,52 +109,52 @@ public class PlayableCharacter {
 		}
 	}
 	/**
-	 * method that
+	 * The selected body part
 	 * @return the selected body part
 	 */
 	public Optional<BodyPart> getSelectedBodyPart(){
 		return this.selectedBodyPart;
 	}
 	/**
-	 * method that
+	 * The skill
 	 * @return the skill of the character
 	 */
 	public Skill getSkill() {
 		return this.skill;
 	}
 	/**
-	 * method that
+	 * The statistics.
 	 * @return the overall statistics of the character
 	 */
 	public Map<StatNames, Integer> getStatistics(){
 		return Collections.unmodifiableMap(this.statistics);
 	}
 	/**
-	 * method that
+	 * The condition
 	 * @return the condition which affects the character
 	 */
 	public Condition getCondition() {
 		return this.condition;
 	}
 	/**
-	 * method that
+	 * The hunger
 	 * @return the hunger level of the character
 	 */
 	public Hunger getHunger() {
 		return this.hunger;
 	}
 	/**
-	 * method that
-	 * @return the movement component of the character
-	 */
-	public Movable getMovement() {
-		return this.movement;
-	}
-	/**
-	 * method that
+	 * The character
 	 * @return the character
 	 */
 	public PlayableCharacter getCharacter() {
 		return this;
+	}
+	/**
+	 * The movement.
+	 * @return the movement
+	 */
+	public Movable getMovement() {
+		return this.getMovement();
 	}
 }

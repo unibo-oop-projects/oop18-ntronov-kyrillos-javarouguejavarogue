@@ -16,7 +16,6 @@ public class LevelImpl implements Level {
 	private List<BodyPart> characterBodyParts;
 	
 	public LevelImpl() {
-		// TODO Auto-generated constructor stub
 		this.currentLevel = 1;
 		this.totalExperience = 0;
 		this.currentExperience = 0;
@@ -24,25 +23,21 @@ public class LevelImpl implements Level {
 
 	@Override
 	public int getLevel() {
-		// TODO Auto-generated method stub
 		return this.currentLevel;
 	}
 
 	@Override
 	public int getExperience() {
-		// TODO Auto-generated method stub
 		return this.currentExperience;
 	}
 
 	@Override
 	public void addExperience(int toAdd) {
-		// TODO Auto-generated method stub
 		this.totalExperience += toAdd;
 		int stillToAdd = toAdd;
 		while (stillToAdd > 0 && this.currentLevel <= this.levelCap) {
 			//-1 because the array is not 1 based, while the "0" for the level is 1
 			if (EXPERIENCE_TO_LEVEL_UP[this.currentLevel - 1] <= this.totalExperience) {   
-				//this.totalExperience = EXPERIENCE_TO_LEVEL_UP[this.currentLevel - 1];
 				stillToAdd -= EXPERIENCE_TO_LEVEL_UP[this.currentLevel - 1];
 				raiseLevel();
 			} else {
@@ -52,11 +47,10 @@ public class LevelImpl implements Level {
 		}
 	}
 	/**
-	 * Method that permits the level to be raised.
+	 * Permits a level to be raised.
 	 */
 	@Override
 	public void raiseLevel() {
-		// TODO Auto-generated method stub
 		this.currentLevel++;
 		this.currentExperience = 0;
 		for (final BodyPart bp : this.characterBodyParts) {
@@ -67,13 +61,12 @@ public class LevelImpl implements Level {
 
 	@Override
 	public void addCharacter(PlayableCharacter character) {
-		// TODO Auto-generated method stub
 		this.character = character;
 		this.characterBodyParts = character.getBodyParts();
 	}
 
 	/**
-	 * Method that
+	 * Returns the character.
 	 * @return the character
 	 */
 	public PlayableCharacter getCharacter() {

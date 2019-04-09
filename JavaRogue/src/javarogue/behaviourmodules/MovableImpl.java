@@ -1,4 +1,6 @@
 package javarogue.behaviourmodules;
+import javarogue.tileengine.Tile;
+import javarogue.utility.Direction;
 /**
  * Class that implements the interface Movable. Spawns in a random position of a matrix.
  */
@@ -7,12 +9,10 @@ import javarogue.utility.Position;
 
 public class MovableImpl implements Movable {
 
-	private final Matrix<Integer> movementMatrix;
+	private final Matrix<Tile> movementMatrix;
 	private Position currentPositon;
-	//private final Random rng;
 	
-	public MovableImpl(Matrix<Integer> matrix, Position beginPosition) {
-		// TODO Auto-generated constructor stub
+	public MovableImpl(Matrix<Tile> matrix, Position beginPosition) {
 		this.movementMatrix = matrix;
 		this.currentPositon = beginPosition;
 		/*this.rng = new Random();
@@ -21,28 +21,14 @@ public class MovableImpl implements Movable {
 
 	@Override
 	public void changePosition(Direction direction) {
-		// TODO Auto-generated method stub
-		//check that doesn't go out of bounds
-		if (currentPositon.getX() + direction.getRow() > movementMatrix.getRows() ||
-				currentPositon.getY() + direction.getColumn() > movementMatrix.getCols() ||
-				currentPositon.getX() + direction.getRow() < 0 ||
-				currentPositon.getY() + direction.getColumn() < 0) {
-			return;
-		} 
-		// check that doesn't move in a non available position
-		if (this.movementMatrix.get(this.currentPositon.getX() + direction.getRow(), this.currentPositon.getY() + direction.getColumn()) != 1) {
-			return;
-		}
-		this.currentPositon = new Position(this.currentPositon.getX() + direction.getRow(), this.currentPositon.getY() + direction.getColumn());
 	}
 
 	@Override
 	public Position getPosition() {
-		// TODO Auto-generated method stub
 		return this.currentPositon;
 	}
 	/**
-	 * Method that sets a position as the current
+	 * Sets a position as the current
 	 * @param row
 	 * @param cols
 	 */

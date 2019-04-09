@@ -3,8 +3,7 @@
  */
 package javarogue.playablecharacter;
 
-import javarogue.tileengine.Tile;
-import javarogue.utility.Matrix;
+import javarogue.utility.Direction;
 
 public interface PlayerManager {
 	/**
@@ -12,9 +11,10 @@ public interface PlayerManager {
 	 * @param tileMatrix the matrix in which the character has to move
 	 * @return the character built.
 	 */
-	PlayableCharacter buildCharacter(Matrix<Tile> tileMatrix);
+	void makeCharacter();
 	/**
 	 * Moves character
+	 * @param direction the direction the character has to move
 	 */
-	void moveCharacter();
+	void moveCharacter(Direction direction);
 }
