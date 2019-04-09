@@ -38,16 +38,18 @@ public class Level {
 	}
 
 	private GenerationAlgorithm determineGeneration(int depth) {
+		// TODO tmp impl
+		int seed = 566754;
 		GenerationAlgorithm gen;
 		switch (depth) {
 		case 0:
-			gen = new Generation(30, 30, 8);
+			gen = new Generation(30, 30, 8, seed);
 			break;
 		case 1:
-			gen = new Generation(40, 40, 10);
+			gen = new Generation(40, 40, 10, seed);
 			break;
 		case 2:
-			gen = new Generation(50, 50, 12);
+			gen = new Generation(50, 50, 12, seed);
 			break;
 		default:
 			gen = null;

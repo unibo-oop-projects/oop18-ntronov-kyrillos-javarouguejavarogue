@@ -31,12 +31,12 @@ public class SimpleRoom implements Room {
 	 * @param origin The top-right corner of the room.
 	 * @param map The referenced tile map.
 	 */
-	public SimpleRoom(Position origin, Matrix<Tile> map) {
+	public SimpleRoom(Position origin, Matrix<Tile> map, Random generator) {
 		tiles = new HashMap<>();
 		this.map = map;
 		this.origin = origin;
-		this.width = 6 + new Random().nextInt(3);
-		this.height = 6 + new Random().nextInt(3);
+		this.width = 6 + generator.nextInt(3);
+		this.height = 6 + generator.nextInt(3);
 	}
 
 	@Override

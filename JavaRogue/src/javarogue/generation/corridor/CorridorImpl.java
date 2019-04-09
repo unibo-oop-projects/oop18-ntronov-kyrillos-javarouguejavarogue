@@ -41,10 +41,10 @@ public class CorridorImpl implements Corridor {
 		// Simply find the shortestPath between origin and destination and draws it
 		PathFinderContext pathFinder = new PathFinderContext(new PathFinderBFS(), map);
 		this.path = pathFinder.findPath(this.origin, this.destination).get();
-		this.draw(path);
+		this.addTiles(path);
 	}
 
-	private void draw(List<Position> path) {
+	private void addTiles(List<Position> path) {
 		// Simply iterate the path list and add floor tiles to the map accordingly
 		for (Position pos : path) {
 			this.map.set(pos.getX(), pos.getY(), Tile.FLOOR);
