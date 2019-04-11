@@ -1,6 +1,6 @@
 package javarogue.character;
 
-public abstract class Enemy extends Character{
+public abstract class Enemy extends Character implements GenericEnemy{
 	
 	private int radius;
 	private boolean presence;
@@ -10,11 +10,7 @@ public abstract class Enemy extends Character{
 		super(x,y,life,attach,shield);
 		setRadius(radius);
 		setPresence(presence);
-		this.armed=armed;
-	}
-	
-	public void takeObject() {
-		//implementare come raccogliere oggetti
+		setArmed(true);
 	}
 	
 	public void researchObject() {
@@ -22,9 +18,8 @@ public abstract class Enemy extends Character{
 			return;
 		else
 		{
-			
+			//ricerca oggetti in un certo raggio fino a che non trova qualcosa
 		}
-		//implementare la ricerca di oggetti
 	}
 	
 	//getter
@@ -35,7 +30,11 @@ public abstract class Enemy extends Character{
 		return this.presence;
 	}
 	public boolean getArmed() {
-		return this.armed;
+		if(this.getAttachModifier()>0)
+			this.armed=true;
+		else
+			this.armed=false;
+		return(this.armed);
 	}
 
 	
@@ -46,13 +45,30 @@ public abstract class Enemy extends Character{
 	}
 	public void setPresence(boolean presence) {
 		this.presence=presence;
-	}
-	public void setArmed() {
-		if(this.getAttachModifier()>0)
-			this.armed=true;
-		else
-			this.armed=false;
 		return;
 	}
-
+	public void setArmed(boolean armed) {
+		this.armed=armed;
+		return;
+	}
+	
+	public void moveTo(int x, int y) {
+		this.setPosX(x);
+		this.setPosY(y);
+		return;
+	}
+	
+	public void print() {
+		System.out.println("X: "+this.getPosX()+" Y: "+this.getPosY());
+		System.out.println("Life: "+this.getLife()+" Attach: "+this.getAttach()+" Defense: "+this.getShield());
+		System.out.println("Raggio di ricerca: "+this.getRadius());
+		if(this.getArmed()==true) {
+			System.out.println("Il nemico è armato");
+		}
+		else
+		{
+			System.out.println("Il nemico non è ancora armato");
+		}
+		return;
+	}
 }

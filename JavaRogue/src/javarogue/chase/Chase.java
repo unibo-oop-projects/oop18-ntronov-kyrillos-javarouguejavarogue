@@ -5,23 +5,29 @@ import javarogue.character.*;
 
 public class Chase{
 	
+	private int step = 10;
+	
 	private Enemy enemy;
+	private Enemy player;
 	
 	private double distX;
-	private double distY;
+	private double distY;	
 	
-	private int characterX;
-	private int characterY;	
-	
-	public Chase(Enemy enemy,int characterX, int characterY) {
+	public Chase(Enemy enemy,Enemy player) {
 		
 		this.enemy = enemy;
-		this.characterX=characterX;
-		this.characterY=characterY;
+		this.player=player;
 		
-		this.distX=enemy.getPosX()-this.characterX;
-		this.distY=enemy.getPosY()-this.characterY;
+		this.distX=enemy.getPosX()-player.getPosX();
+		this.distY=enemy.getPosY()-player.getPosY();
 		
+	}
+		
+	public int getDistX() {
+		return(enemy.getPosX()-player.getPosX());
+	}
+	public int getDistY() {
+		return(enemy.getPosY()-player.getPosY());
 	}
 	
 	public void findCharacter() {
@@ -39,28 +45,29 @@ public class Chase{
 	}
 	
 	public void moveX() {
-			if(distX<0)
-				enemy.setPosX(enemy.getPosX()+1);
+			if(this.getDistX()<0)
+				enemy.setPosX(enemy.getPosX()+step);
 			else
-				enemy.setPosX(enemy.getPosX()-1);
+				enemy.setPosX(enemy.getPosX()-step);
 			return;		
 	}
 	
 	public void moveY() {
-			if(distY<0)
-				enemy.setPosY(enemy.getPosY()+1);
+			if(this.getDistY()<0)
+				enemy.setPosY(enemy.getPosY()+step);
 			else
-				enemy.setPosY(enemy.getPosY()-1);
+				enemy.setPosY(enemy.getPosY()-step);
 			return;
 	}
 	
 	public void moveToCharacter() {
-		if(Math.abs(this.distX)>Math.abs(this.distY))
+		System.out.println("Dist X: "+this.getDistX()+" Dist Y: "+this.getDistY());
+		if(Math.abs(this.getDistX())>Math.abs(this.getDistY()))
 			this.moveX();
-		else if(Math.abs(this.distX)<Math.abs(this.distY))
+		else if(Math.abs(this.getDistX())<Math.abs(this.getDistY()))
 			this.moveY();
 		else {
-			if(this.distX!=0 & this.distY!=0) {
+			if(this.getDistX()!=0 & this.getDistY()!=0) {
 				//in the case of equal distances in X and Y, the direction is chosen randomly				
 				Random random = new Random();
 				int nRand=random.nextInt(1);

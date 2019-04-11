@@ -1,6 +1,6 @@
 package javarogue.character;
 
-public abstract class Character {
+public abstract class Character implements GenericCharacter{
 	private int posX;
 	private int posY;
 	
@@ -87,5 +87,4 @@ public abstract class Character {
 	}
 	
 	public abstract void movement();
-	public abstract void takeObject();
 }
