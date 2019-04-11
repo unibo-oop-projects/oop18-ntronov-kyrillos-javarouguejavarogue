@@ -22,4 +22,6 @@ public interface PlayerManager {
 	 * @param level the level
 	 */
 	void setLevel(javarogue.level.Level level);
+	
+	public Position getPosition();
 }

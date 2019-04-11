@@ -2,15 +2,26 @@ package javarogue.level;
 
 import javarogue.generation.algorithms.GenerationAlgorithm;
 import javarogue.generation.algorithms.GenerationSewers;
+import javarogue.playablecharacter.PlayerManager;
+import javarogue.playablecharacter.PlayerManagerImpl;
 import javarogue.tileengine.Tile;
+import javarogue.utility.Direction;
 import javarogue.utility.Matrix;
+import javarogue.utility.Position;
 
 public class Level {
 
 	private Matrix<Tile> tileMap;
 	private Matrix<Tile> objectMap;
+	private Position playerPos;
+	
 	private final GenerationAlgorithm generator;
 	private final int depth;
+	
+	private PlayerManager player;
+	
+	//TODO implement better
+	Position start;
 
 	/**
 	 * 
@@ -22,11 +33,27 @@ public class Level {
 	public Level(int depth) {
 		this.depth = depth;
 		this.generator = this.determineGeneration(this.depth);
+		this.player = new PlayerManagerImpl(this);
 	}
 
 	public void generate() {
 		this.tileMap = this.generator.generateTiles();
 		this.objectMap = this.generator.generateObjects();
+		this.objectMap.doubleFor((i,j) -> {
+			if(this.objectMap.get(i, j).equals(Tile.STAIRS_UP)) {
+				start = new Position(i, j);
+			}
+		});
+		this.player.makeCharacter(start);
+		this.playerPos = start;
+	}
+	
+	public void moveCharacter(Direction direction) {
+		this.player.moveCharacter(direction);
+	}
+	
+	public Position getPlayer() {
+		return this.playerPos;
 	}
 
 	public Matrix<Tile> getTileMap() {

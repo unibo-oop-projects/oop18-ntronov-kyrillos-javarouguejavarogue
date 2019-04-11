@@ -31,7 +31,12 @@ public class PlayableCharacter {
 	private Movable movement;
 	//private final Movable movement;
 	
-	public PlayableCharacter() {
+	// -- level --
+	private javarogue.level.Level level;
+	
+	public PlayableCharacter(javarogue.level.Level level) {
+		this.level = level;
+		this.movement = new MovableImpl(this.level.getTileMap(), new Position(0,0));
 		this.characterLevel = new LevelImpl();
 		this.bodyParts = new ArrayList<>();
 		addBodyParts();
@@ -70,6 +75,7 @@ public class PlayableCharacter {
 	 */
 	private void addBodyParts() {
 		final Map<StatNames, Integer> baseStats = new HashMap<StatNames, Integer>();
+		
 		baseStats.put(StatNames.HP, 20);
 		baseStats.put(StatNames.ATTACK, 5);
 		baseStats.put(StatNames.DEFENSE, 5);
@@ -158,7 +164,7 @@ public class PlayableCharacter {
 	 * @return the movement
 	 */
 	public Movable getMovement() {
-		return this.getMovement();
+		return this.movement;
 	}
 	/**
 	* Sets a position as the current

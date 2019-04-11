@@ -7,6 +7,7 @@ import javafx.scene.layout.GridPane;
 import javafx.stage.Stage;
 import javarogue.config.ConfigGraphics;
 import javarogue.level.Level;
+import javarogue.tileengine.TileSet;
 import javarogue.ui.game.components.Camera;
 import javarogue.ui.game.components.GUI;
 import javarogue.ui.game.components.MiniMap;
@@ -81,16 +82,16 @@ public class GameViewImpl implements GameView {
 				i++;
 				break;
 			case UP:
-				this.camera.move(Direction.UP);
+				this.controller.getCurrentLevel().get().moveCharacter(Direction.UP);
 				break;
 			case DOWN:
-				this.camera.move(Direction.DOWN);
+				this.controller.getCurrentLevel().get().moveCharacter(Direction.DOWN);
 				break;
 			case LEFT:
-				this.camera.move(Direction.LEFT);
+				this.controller.getCurrentLevel().get().moveCharacter(Direction.LEFT);
 				break;
 			case RIGHT:
-				this.camera.move(Direction.RIGHT);
+				this.controller.getCurrentLevel().get().moveCharacter(Direction.RIGHT);
 				break;
 			case I:
 				this.gui.changeInventoryState();

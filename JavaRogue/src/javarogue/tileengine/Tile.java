@@ -300,6 +300,16 @@ public enum Tile {
 		}
 
 	},
+	PLAYER{
+
+		@Override
+		public Position getOrigin() {
+			int tilesetRow = 3;
+			int tilesetColumn = 5;
+			return new Position(tilesetColumn * ConfigGraphics.tileSize, tilesetRow * ConfigGraphics.tileSize);
+		}
+		
+	},
 	// Sewers: Slime
 	ENEMY_1 {
 

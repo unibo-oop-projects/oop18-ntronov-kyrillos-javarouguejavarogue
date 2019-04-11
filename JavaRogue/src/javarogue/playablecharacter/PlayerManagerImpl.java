@@ -10,13 +10,15 @@ public class PlayerManagerImpl implements PlayerManager {
 
 	private PlayableCharacter character;
 	private javarogue.level.Level currentLevel;
-	private Position origin;
+	
+	public PlayerManagerImpl(javarogue.level.Level level) {
+		this.currentLevel = level;
+	}
 	
 	@Override
 	public void makeCharacter(Position originPosition) {
-		this.character = new PlayableCharacter();
-		this.character.makeMovement(currentLevel.getTileMap(), origin);
-		this.origin = originPosition;
+		this.character = new PlayableCharacter(this.currentLevel);
+		this.character.setPosition(originPosition);
 	}
 	
 	@Override
@@ -26,6 +28,12 @@ public class PlayerManagerImpl implements PlayerManager {
 
 	@Override
 	public void moveCharacter(Direction direction) {
-		this.character.getMovement().changePosition(direction);
+		//
+		this.character.setPosition(null);
+	}
+
+	@Override
+	public Position getPosition() {
+		return this.character.getPosition();
 	}
 }
