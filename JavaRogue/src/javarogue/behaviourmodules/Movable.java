@@ -1,5 +1,6 @@
 package javarogue.behaviourmodules;
 
+import javarogue.utility.Direction;
 import javarogue.utility.Position;
 
 /**

@@ -17,7 +17,6 @@ public class BodyPartImpl implements BodyPart{
 	//private Optional<GameObject> equippedObject
 	
 	public BodyPartImpl(String name, Map<StatNames, Integer> baseStats) {	
-		// TODO Auto-generated constructor stub
 		this.name = name;
 		this.condition = Condition.HEALTHY;
 		this.statistics = baseStats;
@@ -25,7 +24,7 @@ public class BodyPartImpl implements BodyPart{
 		fillLevelUpStatsMap();
 	}
 	/**
-	 * private method that fills the level up map.
+	 * Fills the level up map.
 	 */
 	private void fillLevelUpStatsMap() {
 		// TODO Auto-generated method stub
@@ -36,24 +35,20 @@ public class BodyPartImpl implements BodyPart{
 	}
 	@Override
 	public String getName() {
-		// TODO Auto-generated method stub
 		return this.name;
 	}
 
 	@Override
 	public Condition getCondition() {
-		// TODO Auto-generated method stub
 		return this.condition;
 	}
 
 	@Override
 	public Map<StatNames, Integer> getStatistics() {
-		// TODO Auto-generated method stub
 		return Collections.unmodifiableMap(this.statistics);
 	}
 	@Override
 	public void levelUpPart() {
-		// TODO Auto-generated method stub
 		levelUpStats.forEach((key, value) -> this.statistics.merge(key, value, Integer::sum));
 	}
 
