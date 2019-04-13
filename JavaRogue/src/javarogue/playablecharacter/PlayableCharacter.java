@@ -7,11 +7,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
-import javarogue.behaviourmodules.Movable;
-import javarogue.behaviourmodules.MovableImpl;
 import javarogue.behaviourmodules.StatNames;
-import javarogue.tileengine.Tile;
-import javarogue.utility.Matrix;
 import javarogue.utility.Position;
 
 /**
@@ -28,15 +24,15 @@ public class PlayableCharacter {
 	private final Map<StatNames, Integer> statistics;
 	private final Condition condition;
 	private final Hunger hunger;
-	private Movable movement;
+	//private Movable movement;
 	//private final Movable movement;
 	
 	// -- level --
-	private javarogue.level.Level level;
+	private final javarogue.level.Level level;
 	
 	public PlayableCharacter(javarogue.level.Level level) {
 		this.level = level;
-		this.movement = new MovableImpl(this.level.getTileMap(), new Position(0,0));
+		//this.movement = new MovableImpl(this.level.getTileMap(), new Position(0,0));
 		this.characterLevel = new LevelImpl();
 		this.bodyParts = new ArrayList<>();
 		addBodyParts();
@@ -159,13 +155,14 @@ public class PlayableCharacter {
 	public PlayableCharacter getCharacter() {
 		return this;
 	}
+	
 	/**
 	 * The movement.
 	 * @return the movement
 	 */
-	public Movable getMovement() {
+	/*public Movable getMovement() {
 		return this.movement;
-	}
+	}*/
 	/**
 	* Sets a position as the current
 	*/
@@ -177,7 +174,8 @@ public class PlayableCharacter {
 	 * @param levelMatrix the matrix
 	 * @param beginPosition the begin position
 	 */
+	/*
 	public void makeMovement(Matrix<Tile> levelMatrix, Position beginPosition) {
 		this.movement = new MovableImpl(levelMatrix, beginPosition);
-	}
+	}*/
 }

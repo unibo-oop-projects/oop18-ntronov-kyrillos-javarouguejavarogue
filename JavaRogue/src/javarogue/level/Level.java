@@ -18,7 +18,7 @@ public class Level {
 	private final GenerationAlgorithm generator;
 	private final int depth;
 	
-	private PlayerManager player;
+	private final PlayerManager player;
 	
 	//TODO implement better
 	Position start;
@@ -49,7 +49,10 @@ public class Level {
 	}
 	
 	public void moveCharacter(Direction direction) {
-		this.player.moveCharacter(direction);
+		//System.out.println("character in position " + this.player.getCharacter().getPosition());
+		this.player.changePosition(direction);
+		//System.out.println("character moved in direction " + direction.toString());
+		//System.out.println("character in position " + this.player.getCharacter().getPosition());
 	}
 	
 	public Position getPlayer() {

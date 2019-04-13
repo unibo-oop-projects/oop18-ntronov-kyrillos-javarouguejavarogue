@@ -1,11 +1,12 @@
 package javarogue.playablecharacter;
 
+import javarogue.behaviourmodules.Movable;
 import javarogue.utility.Direction;
 import javarogue.utility.Position;
 /**
  * interface that allows interaction with the character
  */
-public interface PlayerManager {
+public interface PlayerManager extends Movable {
 	/**
 	 * Builds character
 	 * @param origin the position from which the character begins
@@ -23,5 +24,8 @@ public interface PlayerManager {
 	 */
 	void setLevel(javarogue.level.Level level);
 	
+	@Override
 	public Position getPosition();
+	
+	public PlayableCharacter getCharacter();
 }

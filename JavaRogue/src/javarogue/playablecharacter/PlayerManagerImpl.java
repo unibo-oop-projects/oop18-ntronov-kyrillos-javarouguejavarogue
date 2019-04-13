@@ -1,12 +1,14 @@
 package javarogue.playablecharacter;
 
+import javarogue.behaviourmodules.Movable;
+import javarogue.tileengine.Tile;
 import javarogue.utility.Direction;
 import javarogue.utility.Position;
 
 /**
  * class that implements PlayerManager
  */
-public class PlayerManagerImpl implements PlayerManager {
+public class PlayerManagerImpl implements PlayerManager, Movable {
 
 	private PlayableCharacter character;
 	private javarogue.level.Level currentLevel;
@@ -35,5 +37,22 @@ public class PlayerManagerImpl implements PlayerManager {
 	@Override
 	public Position getPosition() {
 		return this.character.getPosition();
+	}
+	/**
+	 * the character.
+	 * @return the character.
+	 */
+	@Override
+	public PlayableCharacter getCharacter() {
+		return this.character;
+	}
+
+	@Override
+	public void changePosition(Direction direction) {
+		// TODO Auto-generated method stub
+		final Position futurePosition = direction.newPos(this.getPosition());
+		if (this.currentLevel.getTileMap().get(futurePosition.getX(), futurePosition.getY()).equals(Tile.FLOOR)) {
+			this.character.setPosition(futurePosition);
+		}
 	}
 }
