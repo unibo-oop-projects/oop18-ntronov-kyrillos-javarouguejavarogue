@@ -7,7 +7,6 @@ import javafx.scene.layout.GridPane;
 import javafx.stage.Stage;
 import javarogue.config.ConfigGraphics;
 import javarogue.level.Level;
-import javarogue.tileengine.TileSet;
 import javarogue.ui.game.components.Camera;
 import javarogue.ui.game.components.GUI;
 import javarogue.ui.game.components.MiniMap;
@@ -24,9 +23,6 @@ public class GameViewImpl implements GameView {
 	private MiniMap minimap;
 	private GUI gui;
 	
-	// TODO remember to remove
-	int i = 0;
-
 	@Override
 	public void setController(GameController controller) {
 		this.controller = controller;
@@ -78,20 +74,23 @@ public class GameViewImpl implements GameView {
 		scene.setOnKeyPressed(e -> {
 			switch (e.getCode()) {
 			case SPACE:
-				controller.generateLevel(i);
-				i++;
+				controller.generateLevel(0);
 				break;
 			case UP:
 				this.controller.getCurrentLevel().get().moveCharacter(Direction.UP);
+				this.render();
 				break;
 			case DOWN:
 				this.controller.getCurrentLevel().get().moveCharacter(Direction.DOWN);
+				this.render();
 				break;
 			case LEFT:
 				this.controller.getCurrentLevel().get().moveCharacter(Direction.LEFT);
+				this.render();
 				break;
 			case RIGHT:
 				this.controller.getCurrentLevel().get().moveCharacter(Direction.RIGHT);
+				this.render();
 				break;
 			case I:
 				this.gui.changeInventoryState();

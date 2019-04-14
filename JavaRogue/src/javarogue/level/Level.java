@@ -49,10 +49,8 @@ public class Level {
 	}
 	
 	public void moveCharacter(Direction direction) {
-		//System.out.println("character in position " + this.player.getCharacter().getPosition());
 		this.player.changePosition(direction);
-		//System.out.println("character moved in direction " + direction.toString());
-		//System.out.println("character in position " + this.player.getCharacter().getPosition());
+		this.playerPos = this.player.getPosition();
 	}
 	
 	public Position getPlayer() {
