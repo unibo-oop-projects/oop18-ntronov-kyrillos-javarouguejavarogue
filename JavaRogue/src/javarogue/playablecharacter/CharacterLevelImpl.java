@@ -5,7 +5,7 @@ import java.util.List;
 /**
  *  Class that implements the interface Level
  */
-public class LevelImpl implements Level {	
+public class CharacterLevelImpl implements CharacterLevel {	
 	
 	private static final int[] EXPERIENCE_TO_LEVEL_UP = {10, 25, 50, 100, 200, 400, 800};
 	private int currentLevel;
@@ -15,7 +15,7 @@ public class LevelImpl implements Level {
 	private PlayableCharacter character;
 	private List<BodyPart> characterBodyParts;
 	
-	public LevelImpl() {
+	public CharacterLevelImpl() {
 		this.currentLevel = 1;
 		this.totalExperience = 0;
 		this.currentExperience = 0;

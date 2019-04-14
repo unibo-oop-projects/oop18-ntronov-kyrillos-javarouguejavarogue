@@ -26,6 +26,9 @@ public interface PlayerManager extends Movable {
 	
 	@Override
 	public Position getPosition();
-	
+	/**
+	 * the character.
+	 * @return the character
+	 */
 	public PlayableCharacter getCharacter();
 }

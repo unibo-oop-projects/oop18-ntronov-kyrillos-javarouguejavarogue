@@ -38,10 +38,7 @@ public class PlayerManagerImpl implements PlayerManager, Movable {
 	public Position getPosition() {
 		return this.character.getPosition();
 	}
-	/**
-	 * the character.
-	 * @return the character.
-	 */
+
 	@Override
 	public PlayableCharacter getCharacter() {
 		return this.character;
@@ -49,7 +46,6 @@ public class PlayerManagerImpl implements PlayerManager, Movable {
 
 	@Override
 	public void changePosition(Direction direction) {
-		// TODO Auto-generated method stub
 		final Position futurePosition = direction.newPos(this.getPosition());
 		if (this.currentLevel.getTileMap().get(futurePosition.getX(), futurePosition.getY()).equals(Tile.FLOOR)) {
 			this.character.setPosition(futurePosition);

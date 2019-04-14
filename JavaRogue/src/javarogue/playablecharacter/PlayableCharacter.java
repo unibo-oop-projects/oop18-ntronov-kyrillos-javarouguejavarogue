@@ -16,7 +16,7 @@ import javarogue.utility.Position;
 public class PlayableCharacter {
 
 	private Position position;
-	private final Level characterLevel; //livello del personaggio
+	private final CharacterLevel characterLevel; //livello del personaggio
 	private final List<BodyPart> bodyParts;
 	private Optional<BodyPart> selectedBodyPart;
 	private final Skill skill;
@@ -24,16 +24,13 @@ public class PlayableCharacter {
 	private final Map<StatNames, Integer> statistics;
 	private final Condition condition;
 	private final Hunger hunger;
-	//private Movable movement;
-	//private final Movable movement;
 	
 	// -- level --
 	private final javarogue.level.Level level;
 	
 	public PlayableCharacter(javarogue.level.Level level) {
 		this.level = level;
-		//this.movement = new MovableImpl(this.level.getTileMap(), new Position(0,0));
-		this.characterLevel = new LevelImpl();
+		this.characterLevel = new CharacterLevelImpl();
 		this.bodyParts = new ArrayList<>();
 		addBodyParts();
 		this.selectedBodyPart = Optional.empty();
@@ -59,10 +56,6 @@ public class PlayableCharacter {
 	 */
 	public void raiseStats() {
 		this.statistics.clear();
-		/*for (final BodyPart part : this.bodyParts) {
-			final Map<StatNames, Integer> partStats = part.getStatistics();
-			partStats.forEach((key, value) -> this.statistics.merge(key, value, Integer::sum));
-		}*/
 		this.calculateStats();
 	}
 
@@ -70,8 +63,7 @@ public class PlayableCharacter {
 	 * private method that adds the body parts to the character
 	 */
 	private void addBodyParts() {
-		final Map<StatNames, Integer> baseStats = new HashMap<StatNames, Integer>();
-		
+		final Map<StatNames, Integer> baseStats = new HashMap<StatNames, Integer>();		
 		baseStats.put(StatNames.HP, 20);
 		baseStats.put(StatNames.ATTACK, 5);
 		baseStats.put(StatNames.DEFENSE, 5);
@@ -92,7 +84,7 @@ public class PlayableCharacter {
 	 * The level
 	 * @return the level of the character
 	 */
-	public Level getLevel() {
+	public CharacterLevel getLevel() {
 		return this.characterLevel;
 	}
 	/**
@@ -155,27 +147,10 @@ public class PlayableCharacter {
 	public PlayableCharacter getCharacter() {
 		return this;
 	}
-	
-	/**
-	 * The movement.
-	 * @return the movement
-	 */
-	/*public Movable getMovement() {
-		return this.movement;
-	}*/
 	/**
 	* Sets a position as the current
 	*/
 	public void setPosition(Position position) {
 		this.position = position;
 	}
-	/**
-	 * makes the character movable
-	 * @param levelMatrix the matrix
-	 * @param beginPosition the begin position
-	 */
-	/*
-	public void makeMovement(Matrix<Tile> levelMatrix, Position beginPosition) {
-		this.movement = new MovableImpl(levelMatrix, beginPosition);
-	}*/
 }

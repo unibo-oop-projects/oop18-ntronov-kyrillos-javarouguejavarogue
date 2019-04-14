@@ -27,7 +27,6 @@ public class BodyPartImpl implements BodyPart{
 	 * Fills the level up map.
 	 */
 	private void fillLevelUpStatsMap() {
-		// TODO Auto-generated method stub
 		this.levelUpStats.put(StatNames.HP, 2);
 		this.levelUpStats.put(StatNames.ATTACK, 1);
 		this.levelUpStats.put(StatNames.DEFENSE, 1);

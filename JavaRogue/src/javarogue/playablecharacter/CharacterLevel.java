@@ -4,7 +4,7 @@ package javarogue.playablecharacter;
  * after adding a certain amount of experience, goes up.
  * It is also the Subject interface of an Observer Pattern. The observer is the class affected by the level.
  */
-public interface Level {
+public interface CharacterLevel {
 
 	/**
 	 * Method that
