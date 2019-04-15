@@ -47,8 +47,23 @@ public class PlayerManagerImpl implements PlayerManager, Movable {
 	@Override
 	public void changePosition(Direction direction) {
 		final Position futurePosition = direction.newPos(this.getPosition());
-		if (this.currentLevel.getTileMap().get(futurePosition.getX(), futurePosition.getY()).equals(Tile.FLOOR)) {
-			this.character.setPosition(futurePosition);
+		//System.out.println("Position is " + futurePosition);
+		if (checkNonOutOfBounds(futurePosition)) {
+			if (this.currentLevel.getTileMap().get(futurePosition.getX(), futurePosition.getY()).equals(Tile.FLOOR)) {
+				this.character.setPosition(futurePosition);
+			}
 		}
+	}
+	/**
+	 * checks if the future position the character will move is in the bounds of the matrix
+	 * @param futurePosition the position
+	 * @return if the character can move
+	 */
+	private boolean checkNonOutOfBounds(Position futurePosition) {
+		if ((futurePosition.getX() >= 0) && (futurePosition.getX() < this.currentLevel.getTileMap().getRows())
+		 && (futurePosition.getY() >= 0) && (futurePosition.getY() < this.currentLevel.getTileMap().getRows())) {
+			return true;
+		}
+		return false;
 	}
 }
