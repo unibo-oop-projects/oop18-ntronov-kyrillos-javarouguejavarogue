@@ -48,12 +48,32 @@ public class PlayerManagerImpl implements PlayerManager, Movable {
 	public void changePosition(Direction direction) {
 		final Position futurePosition = direction.newPos(this.getPosition());
 		//System.out.println("Position is " + futurePosition);
-		if (checkNonOutOfBounds(futurePosition)) {
+		if (checkNonOutOfBounds(futurePosition) && canCollide(futurePosition)) {
 			if (this.currentLevel.getTileMap().get(futurePosition.getX(), futurePosition.getY()).equals(Tile.FLOOR)) {
 				this.character.setPosition(futurePosition);
 			}
 		}
 	}
+	
+	/**
+	 * checks if the character can collide with the object (if any) in futurePosition
+	 * @param futurePosition the position 
+	 * @return if the character can collide
+	 */
+	private boolean canCollide(Position futurePosition) {
+		if (this.currentLevel.getObjectMap().get(futurePosition.getX(), futurePosition.getY()).equals(Tile.ENEMY_1)
+				|| (this.currentLevel.getObjectMap().get(futurePosition.getX(), futurePosition.getY()).equals(Tile.ENEMY_2))
+				|| (this.currentLevel.getObjectMap().get(futurePosition.getX(), futurePosition.getY()).equals(Tile.ENEMY_3))
+				|| (this.currentLevel.getObjectMap().get(futurePosition.getX(), futurePosition.getY()).equals(Tile.ENEMY_4))
+				|| (this.currentLevel.getObjectMap().get(futurePosition.getX(), futurePosition.getY()).equals(Tile.ENEMY_5))
+				|| (this.currentLevel.getObjectMap().get(futurePosition.getX(), futurePosition.getY()).equals(Tile.SHRINE))
+				|| (this.currentLevel.getObjectMap().get(futurePosition.getX(), futurePosition.getY()).equals(Tile.CHEST))
+				|| (this.currentLevel.getObjectMap().get(futurePosition.getX(), futurePosition.getY()).equals(Tile.FOUNTAIN))){
+			return false;
+		}
+		return true;
+	}
+
 	/**
 	 * checks if the future position the character will move is in the bounds of the matrix
 	 * @param futurePosition the position
