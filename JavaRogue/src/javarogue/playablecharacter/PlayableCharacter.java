@@ -8,6 +8,7 @@ import java.util.Map;
 import java.util.Optional;
 
 import javarogue.behaviourmodules.StatNames;
+import javarogue.objects.GameObject;
 import javarogue.utility.Position;
 
 /**
@@ -20,10 +21,11 @@ public class PlayableCharacter {
 	private final List<BodyPart> bodyParts;
 	private Optional<BodyPart> selectedBodyPart;
 	private final Skill skill;
-	//private List<GameObject> inventory; //inventario: bisogna aspettare
+	private final Inventory inventory;
 	private final Map<StatNames, Integer> statistics;
 	private final Condition condition;
 	private final Hunger hunger;
+	private Optional<GameObject> equippedObject;
 	
 	// -- level --
 	private final javarogue.level.Level level;
@@ -35,11 +37,14 @@ public class PlayableCharacter {
 		addBodyParts();
 		this.selectedBodyPart = Optional.empty();
 		this.skill = Skill.NONE;
+		this.inventory = new InventoryImpl();
+		this.equippedObject = Optional.empty();
 		this.statistics = new HashMap<StatNames, Integer>();
 		calculateStats();
 		this.condition = Condition.HEALTHY;
 		this.hunger = new HungerImpl();
 		this.characterLevel.addCharacter(this);
+		this.inventory.addCharacter(this);
 	}
 	/**
 	 * private method that calculates the total stats for the character
@@ -58,7 +63,28 @@ public class PlayableCharacter {
 		this.statistics.clear();
 		this.calculateStats();
 	}
-
+	/**
+	 * the list of objects in the inventory.
+	 * @return the list of objects in the inventory.
+	 */
+	public List<GameObject> getInventoryList() {
+		return this.inventory.getInventory();
+	}
+	/**
+	 * Equips an object.
+	 * @param toEquip the object to be equipped.
+	 */
+	public void equipObject(GameObject toEquip) {
+		this.equippedObject = Optional.of(toEquip);
+		//raising the stats 
+	}
+	/**
+	 * the equipped object.
+	 * @return the object.
+	 */
+	public Optional<GameObject> getEquippedObject(){
+		return this.equippedObject;
+	}
 	/**
 	 * private method that adds the body parts to the character
 	 */
@@ -153,4 +179,5 @@ public class PlayableCharacter {
 	public void setPosition(Position position) {
 		this.position = position;
 	}
+	
 }
