@@ -54,6 +54,7 @@ public class PlayableCharacter {
 			final Map<StatNames, Integer> partStats = part.getStatistics();
 			partStats.forEach((key, value) -> this.statistics.merge(key, value, Integer::sum));
 		}
+		this.raiseWithEquippedObject();
 	}
 	
 	/**
@@ -76,7 +77,16 @@ public class PlayableCharacter {
 	 */
 	public void equipObject(GameObject toEquip) {
 		this.equippedObject = Optional.of(toEquip);
-		//raising the stats 
+		this.raiseWithEquippedObject();
+	}
+	/**
+	 * raises stats if equipped object is present
+	 */
+	private void raiseWithEquippedObject() { 
+		if (equippedObject.isPresent()) {
+			final Map<StatNames, Integer> increments = equippedObject.get().GetStatsIncrements();
+			increments.forEach((key, value) -> this.statistics.merge(key, value, Integer::sum));
+		}
 	}
 	/**
 	 * the equipped object.
