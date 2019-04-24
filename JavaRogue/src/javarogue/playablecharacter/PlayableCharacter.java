@@ -79,6 +79,7 @@ public class PlayableCharacter {
 	 */
 	public void equipObject(GameObject toEquip) {
 		this.equippedObject = Optional.of(toEquip);
+		this.inventoryList.remove(this.inventoryList.indexOf(toEquip));
 		this.raiseWithEquippedObject();
 	}
 	/**
@@ -191,8 +192,11 @@ public class PlayableCharacter {
 	public void setPosition(Position position) {
 		this.position = position;
 	}
+	/**
+	 * adds an object to inventory. Triggered by inventory.
+	 * @param looted the object to be added.
+	 */
 	public void addObjectToInventory(GameObject looted) {
-		// TODO Auto-generated method stub
 		this.inventoryList.add(looted);
 	}
 	
