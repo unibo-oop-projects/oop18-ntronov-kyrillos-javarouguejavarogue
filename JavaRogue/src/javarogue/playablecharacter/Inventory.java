@@ -31,5 +31,9 @@ public interface Inventory {
 	 * @param character the character
 	 */
 	void addCharacter(PlayableCharacter character);
-	
+	/**
+	 * the character
+	 * @return the character
+	 */
+	PlayableCharacter getCharacter();
 }

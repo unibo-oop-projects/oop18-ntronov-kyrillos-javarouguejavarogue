@@ -22,6 +22,7 @@ public class PlayableCharacter {
 	private Optional<BodyPart> selectedBodyPart;
 	private final Skill skill;
 	private final Inventory inventory;
+	private final List<GameObject> inventoryList;
 	private final Map<StatNames, Integer> statistics;
 	private final Condition condition;
 	private final Hunger hunger;
@@ -45,6 +46,7 @@ public class PlayableCharacter {
 		this.hunger = new HungerImpl();
 		this.characterLevel.addCharacter(this);
 		this.inventory.addCharacter(this);
+		this.inventoryList = new ArrayList<GameObject>();
 	}
 	/**
 	 * private method that calculates the total stats for the character
@@ -68,8 +70,8 @@ public class PlayableCharacter {
 	 * the list of objects in the inventory.
 	 * @return the list of objects in the inventory.
 	 */
-	public List<GameObject> getInventoryList() {
-		return this.inventory.getInventory();
+	public List<GameObject> getInventoryList(){
+		return this.inventoryList;
 	}
 	/**
 	 * Equips an object.
@@ -188,6 +190,10 @@ public class PlayableCharacter {
 	*/
 	public void setPosition(Position position) {
 		this.position = position;
+	}
+	public void addObjectToInventory(GameObject looted) {
+		// TODO Auto-generated method stub
+		this.inventoryList.add(looted);
 	}
 	
 }

@@ -33,11 +33,16 @@ public class InventoryImpl implements Inventory {
 	@Override
 	public void loot(GameObject looted) {
 		this.inventoryList.add(looted);
+		this.getCharacter().addObjectToInventory(looted);
 	}
 
 	@Override
 	public void addCharacter(PlayableCharacter character) {
 		this.character = character;
+	}
+	@Override
+	public PlayableCharacter getCharacter() {
+		return this.character;
 	}
 
 }
