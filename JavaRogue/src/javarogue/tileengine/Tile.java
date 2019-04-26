@@ -301,7 +301,7 @@ public enum Tile {
 
 	},
 	// Sewers: Slime
-	ENEMY_1 {
+	SLIME {
 
 		@Override
 		public Position getOrigin() {
@@ -312,7 +312,7 @@ public enum Tile {
 
 	},
 	// Sewers: Rat
-	ENEMY_2 {
+	RAT {
 
 		@Override
 		public Position getOrigin() {
@@ -322,8 +322,8 @@ public enum Tile {
 		}
 
 	},
-	// Sewers: Thieve
-	ENEMY_3 {
+	// Sewers: Thief
+	THIEF {
 
 		@Override
 		public Position getOrigin() {
@@ -334,7 +334,7 @@ public enum Tile {
 
 	},
 	// Sewers: Goblin
-	ENEMY_4 {
+	GOBLIN {
 
 		@Override
 		public Position getOrigin() {
@@ -345,7 +345,7 @@ public enum Tile {
 
 	},
 	// Sewers: Trash Golem
-	ENEMY_5 {
+	GOLEM {
 
 		@Override
 		public Position getOrigin() {
@@ -356,7 +356,7 @@ public enum Tile {
 
 	},
 	// Sewers: Rat Nest
-	OBJECT_1 {
+	RAT_NEST {
 
 		@Override
 		public Position getOrigin() {
@@ -367,7 +367,7 @@ public enum Tile {
 
 	},
 	// Sewers: Slime Residue
-	OBJECT_2 {
+	SLIME_RES {
 
 		@Override
 		public Position getOrigin() {
@@ -389,7 +389,7 @@ public enum Tile {
 
 	},
 	// Sewers: Cage
-	OBJECT_4 {
+	CAGE {
 
 		@Override
 		public Position getOrigin() {

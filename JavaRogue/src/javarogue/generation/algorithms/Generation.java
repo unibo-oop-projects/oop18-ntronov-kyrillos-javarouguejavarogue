@@ -83,18 +83,14 @@ public class Generation implements GenerationAlgorithm {
 		this.makeDoors();
 		// Place Traps
 		this.makeTraps();
-		/*
 		// Place loot
 		this.makeLoot();
-		// Generate room objects
-		this.makeObjects();
-		// Replace some objects for random objects
-		this.makeAltObjects();
 		// Place stairs
 		this.makeStairs();
 		// Place monsters
 		this.makeMonsters();
-		*/
+		// Make special rooms
+		this.makeSpecialRooms();
 		return this.objects;
 	}
 
@@ -127,11 +123,7 @@ public class Generation implements GenerationAlgorithm {
 			}
 		}
 	}
-	
-	private Room selectRoom() {
-		return null;
-	}
-	
+		
 	private void addTiles(Map<Position, Tile> tiles) {
 		// Simply iterate the map and copy tiles on the matrix accordingly
 		for(Entry<Position, Tile> entry : tiles.entrySet()) {
@@ -191,14 +183,81 @@ public class Generation implements GenerationAlgorithm {
 	private void makeTraps() {
 		// Calculate trap amount = 2% of rows x cols
 		int trapNum = this.dungeon.getRows() * this.dungeon.getCols() * 2 / 100;
-		while (trapNum > 0) {
+		this.seedObjects(Tile.TRAP, trapNum);
+	}
+	
+	private void makeLoot() {
+		// Calculate chest amount = 0.5% of rows x cols
+		int chestNum = (int)(this.dungeon.getRows() * this.dungeon.getCols() * 0.5 / 100);
+		// Calculate fountain amount = 0.5% of rows x cols
+		int fountainNum = (int)(this.dungeon.getRows() * this.dungeon.getCols() * 0.25 / 100);
+		// Calculate shrine amount = 0.5% of rows x cols
+		int shrineNum = (int)(this.dungeon.getRows() * this.dungeon.getCols() * 0.175 / 100);
+		// Place objects
+		this.seedObjectsInRooms(Tile.CHEST, chestNum);
+		this.seedObjectsInRooms(Tile.FOUNTAIN, fountainNum);
+		this.seedObjectsInRooms(Tile.SHRINE, shrineNum);
+	}
+	
+	private void makeStairs() {
+		this.seedObjectsInRooms(Tile.STAIRS_DOWN, 1);
+		this.seedObjectsInRooms(Tile.STAIRS_UP, 1);
+	}
+	
+	private void makeMonsters() {
+		// Randomize monster quantity.
+		// Initial Monster quantity = 2.4% of row x col
+		int monNum = (int)(this.dungeon.getRows() * this.dungeon.getCols() * 2 / 100);
+		// Vary it by 25 %
+		int var = -25 + this.random.nextInt(51);
+		monNum += monNum * var / 100;
+		// Divide into types:
+		// Slime	35%
+		// Rat		30%
+		// Thief	15%
+		// Goblin	15%
+		// Golem	5%
+		int slimeNum = (int)(monNum * 35 / 100);
+		int ratNum = (int)(monNum * 30 / 100);
+		int thiefNum = (int)(monNum * 15 / 100);
+		int goblinNum = (int)(monNum * 15 / 100);
+		int golemNum = (int)(monNum * 5 / 100);
+		// Seed
+		this.seedObjectsInRooms(Tile.SLIME, slimeNum);
+		this.seedObjectsInRooms(Tile.RAT, ratNum);
+		this.seedObjectsInRooms(Tile.THIEF, thiefNum);
+		this.seedObjectsInRooms(Tile.GOBLIN, goblinNum);
+		this.seedObjectsInRooms(Tile.GOLEM, golemNum);
+	}
+
+	private void seedObjects(Tile object, int num) {
+		while (num > 0) {
 			int row = this.random.nextInt(this.dungeon.getRows());
 			int col = this.random.nextInt(this.dungeon.getCols());
-			if(this.dungeon.get(row, col).equals(Tile.FLOOR) && this.objects.get(row, col).equals(Tile.ALPHA)) {
-				this.objects.set(row, col, Tile.TRAP);
-				trapNum--;
+			if (this.dungeon.get(row, col).equals(Tile.FLOOR) && this.objects.get(row, col).equals(Tile.ALPHA)) {
+				this.objects.set(row, col, object);
+				num--;
 			}
 		}
+	}
+	
+	private void seedObjectsInRooms(Tile object, int num) {
+		while (num > 0) {
+			Room room = this.rooms.get(this.random.nextInt(this.rooms.size()));
+			Position selection = room.getFloor().get(this.random.nextInt(room.getFloor().size()));
+			int row = selection.getX();
+			int col = selection.getY();
+			if (this.dungeon.get(row, col).equals(Tile.FLOOR) && this.objects.get(row, col).equals(Tile.ALPHA)) {
+				this.objects.set(row, col, object);
+				num--;
+			}
+		}
+	}
+	
+	// -- Special Rooms --
+	
+	private void makeSpecialRooms() {
+		
 	}
 
 	// -- Clean up --
