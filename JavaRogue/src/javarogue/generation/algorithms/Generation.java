@@ -81,9 +81,9 @@ public class Generation implements GenerationAlgorithm {
 		this.objects.fill(Tile.ALPHA);
 		// Make doors
 		this.makeDoors();
-		/*
 		// Place Traps
 		this.makeTraps();
+		/*
 		// Place loot
 		this.makeLoot();
 		// Generate room objects
@@ -186,6 +186,19 @@ public class Generation implements GenerationAlgorithm {
 				}
 			}
 		});
+	}
+
+	private void makeTraps() {
+		// Calculate trap amount = 2% of rows x cols
+		int trapNum = this.dungeon.getRows() * this.dungeon.getCols() * 2 / 100;
+		while (trapNum > 0) {
+			int row = this.random.nextInt(this.dungeon.getRows());
+			int col = this.random.nextInt(this.dungeon.getCols());
+			if(this.dungeon.get(row, col).equals(Tile.FLOOR) && this.objects.get(row, col).equals(Tile.ALPHA)) {
+				this.objects.set(row, col, Tile.TRAP);
+				trapNum--;
+			}
+		}
 	}
 
 	// -- Clean up --
