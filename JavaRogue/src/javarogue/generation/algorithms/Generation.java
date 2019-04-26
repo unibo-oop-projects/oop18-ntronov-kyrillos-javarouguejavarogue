@@ -164,7 +164,13 @@ public class Generation implements GenerationAlgorithm {
 							|| cornerConnections.contains(this.dungeon.get(i - 1, j)))
 							&& (vertConnections.contains(this.dungeon.get(i + 1, j))
 									|| cornerConnections.contains(this.dungeon.get(i + 1, j)))) {
-						this.objects.set(i, j, Tile.DOOR_VERT);
+						// 10% locked
+						int roll = this.random.nextInt(100);
+						if(roll < 10) {
+							this.objects.set(i, j, Tile.DOOR_VERT_LOCKED);
+						} else {
+							this.objects.set(i, j, Tile.DOOR_VERT);
+						}						
 					}
 				}
 				// Check W\E for horz
@@ -173,7 +179,13 @@ public class Generation implements GenerationAlgorithm {
 							|| cornerConnections.contains(this.dungeon.get(i, j - 1)))
 							&& (horzConnections.contains(this.dungeon.get(i, j + 1))
 									|| cornerConnections.contains(this.dungeon.get(i, j + 1)))) {
-						this.objects.set(i, j, Tile.DOOR_HORZ);
+						// 10% locked
+						int roll = this.random.nextInt(100);
+						if(roll < 10) {
+							this.objects.set(i, j, Tile.DOOR_HORZ_LOCKED);
+						} else {
+							this.objects.set(i, j, Tile.DOOR_HORZ);
+						}
 					}
 				}
 			}
@@ -257,7 +269,49 @@ public class Generation implements GenerationAlgorithm {
 	// -- Special Rooms --
 	
 	private void makeSpecialRooms() {
-		
+		// "Decorate" rooms based on object quantity.
+		this.makeVaults();
+		this.makePools();
+	}
+
+	private void makeVaults() {
+		// If a room has at least 3 chests it becomes a vault
+		for (Room room : this.rooms) {
+			int chestCount = 0;
+			for (Position pos : room.getFloor()) {
+				if (this.objects.get(pos.getX(), pos.getY()).equals(Tile.CHEST)) {
+					chestCount++;
+				}
+			}
+			if (chestCount >= 3) {
+				for (Entry<Position, Tile> entry : room.getTileCoordinates().entrySet()) {
+					if (entry.getValue().equals(Tile.FLOOR)) {
+						this.dungeon.set(entry.getKey().getX(), entry.getKey().getY(), Tile.FLOOR_ALT_1);
+						if(this.objects.get(entry.getKey().getX(), entry.getKey().getY()).equals(Tile.ALPHA)) {
+							this.objects.set(entry.getKey().getX(), entry.getKey().getY(), Tile.TRAP);
+						}
+					}
+				}
+			}
+		}
+	}
+	
+	private void makePools() {
+		for (Room room : this.rooms) {
+			int objectCount = 0;
+			for (Position pos : room.getFloor()) {
+				if (!this.objects.get(pos.getX(), pos.getY()).equals(Tile.ALPHA)) {
+					objectCount++;
+				}
+			}
+			if(objectCount < 3) {
+				for(Position pos : room.getFloor()) {
+					if(this.objects.get(pos.getX(), pos.getY()).equals(Tile.ALPHA)) {
+						this.dungeon.set(pos.getX(), pos.getY(), Tile.WATER);
+					}				
+				}
+			}
+		}
 	}
 
 	// -- Clean up --

@@ -77,12 +77,6 @@ public class SimpleRoom implements Room {
 	public Map<Position, Tile> getTileCoordinates() {
 		return this.tiles;
 	}
-
-	@Override
-	public Map<Position, Tile> getObjectCoordinates() {
-		// Simple room has no special objects
-		return null;
-	}
 	
 	@Override
 	public List<Position> getFloor() {

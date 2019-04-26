@@ -142,7 +142,7 @@ public enum Tile {
 		}
 
 	},
-	DOOR_VERT_ALT {
+	DOOR_VERT_LOCKED {
 		@Override
 		public Position getOrigin() {
 			int tilesetRow = 1;
@@ -220,7 +220,7 @@ public enum Tile {
 		}
 
 	},
-	DOOR_HORZ_ALT {
+	DOOR_HORZ_LOCKED {
 
 		@Override
 		public Position getOrigin() {
