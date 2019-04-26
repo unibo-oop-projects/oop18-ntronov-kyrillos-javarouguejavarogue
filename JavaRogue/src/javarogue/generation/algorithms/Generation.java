@@ -1,5 +1,6 @@
 package javarogue.generation.algorithms;
 
+import java.util.Arrays;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
@@ -54,10 +55,10 @@ public class Generation implements GenerationAlgorithm {
 
 	@Override
 	public Matrix<Tile> generateTiles() {
-		// Create the level.
-		dungeon = new Matrix<Tile>(this.height, this.width);
+		// Allocate resources
+		this.dungeon = new Matrix<Tile>(this.height, this.width);
 		// Prepare for generation
-		dungeon.fill(Tile.VOID);
+		this.dungeon.fill(Tile.VOID);
 		// Make some simple rooms
 		this.generateRooms(this.roomNumber);
 		// Connect all the rooms with corridors
@@ -75,12 +76,12 @@ public class Generation implements GenerationAlgorithm {
 			throw new IllegalStateException("Cannot generate objects in an empty level");
 		}
 		// Create the objects layer
-		objects = new Matrix<Tile>(this.height, this.width);
+		this.objects = new Matrix<Tile>(this.height, this.width);
 		// Prepare for overlaying
-		objects.fill(Tile.ALPHA);
-		/*
+		this.objects.fill(Tile.ALPHA);
 		// Make doors
 		this.makeDoors();
+		/*
 		// Place Traps
 		this.makeTraps();
 		// Place loot
@@ -154,7 +155,39 @@ public class Generation implements GenerationAlgorithm {
 		// Simply select a random floor tile
 		return room.getFloor().get(random.nextInt(room.getFloor().size()));
 	}
-	
+
+	// -- Objects --
+
+	private void makeDoors() {
+		// Prepare lists
+		List<Tile> vertConnections = Arrays.asList(Tile.WALL_E, Tile.WALL_W);
+		List<Tile> horzConnections = Arrays.asList(Tile.WALL_N, Tile.WALL_S);
+		List<Tile> cornerConnections = Arrays.asList(Tile.CORNER_NE, Tile.CORNER_NW, Tile.CORNER_SE, Tile.CORNER_SW);
+		// Scan level matrix for floor tiles adjacent to walls
+		this.dungeon.doubleFor((i, j) -> {
+			if (this.dungeon.get(i, j).equals(Tile.FLOOR)) {
+				// Check N\S for verts
+				if (i - 1 >= 0 && i + 1 < this.dungeon.getRows()) {
+					if ((vertConnections.contains(this.dungeon.get(i - 1, j))
+							|| cornerConnections.contains(this.dungeon.get(i - 1, j)))
+							&& (vertConnections.contains(this.dungeon.get(i + 1, j))
+									|| cornerConnections.contains(this.dungeon.get(i + 1, j)))) {
+						this.objects.set(i, j, Tile.DOOR_VERT);
+					}
+				}
+				// Check W\E for horz
+				if (j - 1 >= 0 && j + 1 < this.dungeon.getCols()) {
+					if ((horzConnections.contains(this.dungeon.get(i, j - 1))
+							|| cornerConnections.contains(this.dungeon.get(i, j - 1)))
+							&& (horzConnections.contains(this.dungeon.get(i, j + 1))
+									|| cornerConnections.contains(this.dungeon.get(i, j + 1)))) {
+						this.objects.set(i, j, Tile.DOOR_HORZ);
+					}
+				}
+			}
+		});
+	}
+
 	// -- Clean up --
 
 	private void makeWalls() {

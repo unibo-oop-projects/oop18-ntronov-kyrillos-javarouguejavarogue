@@ -1,6 +1,9 @@
 package javarogue.level;
 
 import javarogue.generation.algorithms.GenerationAlgorithm;
+
+import java.util.Random;
+
 import javarogue.generation.algorithms.Generation;
 import javarogue.tileengine.Tile;
 import javarogue.utility.Matrix;
@@ -39,7 +42,7 @@ public class Level {
 
 	private GenerationAlgorithm determineGeneration(int depth) {
 		// TODO tmp impl
-		int seed = 566754;
+		long seed = new Random().nextLong();
 		GenerationAlgorithm gen;
 		switch (depth) {
 		case 0:
