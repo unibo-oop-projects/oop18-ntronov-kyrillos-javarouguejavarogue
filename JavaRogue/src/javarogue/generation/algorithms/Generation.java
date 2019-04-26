@@ -104,7 +104,7 @@ public class Generation implements GenerationAlgorithm {
 		// While generated rooms are less than target room number...
 		while(rooms.size() < num) {
 			// Select a random point within game boundaries.
-			randomOrigin = new Position(random.nextInt(this.height), random.nextInt(this.width));
+			randomOrigin = new Position(1 + random.nextInt(this.height - 2), 1 + random.nextInt(this.width - 2));
 			// Init a room
 			Room room = new SimpleRoom(randomOrigin, this.dungeon, this.random);
 			// Try to make a room
