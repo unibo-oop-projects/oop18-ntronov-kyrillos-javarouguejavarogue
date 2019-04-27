@@ -71,7 +71,7 @@ public class PlayableCharacter {
 	 * @return the list of objects in the inventory.
 	 */
 	public List<GameObject> getInventoryList(){
-		return this.inventoryList;
+		return Collections.unmodifiableList(this.inventoryList);
 	}
 	/**
 	 * Equips an object.
