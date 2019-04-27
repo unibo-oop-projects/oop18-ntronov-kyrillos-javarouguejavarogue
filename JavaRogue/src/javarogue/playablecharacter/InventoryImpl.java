@@ -10,13 +10,12 @@ public class InventoryImpl implements Inventory {
 	
 	private final List<GameObject> inventoryList;
 	private PlayableCharacter character;
-	//private Optional<GameObject> equippedItem;
 
 	
 	public InventoryImpl() {
 		this.inventoryList = new ArrayList<GameObject>();
-		//this.equippedItem = Optional.empty();
 	}
+	
 	@Override
 	public List<GameObject> getInventory() {
 		return Collections.unmodifiableList(this.inventoryList);
@@ -40,6 +39,7 @@ public class InventoryImpl implements Inventory {
 	public void addCharacter(PlayableCharacter character) {
 		this.character = character;
 	}
+	
 	@Override
 	public PlayableCharacter getCharacter() {
 		return this.character;

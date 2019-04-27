@@ -83,7 +83,7 @@ public class PlayableCharacter {
 		this.raiseWithEquippedObject();
 	}
 	/**
-	 * raises stats if equipped object is present
+	 * raises statistics if equipped object is present
 	 */
 	private void raiseWithEquippedObject() { 
 		if (equippedObject.isPresent()) {
