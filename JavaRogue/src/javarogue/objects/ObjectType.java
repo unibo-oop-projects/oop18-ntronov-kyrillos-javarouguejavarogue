@@ -8,5 +8,6 @@ package javarogue.objects;
 public enum ObjectType {
 	CHEST,
 	DOOR,
-	HEALTH_POTION;
+	HEALTH_POTION, 
+	OBJECT_1;
 }

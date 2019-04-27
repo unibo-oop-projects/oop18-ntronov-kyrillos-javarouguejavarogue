@@ -8,6 +8,7 @@ import java.util.Map;
 import java.util.Optional;
 
 import javarogue.behaviourmodules.StatNames;
+import javarogue.objects.GameObject;
 import javarogue.utility.Position;
 
 /**
@@ -20,10 +21,12 @@ public class PlayableCharacter {
 	private final List<BodyPart> bodyParts;
 	private Optional<BodyPart> selectedBodyPart;
 	private final Skill skill;
-	//private List<GameObject> inventory; //inventario: bisogna aspettare
+	private final Inventory inventory;
+	private final List<GameObject> inventoryList;
 	private final Map<StatNames, Integer> statistics;
 	private final Condition condition;
 	private final Hunger hunger;
+	private Optional<GameObject> equippedObject;
 	
 	// -- level --
 	private final javarogue.level.Level level;
@@ -35,11 +38,15 @@ public class PlayableCharacter {
 		addBodyParts();
 		this.selectedBodyPart = Optional.empty();
 		this.skill = Skill.NONE;
+		this.inventory = new InventoryImpl();
+		this.equippedObject = Optional.empty();
 		this.statistics = new HashMap<StatNames, Integer>();
 		calculateStats();
 		this.condition = Condition.HEALTHY;
 		this.hunger = new HungerImpl();
 		this.characterLevel.addCharacter(this);
+		this.inventory.addCharacter(this);
+		this.inventoryList = new ArrayList<GameObject>();
 	}
 	/**
 	 * private method that calculates the total stats for the character
@@ -49,6 +56,7 @@ public class PlayableCharacter {
 			final Map<StatNames, Integer> partStats = part.getStatistics();
 			partStats.forEach((key, value) -> this.statistics.merge(key, value, Integer::sum));
 		}
+		this.raiseWithEquippedObject();
 	}
 	
 	/**
@@ -58,7 +66,38 @@ public class PlayableCharacter {
 		this.statistics.clear();
 		this.calculateStats();
 	}
-
+	/**
+	 * the list of objects in the inventory.
+	 * @return the list of objects in the inventory.
+	 */
+	public List<GameObject> getInventoryList(){
+		return Collections.unmodifiableList(this.inventoryList);
+	}
+	/**
+	 * Equips an object.
+	 * @param toEquip the object to be equipped.
+	 */
+	public void equipObject(GameObject toEquip) {
+		this.equippedObject = Optional.of(toEquip);
+		this.inventoryList.remove(this.inventoryList.indexOf(toEquip));
+		this.raiseWithEquippedObject();
+	}
+	/**
+	 * raises statistics if equipped object is present
+	 */
+	private void raiseWithEquippedObject() { 
+		if (equippedObject.isPresent()) {
+			final Map<StatNames, Integer> increments = equippedObject.get().GetStatsIncrements();
+			increments.forEach((key, value) -> this.statistics.merge(key, value, Integer::sum));
+		}
+	}
+	/**
+	 * the equipped object.
+	 * @return the object.
+	 */
+	public Optional<GameObject> getEquippedObject(){
+		return this.equippedObject;
+	}
 	/**
 	 * private method that adds the body parts to the character
 	 */
@@ -153,4 +192,12 @@ public class PlayableCharacter {
 	public void setPosition(Position position) {
 		this.position = position;
 	}
+	/**
+	 * adds an object to inventory. Triggered by inventory.
+	 * @param looted the object to be added.
+	 */
+	public void addObjectToInventory(GameObject looted) {
+		this.inventoryList.add(looted);
+	}
+	
 }
