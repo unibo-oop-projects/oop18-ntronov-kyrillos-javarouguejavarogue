@@ -11,7 +11,7 @@ public class Chest extends GameObject {
 		super(position, ObjectType.CHEST, Tile.CHEST);
 		// Fills the chest with an object
 		// TODO Create random object
-		Content = ObjectFactory.GetInstance().CreateObject(ObjectType.OBJECT_1, position);
+		Content = ObjectFactory.GetInstance().CreateObject(ObjectType.HEALTH_POTION, position);
 	}
 
 	@Override
