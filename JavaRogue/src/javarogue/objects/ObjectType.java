@@ -1,5 +1,10 @@
 package javarogue.objects;
 
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
+import java.util.Random;
+
 /**
  * 
  * Enumerator that defines the object types
@@ -9,4 +14,16 @@ public enum ObjectType {
 	CHEST,
 	DOOR,
 	HEALTH_POTION;
+	
+	// Infrastructure to get a random enum
+	private static final List<ObjectType> VALUES = Collections.unmodifiableList(Arrays.asList(values()));
+	private static final int SIZE = VALUES.size();
+	private static final Random rndm = new Random();
+	
+	/*
+	 * Returns a random object type
+	 * */
+	public static ObjectType randomType() {
+		return VALUES.get(rndm.nextInt(SIZE));
+	}
 }
