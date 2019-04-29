@@ -24,6 +24,13 @@ public enum ObjectType {
 	 * Returns a random object type
 	 * */
 	public static ObjectType randomType() {
-		return VALUES.get(rndm.nextInt(SIZE));
+		ObjectType random_obj = VALUES.get(rndm.nextInt(SIZE));
+		
+		// TODO
+		// Think something better. I don't like recursion
+		if(random_obj == ObjectType.CHEST || random_obj == ObjectType.DOOR)
+			random_obj = ObjectType.randomType();
+		
+		return random_obj;
 	}
 }
