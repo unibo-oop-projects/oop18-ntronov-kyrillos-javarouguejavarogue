@@ -13,7 +13,8 @@ import java.util.Random;
 public enum ObjectType {
 	CHEST,
 	DOOR,
-	HEALTH_POTION;
+	HEALTH_POTION,
+	ARMOR_1;
 	
 	// Infrastructure to get a random enum
 	private static final List<ObjectType> VALUES = Collections.unmodifiableList(Arrays.asList(values()));

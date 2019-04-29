@@ -41,6 +41,9 @@ public class ObjectFactory {
 		case HEALTH_POTION:
 			obj = new HealthPotion(position);
 			break;
+		case ARMOR_1:
+			obj = new Armor(position);
+			break;
 		default:
 				break;
 		}
