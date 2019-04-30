@@ -1,5 +1,7 @@
 package javarogue.playablecharacter;
 
+import java.util.Arrays;
+
 import javarogue.behaviourmodules.Movable;
 import javarogue.objects.GameObject;
 import javarogue.tileengine.Tile;
@@ -65,17 +67,8 @@ public class PlayerManagerImpl implements PlayerManager, Movable {
 	 * @return if the character can collide
 	 */
 	private boolean canCollide(Position futurePosition) {
-		if (this.currentLevel.getObjectMap().get(futurePosition.getX(), futurePosition.getY()).equals(Tile.ENEMY_1)
-				|| (this.currentLevel.getObjectMap().get(futurePosition.getX(), futurePosition.getY()).equals(Tile.ENEMY_2))
-				|| (this.currentLevel.getObjectMap().get(futurePosition.getX(), futurePosition.getY()).equals(Tile.ENEMY_3))
-				|| (this.currentLevel.getObjectMap().get(futurePosition.getX(), futurePosition.getY()).equals(Tile.ENEMY_4))
-				|| (this.currentLevel.getObjectMap().get(futurePosition.getX(), futurePosition.getY()).equals(Tile.ENEMY_5))
-				|| (this.currentLevel.getObjectMap().get(futurePosition.getX(), futurePosition.getY()).equals(Tile.SHRINE))
-				|| (this.currentLevel.getObjectMap().get(futurePosition.getX(), futurePosition.getY()).equals(Tile.CHEST))
-				|| (this.currentLevel.getObjectMap().get(futurePosition.getX(), futurePosition.getY()).equals(Tile.FOUNTAIN))){
-			return false;
-		}
-		return true;
+		final Tile target = this.currentLevel.getObjectMap().get(futurePosition.getX(), futurePosition.getY());
+		return !Arrays.asList(Tile.ENEMY_1, Tile.ENEMY_2, Tile.ENEMY_3, Tile.ENEMY_4, Tile.ENEMY_5, Tile.SHRINE, Tile.CHEST, Tile.FOUNTAIN).stream().anyMatch(tile -> target.equals(tile));
 	}
 
 	/**
