@@ -3,6 +3,11 @@ package javarogue.objects;
 import javarogue.tileengine.Tile;
 import javarogue.utility.Position;
 
+import java.util.HashMap;
+import java.util.Map;
+
+import javarogue.behaviourmodules.StatNames;
+
 public abstract class GameObject {
 	
 	protected Tile tile;
@@ -10,12 +15,15 @@ public abstract class GameObject {
 	protected ObjectState state;
 	protected Position position;
 	
+	protected final Map<StatNames, Integer> StatsIncrement;
+	
 	
 	public GameObject(Position position, ObjectType type, Tile tile) {
 		this.position = position;
 		this.state = ObjectState.ACTIVE;
 		this.type = type;
 		this.tile = tile;
+		this.StatsIncrement = new HashMap<StatNames, Integer>();
 	}
 	
 	/**
@@ -50,10 +58,15 @@ public abstract class GameObject {
 		return position;
 	}
 	
+	public Map<StatNames, Integer> GetStatsIncrements() {
+		return StatsIncrement;
+	}
+	
 	/**
 	 * Performs the object action.
 	 * This could affect the player, an enemy or the environment
 	 */
 	public abstract void DoAction();
+	
 	
 }
