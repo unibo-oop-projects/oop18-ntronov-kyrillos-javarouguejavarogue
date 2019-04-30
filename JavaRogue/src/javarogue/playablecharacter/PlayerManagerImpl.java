@@ -1,6 +1,7 @@
 package javarogue.playablecharacter;
 
 import javarogue.behaviourmodules.Movable;
+import javarogue.objects.GameObject;
 import javarogue.tileengine.Tile;
 import javarogue.utility.Direction;
 import javarogue.utility.Position;
@@ -12,15 +13,18 @@ public class PlayerManagerImpl implements PlayerManager, Movable {
 
 	private PlayableCharacter character;
 	private javarogue.level.Level currentLevel;
+	private final Inventory characterInventory;
 	
 	public PlayerManagerImpl(javarogue.level.Level level) {
 		this.currentLevel = level;
+		this.characterInventory = new InventoryImpl();
 	}
 	
 	@Override
 	public void makeCharacter(Position originPosition) {
 		this.character = new PlayableCharacter(this.currentLevel);
 		this.character.setPosition(originPosition);
+		this.characterInventory.addCharacter(this.character);
 	}
 	
 	@Override
@@ -85,5 +89,20 @@ public class PlayerManagerImpl implements PlayerManager, Movable {
 			return true;
 		}
 		return false;
+	}
+
+	@Override
+	public Inventory getInventory() {
+		return this.characterInventory;
+	}
+	
+	@Override
+	public void addToInventory(GameObject loot) {
+		this.characterInventory.loot(loot);
+	}
+	
+	@Override
+	public void equipObject(GameObject toEquip) {
+		this.characterInventory.equip(toEquip);
 	}
 }

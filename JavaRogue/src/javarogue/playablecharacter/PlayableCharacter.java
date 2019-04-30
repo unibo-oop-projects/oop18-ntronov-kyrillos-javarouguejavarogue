@@ -21,7 +21,7 @@ public class PlayableCharacter {
 	private final List<BodyPart> bodyParts;
 	private Optional<BodyPart> selectedBodyPart;
 	private final Skill skill;
-	private final Inventory inventory;
+	//private final Inventory inventory;
 	private final List<GameObject> inventoryList;
 	private final Map<StatNames, Integer> statistics;
 	private final Condition condition;
@@ -66,6 +66,13 @@ public class PlayableCharacter {
 		this.statistics.clear();
 		this.calculateStats();
 	}
+	/*/**
+	 * The inventory.
+	 * @return the inventory
+	 */
+	/*public Inventory getInventory() {
+		return this.inventory;
+	}*/
 	/**
 	 * the list of objects in the inventory.
 	 * @return the list of objects in the inventory.

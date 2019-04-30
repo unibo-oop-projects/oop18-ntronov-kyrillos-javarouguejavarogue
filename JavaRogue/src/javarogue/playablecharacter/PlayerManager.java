@@ -1,6 +1,7 @@
 package javarogue.playablecharacter;
 
 import javarogue.behaviourmodules.Movable;
+import javarogue.objects.GameObject;
 import javarogue.utility.Direction;
 import javarogue.utility.Position;
 /**
@@ -24,6 +25,12 @@ public interface PlayerManager extends Movable {
 	 */
 	void setLevel(javarogue.level.Level level);
 	
+	/**
+	 * The inventory
+	 * @return the inventory.
+	 */
+	public Inventory getInventory();
+	
 	@Override
 	public Position getPosition();
 	/**
@@ -31,4 +38,14 @@ public interface PlayerManager extends Movable {
 	 * @return the character
 	 */
 	public PlayableCharacter getCharacter();
+	/**
+	 * Recalls method loot() of inventory.
+	 * @param loot the object to be looted
+	 */
+	void addToInventory(GameObject loot);
+	/**
+	 * Recalls method equip() of inventory.
+	 * @param toEquip the object to be equipped
+	 */
+	void equipObject(GameObject toEquip);
 }
