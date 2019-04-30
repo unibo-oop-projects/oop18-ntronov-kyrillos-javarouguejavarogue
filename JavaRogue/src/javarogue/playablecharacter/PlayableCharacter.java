@@ -38,14 +38,14 @@ public class PlayableCharacter {
 		addBodyParts();
 		this.selectedBodyPart = Optional.empty();
 		this.skill = Skill.NONE;
-		this.inventory = new InventoryImpl();
+		//this.inventory = new InventoryImpl();
 		this.equippedObject = Optional.empty();
 		this.statistics = new HashMap<StatNames, Integer>();
 		calculateStats();
 		this.condition = Condition.HEALTHY;
 		this.hunger = new HungerImpl();
 		this.characterLevel.addCharacter(this);
-		this.inventory.addCharacter(this);
+		//this.inventory.addCharacter(this);
 		this.inventoryList = new ArrayList<GameObject>();
 	}
 	/**
