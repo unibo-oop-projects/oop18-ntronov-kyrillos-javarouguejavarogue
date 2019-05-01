@@ -37,6 +37,8 @@ public class SimpleRoom implements Room {
 		this.origin = origin;
 		this.width = 6 + generator.nextInt(3);
 		this.height = 6 + generator.nextInt(3);
+		System.out.println(this.width + " " + this.height);
+		System.out.println(this.origin);
 	}
 
 	@Override

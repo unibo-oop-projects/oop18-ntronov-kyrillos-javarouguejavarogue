@@ -54,7 +54,7 @@ public class Position {
 
 	@Override
 	public int hashCode() {
-		return Integer.hashCode(x) + Integer.hashCode(y);
+		return Double.hashCode(x / y);
 	}
 
 	@Override
