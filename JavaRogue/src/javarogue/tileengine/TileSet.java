@@ -25,8 +25,8 @@ public class TileSet {
 	private Image tileset;
 	// Tileset size constants.
 	// IMPORTANT: Remember to update once the tileset size has been finalized.
-	private final int tilesetWidth = 128 * ConfigGraphics.rasterScale;
-	private final int tilesetHeight = 128 * ConfigGraphics.rasterScale;
+	private final int tilesetWidth = 96 * ConfigGraphics.rasterScale;
+	private final int tilesetHeight = 96 * ConfigGraphics.rasterScale;
 	// Tile cache to preload and improve performance
 	private Map<Tile, Image> tileCache;
 

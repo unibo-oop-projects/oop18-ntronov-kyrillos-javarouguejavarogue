@@ -62,7 +62,7 @@ public enum Tile {
 		}
 
 	},
-	BLOCK_ALT {
+	FLOOR_VAULT {
 
 		@Override
 		public Position getOrigin() {
@@ -72,27 +72,7 @@ public enum Tile {
 		}
 
 	},
-	FLOOR_ALT_1 {
-
-		@Override
-		public Position getOrigin() {
-			int tilesetRow = 0;
-			int tilesetColumn = 6;
-			return new Position(tilesetColumn * ConfigGraphics.tileSize, tilesetRow * ConfigGraphics.tileSize);
-		}
-
-	},
-	FLOOR_ALT_2 {
-
-		@Override
-		public Position getOrigin() {
-			int tilesetRow = 0;
-			int tilesetColumn = 7;
-			return new Position(tilesetColumn * ConfigGraphics.tileSize, tilesetRow * ConfigGraphics.tileSize);
-		}
-
-	},
-	STAIRS_DOWN {
+	STAIRS_UP{
 
 		@Override
 		public Position getOrigin() {
@@ -150,27 +130,7 @@ public enum Tile {
 			return new Position(tilesetColumn * ConfigGraphics.tileSize, tilesetRow * ConfigGraphics.tileSize);
 		}
 	},
-	WATER {
-
-		@Override
-		public Position getOrigin() {
-			int tilesetRow = 1;
-			int tilesetColumn = 6;
-			return new Position(tilesetColumn * ConfigGraphics.tileSize, tilesetRow * ConfigGraphics.tileSize);
-		}
-
-	},
-	WATER_ALT_1 {
-
-		@Override
-		public Position getOrigin() {
-			int tilesetRow = 1;
-			int tilesetColumn = 7;
-			return new Position(tilesetColumn * ConfigGraphics.tileSize, tilesetRow * ConfigGraphics.tileSize);
-		}
-
-	},
-	STAIRS_UP {
+	STAIRS_DOWN {
 
 		@Override
 		public Position getOrigin() {
@@ -230,26 +190,6 @@ public enum Tile {
 		}
 
 	},
-	WATER_ALT_2 {
-
-		@Override
-		public Position getOrigin() {
-			int tilesetRow = 2;
-			int tilesetColumn = 6;
-			return new Position(tilesetColumn * ConfigGraphics.tileSize, tilesetRow * ConfigGraphics.tileSize);
-		}
-
-	},
-	WATER_ALT_3 {
-
-		@Override
-		public Position getOrigin() {
-			int tilesetRow = 2;
-			int tilesetColumn = 7;
-			return new Position(tilesetColumn * ConfigGraphics.tileSize, tilesetRow * ConfigGraphics.tileSize);
-		}
-
-	},
 	ALPHA {
 
 		@Override
@@ -260,12 +200,20 @@ public enum Tile {
 		}
 
 	},
+	WATER {
+		@Override
+		public Position getOrigin() {
+			int tilesetRow = 3;
+			int tilesetColumn = 1;
+			return new Position(tilesetColumn * ConfigGraphics.tileSize, tilesetRow * ConfigGraphics.tileSize);
+		}
+	},
 	TRAP {
 
 		@Override
 		public Position getOrigin() {
 			int tilesetRow = 3;
-			int tilesetColumn = 1;
+			int tilesetColumn = 2;
 			return new Position(tilesetColumn * ConfigGraphics.tileSize, tilesetRow * ConfigGraphics.tileSize);
 		}
 
@@ -275,7 +223,7 @@ public enum Tile {
 		@Override
 		public Position getOrigin() {
 			int tilesetRow = 3;
-			int tilesetColumn = 2;
+			int tilesetColumn = 3;
 			return new Position(tilesetColumn * ConfigGraphics.tileSize, tilesetRow * ConfigGraphics.tileSize);
 		}
 
@@ -285,7 +233,7 @@ public enum Tile {
 		@Override
 		public Position getOrigin() {
 			int tilesetRow = 3;
-			int tilesetColumn = 3;
+			int tilesetColumn = 4;
 			return new Position(tilesetColumn * ConfigGraphics.tileSize, tilesetRow * ConfigGraphics.tileSize);
 		}
 
@@ -295,150 +243,114 @@ public enum Tile {
 		@Override
 		public Position getOrigin() {
 			int tilesetRow = 3;
-			int tilesetColumn = 4;
+			int tilesetColumn = 5;
 			return new Position(tilesetColumn * ConfigGraphics.tileSize, tilesetRow * ConfigGraphics.tileSize);
 		}
 
 	},
-	// Sewers: Slime
+	WEAPON {
+		@Override
+		public Position getOrigin() {
+			int tilesetRow = 4;
+			int tilesetColumn = 0;
+			return new Position(tilesetColumn * ConfigGraphics.tileSize, tilesetRow * ConfigGraphics.tileSize);
+		}
+	}, POTION {
+		@Override
+		public Position getOrigin() {
+			int tilesetRow = 4;
+			int tilesetColumn = 1;
+			return new Position(tilesetColumn * ConfigGraphics.tileSize, tilesetRow * ConfigGraphics.tileSize);
+		}
+	}, ARMOR {
+		@Override
+		public Position getOrigin() {
+			int tilesetRow = 4;
+			int tilesetColumn = 2;
+			return new Position(tilesetColumn * ConfigGraphics.tileSize, tilesetRow * ConfigGraphics.tileSize);
+		}
+	}, SCROLL {
+		@Override
+		public Position getOrigin() {
+			int tilesetRow = 4;
+			int tilesetColumn = 3;
+			return new Position(tilesetColumn * ConfigGraphics.tileSize, tilesetRow * ConfigGraphics.tileSize);
+		}
+	}, OBJECT {
+		@Override
+		public Position getOrigin() {
+			int tilesetRow = 4;
+			int tilesetColumn = 4;
+			return new Position(tilesetColumn * ConfigGraphics.tileSize, tilesetRow * ConfigGraphics.tileSize);
+		}
+	},
+	PLAYER {
+		@Override
+		public Position getOrigin() {
+			int tilesetRow = 4;
+			int tilesetColumn = 5;
+			return new Position(tilesetColumn * ConfigGraphics.tileSize, tilesetRow * ConfigGraphics.tileSize);
+		}
+	},
 	SLIME {
 
 		@Override
 		public Position getOrigin() {
-			int tilesetRow = 4;
+			int tilesetRow = 5;
 			int tilesetColumn = 0;
 			return new Position(tilesetColumn * ConfigGraphics.tileSize, tilesetRow * ConfigGraphics.tileSize);
 		}
 
 	},
-	// Sewers: Rat
 	RAT {
 
 		@Override
 		public Position getOrigin() {
-			int tilesetRow = 4;
+			int tilesetRow = 5;
 			int tilesetColumn = 1;
 			return new Position(tilesetColumn * ConfigGraphics.tileSize, tilesetRow * ConfigGraphics.tileSize);
 		}
 
 	},
-	// Sewers: Thief
 	THIEF {
 
 		@Override
 		public Position getOrigin() {
-			int tilesetRow = 4;
+			int tilesetRow = 5;
 			int tilesetColumn = 2;
 			return new Position(tilesetColumn * ConfigGraphics.tileSize, tilesetRow * ConfigGraphics.tileSize);
 		}
 
 	},
-	// Sewers: Goblin
 	GOBLIN {
 
 		@Override
 		public Position getOrigin() {
-			int tilesetRow = 4;
+			int tilesetRow = 5;
 			int tilesetColumn = 3;
 			return new Position(tilesetColumn * ConfigGraphics.tileSize, tilesetRow * ConfigGraphics.tileSize);
 		}
 
 	},
-	// Sewers: Trash Golem
 	GOLEM {
 
 		@Override
 		public Position getOrigin() {
-			int tilesetRow = 4;
+			int tilesetRow = 5;
 			int tilesetColumn = 4;
 			return new Position(tilesetColumn * ConfigGraphics.tileSize, tilesetRow * ConfigGraphics.tileSize);
 		}
 
 	},
-	// Sewers: Rat Nest
-	RAT_NEST {
-
+	BOSS {
 		@Override
 		public Position getOrigin() {
 			int tilesetRow = 5;
-			int tilesetColumn = 0;
+			int tilesetColumn = 5;
 			return new Position(tilesetColumn * ConfigGraphics.tileSize, tilesetRow * ConfigGraphics.tileSize);
 		}
-
-	},
-	// Sewers: Slime Residue
-	SLIME_RES {
-
-		@Override
-		public Position getOrigin() {
-			int tilesetRow = 5;
-			int tilesetColumn = 1;
-			return new Position(tilesetColumn * ConfigGraphics.tileSize, tilesetRow * ConfigGraphics.tileSize);
-		}
-
-	},
-	// Sewers: ?
-	OBJECT_3 {
-
-		@Override
-		public Position getOrigin() {
-			int tilesetRow = 5;
-			int tilesetColumn = 2;
-			return new Position(tilesetColumn * ConfigGraphics.tileSize, tilesetRow * ConfigGraphics.tileSize);
-		}
-
-	},
-	// Sewers: Cage
-	CAGE {
-
-		@Override
-		public Position getOrigin() {
-			int tilesetRow = 5;
-			int tilesetColumn = 3;
-			return new Position(tilesetColumn * ConfigGraphics.tileSize, tilesetRow * ConfigGraphics.tileSize);
-		}
-
-	},
-	OBJECT_XL_NW {
-
-		@Override
-		public Position getOrigin() {
-			int tilesetRow = 6;
-			int tilesetColumn = 0;
-			return new Position(tilesetColumn * ConfigGraphics.tileSize, tilesetRow * ConfigGraphics.tileSize);
-		}
-
-	},
-	OBJECT_XL_NE {
-
-		@Override
-		public Position getOrigin() {
-			int tilesetRow = 6;
-			int tilesetColumn = 1;
-			return new Position(tilesetColumn * ConfigGraphics.tileSize, tilesetRow * ConfigGraphics.tileSize);
-		}
-
-	},
-	OBJECT_XL_SW {
-
-		@Override
-		public Position getOrigin() {
-			int tilesetRow = 7;
-			int tilesetColumn = 0;
-			return new Position(tilesetColumn * ConfigGraphics.tileSize, tilesetRow * ConfigGraphics.tileSize);
-		}
-
-	},
-	OBJECT_XL_SE {
-
-		@Override
-		public Position getOrigin() {
-			int tilesetRow = 7;
-			int tilesetColumn = 1;
-			return new Position(tilesetColumn * ConfigGraphics.tileSize, tilesetRow * ConfigGraphics.tileSize);
-		}
-
 	};
+
 
 	/**
 	 * 

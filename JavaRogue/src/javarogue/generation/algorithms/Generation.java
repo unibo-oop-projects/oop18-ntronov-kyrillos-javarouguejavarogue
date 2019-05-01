@@ -286,7 +286,7 @@ public class Generation implements GenerationAlgorithm {
 			if (chestCount >= 3) {
 				for (Entry<Position, Tile> entry : room.getTileCoordinates().entrySet()) {
 					if (entry.getValue().equals(Tile.FLOOR)) {
-						this.dungeon.set(entry.getKey().getX(), entry.getKey().getY(), Tile.FLOOR_ALT_1);
+						this.dungeon.set(entry.getKey().getX(), entry.getKey().getY(), Tile.FLOOR_VAULT);
 						if(this.objects.get(entry.getKey().getX(), entry.getKey().getY()).equals(Tile.ALPHA)) {
 							this.objects.set(entry.getKey().getX(), entry.getKey().getY(), Tile.TRAP);
 						}
