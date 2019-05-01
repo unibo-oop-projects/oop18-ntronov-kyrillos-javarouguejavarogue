@@ -37,8 +37,6 @@ public class SimpleRoom implements Room {
 		this.origin = origin;
 		this.width = 6 + generator.nextInt(3);
 		this.height = 6 + generator.nextInt(3);
-		System.out.println(this.width + " " + this.height);
-		System.out.println(this.origin);
 	}
 
 	@Override
@@ -106,8 +104,8 @@ public class SimpleRoom implements Room {
 			isInBounds = false;
 		} else {
 			// If origin is in bounds, check if max height and max width are in bounds.
-			int maxRow = origin.getX() + this.height;
-			int maxCol = origin.getY() + this.width;
+			int maxRow = origin.getX() + this.height - 1;
+			int maxCol = origin.getY() + this.width - 1;
 			if(maxRow < 0 || maxRow >= this.map.getRows() || maxCol < 0 || maxCol >= this.map.getCols()) {
 				isInBounds = false;
 			}
