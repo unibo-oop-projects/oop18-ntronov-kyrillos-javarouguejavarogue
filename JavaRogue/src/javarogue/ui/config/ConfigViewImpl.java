@@ -1,6 +1,7 @@
 package javarogue.ui.config;
 
 import java.io.File;
+import java.util.Random;
 
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
@@ -14,6 +15,8 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.Button;
 import javafx.scene.control.ListView;
+import javafx.scene.control.TextField;
+import javafx.scene.control.Tooltip;
 import javafx.scene.layout.GridPane;
 import javafx.scene.text.Font;
 import javafx.scene.text.Text;
@@ -90,6 +93,12 @@ public class ConfigViewImpl implements ConfigView {
 			}
 		});
 		root.add(listTiles, 1, 2);
+		// Make seed selection TODO
+		TextField seedField = new TextField();
+		seedField.setTooltip(new Tooltip("Type a seed"));
+		Long seed = new Random().nextLong();
+		seedField.setText(seed.toString());
+		root.add(seedField, 1, 3);
 		// Make start button
 		Button button = new Button("Start");
 		button.setPrefWidth(300);
