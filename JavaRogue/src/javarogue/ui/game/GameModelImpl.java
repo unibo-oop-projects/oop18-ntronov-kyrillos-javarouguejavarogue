@@ -1,5 +1,7 @@
 package javarogue.ui.game;
 
+import java.util.LinkedList;
+import java.util.List;
 import java.util.Optional;
 
 import javarogue.generation.LevelFactory;
@@ -8,24 +10,34 @@ import javarogue.level.Level;
 
 public class GameModelImpl implements GameModel {
 
-	private Optional<Level> level = Optional.empty();
+	private List<Level> levels;
+	private Optional<Level> currentLevel;
+	
 	private LevelFactory levelFactory;
 	
 	public GameModelImpl() {
 		// TMP SEED
 		long seed = 121233213;
 		this.levelFactory = new LevelFactoryImpl(seed);
+		this.levels = new LinkedList<>();
 	}
 	
 	@Override
-	public void generateLevel(int level) {
-		this.level = Optional.of(this.levelFactory.generate(level));
-		this.level.get().generate();
+	public void changeLevel(int level) {
+		this.currentLevel = Optional.of(this.levels.get(level));
+	}
+	
+	@Override
+	public void generateLevels() {
+		for(int i = 0; i < 4; i++) {
+			this.levels.add(i, this.levelFactory.generate(i));
+			this.levels.get(i).generate();
+		}
 	}
 
 	@Override
 	public Optional<Level> getLevel() {
-		return this.level;
+		return this.currentLevel;
 	}
 	
 }

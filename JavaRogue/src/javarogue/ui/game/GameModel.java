@@ -13,11 +13,16 @@ public interface GameModel {
 
 	/**
 	 * 
-	 * Generates the Level data
+	 * Changes the current active level.
 	 * 
 	 * @param level Depth of the level to generate.
 	 */
-	public void generateLevel(int level);
+	public void changeLevel(int level);
+	
+	/**
+	 * Generates a sequence of levels for the game.
+	 */
+	public void generateLevels();
 
 	/**
 	 * 

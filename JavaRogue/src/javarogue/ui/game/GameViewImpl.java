@@ -74,10 +74,11 @@ public class GameViewImpl implements GameView {
 		pane.add(canvas, 0, 0);
 		Scene scene = new Scene(pane);
 		// TODO tmp implementation
+		controller.generateLevels();
 		scene.setOnKeyPressed(e -> {
 			switch (e.getCode()) {
 			case SPACE:
-				controller.generateLevel(curr);
+				controller.changeLevel(curr);
 				curr = (curr  + 1) % 4;
 				break;
 			case UP:

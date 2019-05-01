@@ -31,6 +31,7 @@ public class BossLevel implements Level {
 		});
 		
 		this.tiles.set(5, 5, Tile.STAIRS_UP);
+		this.objects.set(8, 8, Tile.BOSS);
 	}
 
 }

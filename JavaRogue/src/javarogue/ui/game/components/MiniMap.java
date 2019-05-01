@@ -29,7 +29,7 @@ public class MiniMap {
 				this.context.setFill(Color.rgb(100, 100, 225, 0.5));
 				this.context.fillRect(j * scale + offsetCol, i * scale, scale, scale);
 			} else if(this.level.getTileMap().get(i, j).equals(Tile.FLOOR_VAULT)) {
-				this.context.setFill(Color.rgb(100, 225, 100, 0.5));
+				this.context.setFill(Color.rgb(225, 225, 100, 0.5));
 				this.context.fillRect(j * scale + offsetCol, i * scale, scale, scale);
 			}
 			if (this.level.getObjectMap().get(i, j).equals(Tile.STAIRS_DOWN)) {

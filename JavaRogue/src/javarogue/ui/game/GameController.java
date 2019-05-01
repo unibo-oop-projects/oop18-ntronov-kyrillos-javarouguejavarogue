@@ -24,7 +24,14 @@ public interface GameController {
 	 * 
 	 * @param level Depth of the level to generate.
 	 */
-	public void generateLevel(int level);
+	public void generateLevels();
+	
+	/**
+	 * Changes the current active level.
+	 * 
+	 * @param level Destination level.
+	 */
+	public void changeLevel(int level);
 
 	/**
 	 * 
