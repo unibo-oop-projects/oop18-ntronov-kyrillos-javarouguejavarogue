@@ -31,13 +31,7 @@ public interface Room {
 	 * @return The list of tiles associated with the room.
 	 */
 	public Map<Position, Tile> getTileCoordinates();
-	
-	/**
-	 * 
-	 * @return The list of object associated with the room.
-	 */
-	public Map<Position, Tile> getObjectCoordinates();
-	
+		
 	/**
 	 * 
 	 * @return The list of floor tiles associated with the room.

@@ -14,6 +14,7 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.Button;
 import javafx.scene.control.ListView;
+import javafx.scene.control.TextField;
 import javafx.scene.layout.GridPane;
 import javafx.scene.text.Font;
 import javafx.scene.text.Text;
@@ -90,6 +91,26 @@ public class ConfigViewImpl implements ConfigView {
 			}
 		});
 		root.add(listTiles, 1, 2);
+		// Make seed selection TODO
+		Text seedText = new Text("Select Seed");
+		seedText.setFont(Font.font("Tahoma", 20));
+		root.add(seedText, 1, 3);
+		TextField seedField = new TextField();
+		Long seed = this.controller.getRandomSeed();
+		seedField.setText(seed.toString());
+		seedField.textProperty().addListener((obs, oldText, newText) -> {
+			try {
+				this.controller.saveSeed(Long.parseLong(newText));
+			} catch(Exception e) {
+				Alert alert = new Alert(AlertType.INFORMATION);
+				alert.setTitle("Warning!");
+				alert.setHeaderText(null);
+				alert.setContentText("Seed must be a numerical value.");
+				alert.showAndWait();
+				seedField.setText(oldText);
+			}			
+		});
+		root.add(seedField, 1, 4);
 		// Make start button
 		Button button = new Button("Start");
 		button.setPrefWidth(300);
@@ -107,7 +128,7 @@ public class ConfigViewImpl implements ConfigView {
 				}
 			}
 		});
-		root.add(button, 0, 3);
+		root.add(button, 0, 4);
 		// Set Scene
 		return new Scene(root, 500, 400);
 	}

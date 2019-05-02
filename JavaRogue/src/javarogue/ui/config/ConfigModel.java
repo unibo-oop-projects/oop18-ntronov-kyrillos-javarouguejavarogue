@@ -29,5 +29,8 @@ public interface ConfigModel {
 	public void setTileset(String path);
 	
 	public Optional<String> getTileset();
-		
+	
+	public void setSeed(long seed);
+	
+	public long getSeed();
 }

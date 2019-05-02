@@ -9,6 +9,8 @@ public class ConfigModelImpl implements ConfigModel {
 	private Optional<Resolution> resolution = Optional.empty();
 	private Optional<String> tileSet = Optional.empty();
 	
+	private long seed;
+	
 	@Override
 	public void setResolution(Resolution resolution) {
 		this.resolution = Optional.of(resolution);
@@ -29,4 +31,14 @@ public class ConfigModelImpl implements ConfigModel {
 		return this.tileSet;
 	}
 
+	@Override
+	public void setSeed(long seed) {
+		this.seed = seed;
+	}
+	
+	 @Override
+	public long getSeed() {
+		return this.seed;
+	}
+	
 }

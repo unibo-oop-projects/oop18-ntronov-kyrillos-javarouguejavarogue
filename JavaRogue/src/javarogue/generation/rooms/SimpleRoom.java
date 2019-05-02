@@ -31,12 +31,12 @@ public class SimpleRoom implements Room {
 	 * @param origin The top-right corner of the room.
 	 * @param map The referenced tile map.
 	 */
-	public SimpleRoom(Position origin, Matrix<Tile> map) {
+	public SimpleRoom(Position origin, Matrix<Tile> map, Random generator) {
 		tiles = new HashMap<>();
 		this.map = map;
 		this.origin = origin;
-		this.width = 6 + new Random().nextInt(3);
-		this.height = 6 + new Random().nextInt(3);
+		this.width = 6 + generator.nextInt(3);
+		this.height = 6 + generator.nextInt(3);
 	}
 
 	@Override
@@ -77,12 +77,6 @@ public class SimpleRoom implements Room {
 	public Map<Position, Tile> getTileCoordinates() {
 		return this.tiles;
 	}
-
-	@Override
-	public Map<Position, Tile> getObjectCoordinates() {
-		// Simple room has no special objects
-		return null;
-	}
 	
 	@Override
 	public List<Position> getFloor() {
@@ -110,8 +104,8 @@ public class SimpleRoom implements Room {
 			isInBounds = false;
 		} else {
 			// If origin is in bounds, check if max height and max width are in bounds.
-			int maxRow = origin.getX() + this.height;
-			int maxCol = origin.getY() + this.width;
+			int maxRow = origin.getX() + this.height - 1;
+			int maxCol = origin.getY() + this.width - 1;
 			if(maxRow < 0 || maxRow >= this.map.getRows() || maxCol < 0 || maxCol >= this.map.getCols()) {
 				isInBounds = false;
 			}

@@ -2,7 +2,9 @@ package javarogue.ui.config;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.Random;
 
+import javarogue.config.ConfigData;
 import javarogue.config.ConfigGraphics;
 import javarogue.ui.game.GameController;
 import javarogue.ui.game.GameControllerImpl;
@@ -60,6 +62,13 @@ public class ConfigControllerImpl implements ConfigController {
 			return false;
 		}
 	}
+	
+	@Override
+	public Long getRandomSeed() {
+		long seed = new Random().nextLong();
+		this.saveSeed(seed);
+		return seed;
+	}
 
 	private boolean checkValidConfig() {
 		boolean valid = true;
@@ -72,7 +81,13 @@ public class ConfigControllerImpl implements ConfigController {
 		return valid;
 	}
 	
+	@Override
+	public void saveSeed(long seed) {
+		this.model.setSeed(seed);
+	}
+	
 	private void buildConfig() {
+		new ConfigData(this.model.getSeed());
 		new ConfigGraphics(
 				this.model.getResolution().get(),
 				16,

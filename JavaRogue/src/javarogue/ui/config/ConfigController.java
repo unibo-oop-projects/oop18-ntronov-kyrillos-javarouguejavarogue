@@ -51,4 +51,17 @@ public interface ConfigController {
 	 */
 	public boolean launchGame();
 
+	/**
+	 * Returns a random seed and saves it.
+	 * 
+	 * @return a random seed.
+	 */
+	public Long getRandomSeed();
+
+	/**
+	 * 
+	 * @param seed Seed to be saved
+	 */
+	public void saveSeed(long seed);
+
 }

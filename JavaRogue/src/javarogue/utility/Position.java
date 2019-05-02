@@ -54,7 +54,9 @@ public class Position {
 
 	@Override
 	public int hashCode() {
-		return Integer.hashCode(x) + Integer.hashCode(y);
+		// Using Cantor Pairs
+		int cantor = (x + y) * (x + y + 1) / 2 + y;
+		return Integer.hashCode(cantor);
 	}
 
 	@Override

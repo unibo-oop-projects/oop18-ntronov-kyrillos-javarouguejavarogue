@@ -14,8 +14,14 @@ public class GameControllerImpl implements GameController {
 	}
 
 	@Override
-	public void generateLevel(int level) {
-		this.model.generateLevel(level);
+	public void generateLevels() {
+		this.model.generateLevels();
+		this.changeLevel(0);
+	}
+	
+	@Override
+	public void changeLevel(int level) {
+		this.model.changeLevel(level);
 	}
 
 	@Override

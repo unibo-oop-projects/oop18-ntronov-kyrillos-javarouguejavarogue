@@ -23,9 +23,9 @@ public class GameViewImpl implements GameView {
 	private MiniMap minimap;
 	private GUI gui;
 	
-	// TODO remember to remove
-	int i = 0;
-
+	//TMP
+	private int curr = 0;
+	
 	@Override
 	public void setController(GameController controller) {
 		this.controller = controller;
@@ -74,11 +74,12 @@ public class GameViewImpl implements GameView {
 		pane.add(canvas, 0, 0);
 		Scene scene = new Scene(pane);
 		// TODO tmp implementation
+		controller.generateLevels();
 		scene.setOnKeyPressed(e -> {
 			switch (e.getCode()) {
 			case SPACE:
-				controller.generateLevel(i);
-				i++;
+				controller.changeLevel(curr);
+				curr = (curr  + 1) % 4;
 				break;
 			case UP:
 				this.camera.move(Direction.UP);
@@ -94,6 +95,9 @@ public class GameViewImpl implements GameView {
 				break;
 			case I:
 				this.gui.changeInventoryState();
+				break;
+			case ESCAPE:
+				this.stage.close();
 				break;
 			default:
 			}
