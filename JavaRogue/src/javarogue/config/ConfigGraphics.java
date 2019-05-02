@@ -23,7 +23,7 @@ public class ConfigGraphics {
 	 */
 	public static Integer resolutionHeight = null;
 	/**
-	 * The tileset's single tile size (16 x 16, 32 x 32 etc...)
+	 * The tileset's single tile size.
 	 */
 	public static Integer tileSize = null;
 	/**
@@ -33,9 +33,9 @@ public class ConfigGraphics {
 	/**
 	 * The scale of the saved Tileset, impacts performance!
 	 */
-	public static Integer rasterScale = null;
+	public static Integer qualityScale = null;
 	/**
-	 * 
+	 *  The path the tileset to be loaded.
 	 */
 	public static String tilesetPath = null;
 
@@ -50,7 +50,7 @@ public class ConfigGraphics {
 		ConfigGraphics.resolutionHeight = resolution.getHeight();
 		ConfigGraphics.tileSize = tileSize;
 		ConfigGraphics.renderScale = renderScale;
-		ConfigGraphics.rasterScale = rasterScale;
+		ConfigGraphics.qualityScale = rasterScale;
 		ConfigGraphics.tilesetPath = "res/tileset_" + tilesetPath + ".png";
 	}
 

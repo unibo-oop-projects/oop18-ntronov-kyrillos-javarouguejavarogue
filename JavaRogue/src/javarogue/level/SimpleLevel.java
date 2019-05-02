@@ -20,18 +20,21 @@ public class SimpleLevel implements Level {
 	 * @param tileSet
 	 */
 	public SimpleLevel(int size, int roomNumber, long seed) {
-		this.generator = new Generation(size, size, roomNumber, seed);
+		this.generator = new Generation(size, roomNumber, seed);
 	}
 
+	@Override
 	public void generate() {
 		this.tileMap = this.generator.generateTiles();
 		this.objectMap = this.generator.generateObjects();
 	}
 
+	@Override
 	public Matrix<Tile> getTileMap() {
 		return this.tileMap;
 	}
 
+	@Override
 	public Matrix<Tile> getObjectMap() {
 		return this.objectMap;
 	}
