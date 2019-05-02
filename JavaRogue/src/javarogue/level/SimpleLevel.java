@@ -2,8 +2,10 @@ package javarogue.level;
 
 import javarogue.generation.algorithms.GenerationAlgorithm;
 import javarogue.playablecharacter.PlayerManager;
+import javarogue.playablecharacter.PlayerManagerImpl;
 import javarogue.generation.algorithms.Generation;
 import javarogue.tileengine.Tile;
+import javarogue.utility.Direction;
 import javarogue.utility.Matrix;
 import javarogue.utility.Position;
 
@@ -30,6 +32,16 @@ public class SimpleLevel implements Level {
 	public void generate() {
 		this.tileMap = this.generator.generateTiles();
 		this.objectMap = this.generator.generateObjects();
+		this.pm = new PlayerManagerImpl(this);
+		Position entry = null;
+		for(int i = 0; i < this.objectMap.getRows(); i++) {
+			for(int j = 0; j < this.objectMap.getRows(); j++) {
+				if(this.objectMap.get(i, j).equals(Tile.STAIRS_UP)) {
+					entry = new Position(i, j);
+				}
+			}
+		}
+		this.pm.makeCharacter(entry);
 	}
 
 	@Override
@@ -44,8 +56,12 @@ public class SimpleLevel implements Level {
 
 	@Override
 	public Position getPlayerPos() {
-		// TODO
-		return new Position(0, 0);
+		return this.pm.getPosition();
+	}
+
+	@Override
+	public void moveCharacter(Direction dir) {
+		this.pm.moveCharacter(dir);
 	}
 
 }
