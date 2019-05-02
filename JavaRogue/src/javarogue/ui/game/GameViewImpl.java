@@ -25,7 +25,7 @@ public class GameViewImpl implements GameView {
 	
 	//TMP
 	private int curr = 0;
-	
+
 	@Override
 	public void setController(GameController controller) {
 		this.controller = controller;
@@ -82,16 +82,20 @@ public class GameViewImpl implements GameView {
 				curr = (curr  + 1) % 4;
 				break;
 			case UP:
-				this.camera.move(Direction.UP);
+				this.controller.getCurrentLevel().get().moveCharacter(Direction.UP);
+				this.render();
 				break;
 			case DOWN:
-				this.camera.move(Direction.DOWN);
+				this.controller.getCurrentLevel().get().moveCharacter(Direction.DOWN);
+				this.render();
 				break;
 			case LEFT:
-				this.camera.move(Direction.LEFT);
+				this.controller.getCurrentLevel().get().moveCharacter(Direction.LEFT);
+				this.render();
 				break;
 			case RIGHT:
-				this.camera.move(Direction.RIGHT);
+				this.controller.getCurrentLevel().get().moveCharacter(Direction.RIGHT);
+				this.render();
 				break;
 			case I:
 				this.gui.changeInventoryState();

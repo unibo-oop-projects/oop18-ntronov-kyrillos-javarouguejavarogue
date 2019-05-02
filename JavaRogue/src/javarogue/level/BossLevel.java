@@ -2,6 +2,7 @@ package javarogue.level;
 
 import javarogue.tileengine.Tile;
 import javarogue.utility.Matrix;
+import javarogue.utility.Position;
 
 public class BossLevel implements Level {
 
@@ -32,6 +33,12 @@ public class BossLevel implements Level {
 		
 		this.tiles.set(5, 5, Tile.STAIRS_UP);
 		this.objects.set(8, 8, Tile.BOSS);
+	}
+
+	@Override
+	public Position getPlayerPos() {
+		// TODO
+		return new Position(0, 0);
 	}
 
 }

@@ -43,10 +43,17 @@ public class Camera {
 		this.rowCount = 11;
 		this.colCount = 18;
 		this.tileSize = this.context.getCanvas().getWidth() / colCount;
+		this.setOrigin(new Position(this.level.getPlayerPos().getX() - rowCount / 2 + 1,
+				this.level.getPlayerPos().getY() - colCount / 2 + 1));
 		this.drawMatrix(this.level.getTileMap());
 		this.drawMatrix(this.level.getObjectMap());
+		// Draw player in the middle
+		/*
+		this.context.drawImage(this.tileset.getTile(Tile.PLAYER), this.origin.getY() + (colCount / 2 - 1) * tileSize,
+				this.origin.getX() + (rowCount / 2 - 1) * tileSize, tileSize, tileSize);
+				*/
 	}
-	
+
 	private void drawMatrix(Matrix<Tile> matrix) {
 		for (int i = 0; i < rowCount; i++) {
 			for (int j = 0; j < colCount; j++) {
@@ -59,6 +66,9 @@ public class Camera {
 					tile = matrix.get(this.origin.getX() + i, this.origin.getY() + j);
 				}
 				this.context.drawImage(this.tileset.getTile(tile), j * tileSize, i * tileSize, tileSize, tileSize);
+				if(new Position(this.origin.getX() + i, this.origin.getY() + j).equals(this.level.getPlayerPos())) {
+					this.context.drawImage(this.tileset.getTile(Tile.PLAYER), j * tileSize, i * tileSize, tileSize, tileSize);
+				}
 			}
 		}
 	}

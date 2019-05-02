@@ -7,5 +7,7 @@ package javarogue.objects;
  */
 public enum ObjectType {
 	CHEST,
-	DOOR;
+	DOOR,
+	HEALTH_POTION, 
+	OBJECT_1;
 }

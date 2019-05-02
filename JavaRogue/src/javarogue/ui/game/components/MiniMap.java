@@ -17,7 +17,7 @@ public class MiniMap {
 	public void setLevel(Level level) {
 		this.level = level;
 	}
-	
+
 	public void draw() {
 		double scale = 8;
 		double offsetCol = this.context.getCanvas().getWidth() - this.level.getTileMap().getCols() * scale;

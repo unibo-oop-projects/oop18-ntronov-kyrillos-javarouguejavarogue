@@ -72,7 +72,7 @@ public enum Tile {
 		}
 
 	},
-	STAIRS_UP{
+	STAIRS_UP {
 
 		@Override
 		public Position getOrigin() {
@@ -255,28 +255,32 @@ public enum Tile {
 			int tilesetColumn = 0;
 			return new Position(tilesetColumn * ConfigGraphics.tileSize, tilesetRow * ConfigGraphics.tileSize);
 		}
-	}, POTION {
+	},
+	POTION {
 		@Override
 		public Position getOrigin() {
 			int tilesetRow = 4;
 			int tilesetColumn = 1;
 			return new Position(tilesetColumn * ConfigGraphics.tileSize, tilesetRow * ConfigGraphics.tileSize);
 		}
-	}, ARMOR {
+	},
+	ARMOR {
 		@Override
 		public Position getOrigin() {
 			int tilesetRow = 4;
 			int tilesetColumn = 2;
 			return new Position(tilesetColumn * ConfigGraphics.tileSize, tilesetRow * ConfigGraphics.tileSize);
 		}
-	}, SCROLL {
+	},
+	SCROLL {
 		@Override
 		public Position getOrigin() {
 			int tilesetRow = 4;
 			int tilesetColumn = 3;
 			return new Position(tilesetColumn * ConfigGraphics.tileSize, tilesetRow * ConfigGraphics.tileSize);
 		}
-	}, OBJECT {
+	},
+	OBJECT {
 		@Override
 		public Position getOrigin() {
 			int tilesetRow = 4;
@@ -350,7 +354,6 @@ public enum Tile {
 			return new Position(tilesetColumn * ConfigGraphics.tileSize, tilesetRow * ConfigGraphics.tileSize);
 		}
 	};
-
 
 	/**
 	 * 
