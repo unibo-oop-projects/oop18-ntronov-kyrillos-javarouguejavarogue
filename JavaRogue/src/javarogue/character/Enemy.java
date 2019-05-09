@@ -1,7 +1,15 @@
 package javarogue.character;
 
+import java.util.Random;
+
+import javarogue.objects.GameObject;
+import javarogue.objects.ObjectState;
+import javarogue.utility.Position;
+
 public abstract class Enemy extends Character implements GenericEnemy{
 	
+	private Position position = new Position(this.getPosX(),this.getPosY());
+	private GameObject object;
 	private int radius;
 	private boolean presence;
 	private boolean armed;
@@ -14,11 +22,36 @@ public abstract class Enemy extends Character implements GenericEnemy{
 	}
 	
 	public void researchObject() {
+		int radius=1;
 		if(this.getArmed()==true)
 			return;
 		else
 		{
-			//ricerca oggetti in un certo raggio fino a che non trova qualcosa
+			boolean check=false;
+			while(check==false) {
+				for(int i=-radius;i<radius;i++) {
+					for(int j=-radius;j<radius;j++) {
+						Position pos =new Position(i,j);
+						if(pos.equals(object.GetPosition())) {
+							if(object.GetState()==ObjectState.EQUIPPABLE) {
+								check=true;
+								this.moveTo(i, j);
+							}
+						}
+					}
+				}
+				radius++;
+				if(radius>5) {
+					Random random = new Random();
+					int rand = random.nextInt();
+					if(rand%2==0) {
+						this.setPosX(this.getPosX()+1);
+					}else {
+						this.setPosY(this.getPosY()+1);
+					}
+				}
+				this.researchObject();
+			}
 		}
 	}
 	
@@ -53,9 +86,31 @@ public abstract class Enemy extends Character implements GenericEnemy{
 	}
 	
 	public void moveTo(int x, int y) {
-		this.setPosX(x);
-		this.setPosY(y);
-		return;
+		//move the enemy in a particular place
+		while(distX(x)!=0 && distY(y)!=0) {
+			//if not arrived
+			if(distX(x)<distY(y)) {
+				this.setPosY(this.getPosY()+1);
+			}
+			else if(distX(x)>distY(y)) {
+				this.setPosX(this.getPosX()+1);
+			}else {
+				Random random = new Random();
+				int rand = random.nextInt();
+				if(rand%2==0) {
+					this.setPosX(this.getPosX()+1);
+				}else {
+					this.setPosY(this.getPosY()+1);
+				}
+			}
+		}
+	}
+	
+	public int distX(int x) {
+		return(Math.abs(this.getPosX()-x));
+	}
+	public int distY(int y) {
+		return(Math.abs(this.getPosY()-y));
 	}
 	
 	public void print() {
