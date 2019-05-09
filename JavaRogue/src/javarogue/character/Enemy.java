@@ -1,5 +1,6 @@
 package javarogue.character;
 
+<<<<<<< HEAD
 import java.util.Random;
 
 import javarogue.objects.GameObject;
@@ -10,6 +11,10 @@ public abstract class Enemy extends Character implements GenericEnemy{
 	
 	private Position position = new Position(this.getPosX(),this.getPosY());
 	private GameObject object;
+=======
+public abstract class Enemy extends Character implements GenericEnemy{
+	
+>>>>>>> 704e3c8bed3d4b8e77f527a6b3a9abee169224da
 	private int radius;
 	private boolean presence;
 	private boolean armed;
@@ -22,11 +27,15 @@ public abstract class Enemy extends Character implements GenericEnemy{
 	}
 	
 	public void researchObject() {
+<<<<<<< HEAD
 		int radius=1;
+=======
+>>>>>>> 704e3c8bed3d4b8e77f527a6b3a9abee169224da
 		if(this.getArmed()==true)
 			return;
 		else
 		{
+<<<<<<< HEAD
 			boolean check=false;
 			while(check==false) {
 				for(int i=-radius;i<radius;i++) {
@@ -52,6 +61,9 @@ public abstract class Enemy extends Character implements GenericEnemy{
 				}
 				this.researchObject();
 			}
+=======
+			//ricerca oggetti in un certo raggio fino a che non trova qualcosa
+>>>>>>> 704e3c8bed3d4b8e77f527a6b3a9abee169224da
 		}
 	}
 	
@@ -86,6 +98,7 @@ public abstract class Enemy extends Character implements GenericEnemy{
 	}
 	
 	public void moveTo(int x, int y) {
+<<<<<<< HEAD
 		//move the enemy in a particular place
 		while(distX(x)!=0 && distY(y)!=0) {
 			//if not arrived
@@ -111,6 +124,11 @@ public abstract class Enemy extends Character implements GenericEnemy{
 	}
 	public int distY(int y) {
 		return(Math.abs(this.getPosY()-y));
+=======
+		this.setPosX(x);
+		this.setPosY(y);
+		return;
+>>>>>>> 704e3c8bed3d4b8e77f527a6b3a9abee169224da
 	}
 	
 	public void print() {
