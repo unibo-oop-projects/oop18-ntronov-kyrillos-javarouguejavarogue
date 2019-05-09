@@ -11,7 +11,7 @@ public class Terminator extends Enemy{
 
 		if(this.getPresence()==true) {
 			if(this.getArmed()==true) {
-
+				//move randomly
 			}
 			else {
 				researchObject();

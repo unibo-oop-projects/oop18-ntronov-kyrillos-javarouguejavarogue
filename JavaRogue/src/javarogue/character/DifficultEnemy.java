@@ -17,7 +17,7 @@ public class DifficultEnemy extends Enemy{
 			step=!step;
 			if(this.getPresence()==true) {
 				if(this.getArmed()==true) {
-
+					//move randomly
 				}
 				else {
 					researchObject();

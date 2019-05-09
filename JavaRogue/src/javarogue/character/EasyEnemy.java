@@ -10,7 +10,7 @@ public class EasyEnemy extends Enemy{
 	public void movement() {
 		if(this.getPresence()==true) {
 			if(this.getArmed()==true) {
-
+				//move randomly
 			}
 			else {
 				researchObject();
