@@ -9,7 +9,7 @@ public class Sword extends GameObject {
 	protected int Level = 1;
 	
 	public Sword(Position position) {
-		super(position, ObjectType.SWORD_1, Tile.OBJECT_3);
+		super(position, ObjectType.SWORD_1, Tile.WEAPON);
 		// Fill the StatIncrement hashmap
 		this.StatsIncrement.put(StatNames.ATTACK, 5 * Level);
 	}

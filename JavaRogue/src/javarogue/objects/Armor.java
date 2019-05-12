@@ -9,7 +9,7 @@ public class Armor extends GameObject {
 	protected int Level = 1;
 	
 	public Armor(Position position) {
-		super(position, ObjectType.ARMOR_1, Tile.OBJECT_2);
+		super(position, ObjectType.ARMOR_1, Tile.ARMOR);
 		// Fill the StatIncrement hashmap
 		this.StatsIncrement.put(StatNames.DEFENSE, 5 * Level);
 	}
