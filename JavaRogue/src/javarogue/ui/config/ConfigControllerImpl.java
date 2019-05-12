@@ -34,6 +34,11 @@ public class ConfigControllerImpl implements ConfigController {
 	}
 	
 	@Override
+	public void saveFullscreen(boolean isFullscreen) {
+		this.model.setFullscreen(isFullscreen);
+	}
+	
+	@Override
 	public List<String> getTileSets() {
 		return Arrays.asList("Default", "Alt", "Custom_16", "Custom_32");
 	}
@@ -41,6 +46,18 @@ public class ConfigControllerImpl implements ConfigController {
 	@Override
 	public void saveTileSet(String tileset) {
 		this.model.setTileset(tileset);
+	}
+	
+	@Override
+	public Long getRandomSeed() {
+		long seed = new Random().nextLong();
+		this.saveSeed(seed);
+		return seed;
+	}
+	
+	@Override
+	public void saveSeed(long seed) {
+		this.model.setSeed(seed);
 	}
 
 	@Override
@@ -63,13 +80,6 @@ public class ConfigControllerImpl implements ConfigController {
 		}
 	}
 	
-	@Override
-	public Long getRandomSeed() {
-		long seed = new Random().nextLong();
-		this.saveSeed(seed);
-		return seed;
-	}
-
 	private boolean checkValidConfig() {
 		boolean valid = true;
 		if (!this.model.getResolution().isPresent()) {
@@ -81,15 +91,11 @@ public class ConfigControllerImpl implements ConfigController {
 		return valid;
 	}
 	
-	@Override
-	public void saveSeed(long seed) {
-		this.model.setSeed(seed);
-	}
-	
 	private void buildConfig() {
 		new ConfigData(this.model.getSeed());
 		new ConfigGraphics(
 				this.model.getResolution().get(),
+				this.model.getFullscreen(),
 				16,
 				1.75,
 				5,

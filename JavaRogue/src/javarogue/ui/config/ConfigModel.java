@@ -26,6 +26,10 @@ public interface ConfigModel {
 	 */
 	public Optional<Resolution> getResolution();
 	
+	public void setFullscreen(boolean isFullscreen);
+	
+	public boolean getFullscreen();
+	
 	public void setTileset(String path);
 	
 	public Optional<String> getTileset();

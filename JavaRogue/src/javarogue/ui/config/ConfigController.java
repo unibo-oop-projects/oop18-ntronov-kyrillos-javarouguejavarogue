@@ -30,6 +30,8 @@ public interface ConfigController {
 	 */
 	public void saveResolution(Resolution resolution);
 	
+	public void saveFullscreen(boolean isFullscreen);
+	
 	/**
 	 * 
 	 * @return Available tilesets.

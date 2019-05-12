@@ -38,6 +38,8 @@ public class ConfigGraphics {
 	 *  The path the tileset to be loaded.
 	 */
 	public static String tilesetPath = null;
+	
+	public static Boolean fullscreen = null;
 
 	/**
 	 * Set config's values. Must be called prior to launching the game window.
@@ -45,9 +47,10 @@ public class ConfigGraphics {
 	 * @param resolution selected resolution
 	 * @param tileSize   selected tile size
 	 */
-	public ConfigGraphics(Resolution resolution, int tileSize, double renderScale, Integer rasterScale, String tilesetPath) {
+	public ConfigGraphics(Resolution resolution, boolean fullscreen, int tileSize, double renderScale, Integer rasterScale, String tilesetPath) {
 		ConfigGraphics.resolutionWidth = resolution.getWidth();
 		ConfigGraphics.resolutionHeight = resolution.getHeight();
+		ConfigGraphics.fullscreen = fullscreen;
 		ConfigGraphics.tileSize = tileSize;
 		ConfigGraphics.renderScale = renderScale;
 		ConfigGraphics.qualityScale = rasterScale;

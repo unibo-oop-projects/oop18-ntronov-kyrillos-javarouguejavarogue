@@ -52,7 +52,7 @@ public class GameViewImpl implements GameView {
 		// Make window
 		this.stage = new Stage();
 		this.stage.setScene(this.buildScene());
-		this.stage.setFullScreen(true);
+		this.stage.setFullScreen(ConfigGraphics.fullscreen);
 		this.stage.setFullScreenExitHint("");
 		this.stage.show();
 		// Init components

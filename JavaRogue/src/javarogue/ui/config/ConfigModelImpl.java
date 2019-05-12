@@ -8,6 +8,7 @@ public class ConfigModelImpl implements ConfigModel {
 
 	private Optional<Resolution> resolution = Optional.empty();
 	private Optional<String> tileSet = Optional.empty();
+	private boolean isFullscreen = false;
 	
 	private long seed;
 	
@@ -19,6 +20,16 @@ public class ConfigModelImpl implements ConfigModel {
 	@Override
 	public Optional<Resolution> getResolution() {
 		return this.resolution;
+	}
+	
+	@Override
+	public void setFullscreen(boolean isFullscreen) {
+		this.isFullscreen = isFullscreen;
+	}
+	
+	@Override
+	public boolean getFullscreen() {
+		return this.isFullscreen;
 	}
 
 	@Override

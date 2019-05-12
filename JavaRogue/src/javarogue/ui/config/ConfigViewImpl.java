@@ -13,6 +13,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.Button;
+import javafx.scene.control.CheckBox;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.GridPane;
@@ -91,10 +92,11 @@ public class ConfigViewImpl implements ConfigView {
 			}
 		});
 		root.add(listTiles, 1, 2);
-		// Make seed selection TODO
+		// Make Seed Text
 		Text seedText = new Text("Select Seed");
 		seedText.setFont(Font.font("Tahoma", 20));
 		root.add(seedText, 1, 3);
+		// Make Seed Textfield
 		TextField seedField = new TextField();
 		Long seed = this.controller.getRandomSeed();
 		seedField.setText(seed.toString());
@@ -111,6 +113,14 @@ public class ConfigViewImpl implements ConfigView {
 			}			
 		});
 		root.add(seedField, 1, 4);
+		// Make fullscreen checkbox
+		CheckBox fullscreenCheckBox = new CheckBox("Fullscreen");
+		fullscreenCheckBox.setIndeterminate(false);
+		fullscreenCheckBox.setSelected(false);
+		fullscreenCheckBox.selectedProperty().addListener((observable, newVal, oldVal) -> {
+			this.controller.saveFullscreen(fullscreenCheckBox.isSelected());
+		});
+		root.add(fullscreenCheckBox, 0, 3);
 		// Make start button
 		Button button = new Button("Start");
 		button.setPrefWidth(300);
