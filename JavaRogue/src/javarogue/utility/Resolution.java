@@ -26,6 +26,11 @@ public enum Resolution {
 			return "1366 x 768";
 		}
 
+		@Override
+		public AspectRatio getAspectRatio() {
+			return AspectRatio.SIXTEEN_NINE;
+		}
+
 	},
 	FHD {
 
@@ -44,6 +49,11 @@ public enum Resolution {
 			return "1920 x 1080";
 		}
 
+		@Override
+		public AspectRatio getAspectRatio() {
+			return AspectRatio.SIXTEEN_NINE;
+		}
+
 	},
 	SVGA {
 		@Override
@@ -60,6 +70,11 @@ public enum Resolution {
 		public String toString() {
 			return "800 x 600";
 		}
+
+		@Override
+		public AspectRatio getAspectRatio() {
+			return AspectRatio.FOUR_THREE;
+		}
 	};
 
 	/**
@@ -73,5 +88,11 @@ public enum Resolution {
 	 * @return Resolutuons's Height
 	 */
 	public abstract int getHeight();
+	
+	/**
+	 * 
+	 * @return Resolution's aspect ratio
+	 */
+	public abstract AspectRatio getAspectRatio();
 
 }
