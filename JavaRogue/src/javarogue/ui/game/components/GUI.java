@@ -70,10 +70,9 @@ public class GUI {
 	
 	private void initText() {
 		try {
-			this.font = Font.loadFont(new FileInputStream(new File("font/font.ttf")), 32);
+			this.font = Font.loadFont(new FileInputStream(new File("font/font.ttf")), ConfigGraphics.resolutionWidth / 60);
 		} catch (FileNotFoundException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
+			throw new IllegalStateException("font.ttf file not found!");
 		}
 		this.overlayText = new HashMap<>();
 		this.overlayText.put(0, "Test");
