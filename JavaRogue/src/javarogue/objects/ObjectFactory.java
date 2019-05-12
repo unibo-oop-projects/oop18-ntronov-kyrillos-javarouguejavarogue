@@ -45,6 +45,7 @@ public class ObjectFactory {
 			obj = new Armor(position);
 			break;
 		case SWORD_1:
+			obj = new Sword(position);
 			break;
 		default:
 				break;
