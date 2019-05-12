@@ -14,6 +14,7 @@ public enum ObjectType {
 	CHEST,
 	DOOR,
 	HEALTH_POTION,
+	DEFENSE_POTION,
 	ARMOR_1,
 	SWORD_1;
 	
