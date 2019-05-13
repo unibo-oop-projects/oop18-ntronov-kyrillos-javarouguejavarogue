@@ -19,9 +19,5 @@ public class Chest extends GameObject {
 		return Content;
 	}
 	
-	@Override
-	public void DoAction() {
-		
-	}
 
 }

@@ -19,7 +19,7 @@ public class Door extends GameObject {
 		return this.state;
 	}
 
-	@Override
+
 	public void DoAction() {
 		IsOpen = !IsOpen;
 		this.tile = Tile.ALPHA;

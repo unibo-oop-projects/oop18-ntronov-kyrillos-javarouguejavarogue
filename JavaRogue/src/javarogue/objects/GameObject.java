@@ -15,7 +15,6 @@ public abstract class GameObject {
 	protected ObjectState state;
 	protected Position position;
 	
-	protected final Map<StatNames, Integer> StatsIncrement;
 	
 	
 	public GameObject(Position position, ObjectType type, Tile tile) {
@@ -23,7 +22,6 @@ public abstract class GameObject {
 		this.state = ObjectState.ACTIVE;
 		this.type = type;
 		this.tile = tile;
-		this.StatsIncrement = new HashMap<StatNames, Integer>();
 	}
 	
 	/**
@@ -57,16 +55,6 @@ public abstract class GameObject {
 	public Position GetPosition() {
 		return position;
 	}
-	
-	public Map<StatNames, Integer> GetStatsIncrements() {
-		return StatsIncrement;
-	}
-	
-	/**
-	 * Performs the object action.
-	 * This could affect the player, an enemy or the environment
-	 */
-	public abstract void DoAction();
 	
 	
 }
