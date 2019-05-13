@@ -3,7 +3,7 @@ package javarogue.objects;
 import javarogue.tileengine.Tile;
 import javarogue.utility.Position;
 
-public class Chest extends GameObject {
+public class Chest extends InteractiveObject {
 
 	protected GameObject Content = null;
 	
@@ -17,6 +17,12 @@ public class Chest extends GameObject {
 		// TODO
 		// Implement a "key" to open the chest
 		return Content;
+	}
+
+	@Override
+	public void DoAction() {
+		// TODO Auto-generated method stub
+		
 	}
 	
 

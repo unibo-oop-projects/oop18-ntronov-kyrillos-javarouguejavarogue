@@ -3,9 +3,9 @@ package javarogue.objects;
 import javarogue.tileengine.Tile;
 import javarogue.utility.Position;
 
-public class Door extends GameObject {
+public class Door extends InteractiveObject {
 
-	protected boolean IsOpen = false;
+	protected boolean isOpen = false;
 	
 	public Door(Position position, boolean horizontal) {
 		super(position, ObjectType.DOOR, Tile.DOOR_VERT);
@@ -14,14 +14,13 @@ public class Door extends GameObject {
 		}
 	}
 	
-	@Override
-	public ObjectState GetState() {
-		return this.state;
+	public boolean IsOpen() {
+		return isOpen;
 	}
 
-
+	@Override
 	public void DoAction() {
-		IsOpen = !IsOpen;
+		isOpen = !isOpen;
 		this.tile = Tile.ALPHA;
 	}
 
