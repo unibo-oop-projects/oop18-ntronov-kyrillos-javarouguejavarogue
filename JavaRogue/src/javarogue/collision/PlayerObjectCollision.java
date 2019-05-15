@@ -1,5 +1,6 @@
 package javarogue.collision;
 
+import javarogue.objects.Chest;
 import javarogue.objects.GameObject;
 import javarogue.playablecharacter.PlayableCharacter;
 
@@ -22,6 +23,8 @@ public class PlayerObjectCollision implements Collision {
 		switch(this.object.GetType()) {
 			case CHEST: {
 				//aggiunge content all'inventario del character
+				final Chest chestObject = (Chest)this.object;
+				this.character.addObjectToInventory(chestObject.GetContent());
 				break;
 			}
 			case DOOR: {

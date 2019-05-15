@@ -47,7 +47,6 @@ public class ObjectFactory {
 		case SWORD_1:
 			obj = new Sword(position);
 			break;
->>>>>>> Baldisserri
 		default:
 				break;
 		}

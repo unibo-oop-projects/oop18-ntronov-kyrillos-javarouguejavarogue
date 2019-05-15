@@ -35,5 +35,4 @@ public enum ObjectType {
 		
 		return random_obj;
 	}
->>>>>>> Baldisserri
 }
