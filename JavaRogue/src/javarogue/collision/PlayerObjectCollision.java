@@ -25,6 +25,7 @@ public class PlayerObjectCollision implements Collision {
 				//aggiunge content all'inventario del character
 				final Chest chestObject = (Chest)this.object;
 				this.character.addObjectToInventory(chestObject.GetContent());
+				System.out.println("Picked up a " + chestObject.GetContent().toString());
 				break;
 			}
 			case DOOR: {
