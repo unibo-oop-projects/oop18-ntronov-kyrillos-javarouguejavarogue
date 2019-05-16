@@ -3,6 +3,9 @@ package javarogue.playablecharacter;
 import java.util.Arrays;
 
 import javarogue.behaviourmodules.Movable;
+import javarogue.collision.CollisionManager;
+import javarogue.collision.CollisionManagerImpl;
+import javarogue.collision.ObjectEnemyMatrix;
 import javarogue.objects.GameObject;
 import javarogue.tileengine.Tile;
 import javarogue.utility.Direction;
@@ -16,6 +19,8 @@ public class PlayerManagerImpl implements PlayerManager, Movable {
 	private PlayableCharacter character;
 	private javarogue.level.Level currentLevel;
 	private final Inventory characterInventory;
+	private CollisionManager collisionManager;
+	private ObjectEnemyMatrix objectEnemyMatrix;
 	
 	public PlayerManagerImpl(javarogue.level.Level level) {
 		this.currentLevel = level;
@@ -27,6 +32,8 @@ public class PlayerManagerImpl implements PlayerManager, Movable {
 		this.character = new PlayableCharacter(this.currentLevel);
 		this.character.setPosition(originPosition);
 		this.characterInventory.addCharacter(this.character);
+		this.collisionManager = new CollisionManagerImpl(character);
+		this.objectEnemyMatrix = new ObjectEnemyMatrix(this.currentLevel);
 	}
 	
 	@Override
