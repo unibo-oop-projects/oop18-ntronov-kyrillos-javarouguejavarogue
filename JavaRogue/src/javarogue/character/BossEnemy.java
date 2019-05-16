@@ -13,7 +13,7 @@ public class BossEnemy extends Enemy{
 	public void movement() {
 		if(this.getPresence()==true) {
 			if(this.getArmed()==true) {
-				//move randomly
+				randomMovement();
 			}
 			else {
 				researchObject();

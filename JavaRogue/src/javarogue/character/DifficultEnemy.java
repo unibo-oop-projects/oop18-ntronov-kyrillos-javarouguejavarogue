@@ -13,11 +13,10 @@ public class DifficultEnemy extends Enemy{
 	public void movement() {
 
 		if(step) {
-			
 			step=!step;
 			if(this.getPresence()==true) {
 				if(this.getArmed()==true) {
-					//move randomly
+					randomMovement();
 				}
 				else {
 					researchObject();

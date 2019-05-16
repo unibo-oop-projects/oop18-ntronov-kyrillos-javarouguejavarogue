@@ -4,6 +4,7 @@ import java.util.Random;
 
 import javarogue.objects.GameObject;
 import javarogue.objects.ObjectState;
+import javarogue.tileengine.Tile;
 import javarogue.utility.Position;
 
 public abstract class Enemy extends Character implements GenericEnemy{
@@ -41,13 +42,7 @@ public abstract class Enemy extends Character implements GenericEnemy{
 				}
 				radius++;
 				if(radius>5) {
-					Random random = new Random();
-					int rand = random.nextInt();
-					if(rand%2==0) {
-						this.setPosX(this.getPosX()+1);
-					}else {
-						this.setPosY(this.getPosY()+1);
-					}
+					randomMovement();
 				}
 				this.researchObject();
 			}
@@ -57,11 +52,38 @@ public abstract class Enemy extends Character implements GenericEnemy{
 	public void randomMovement() {
 		Random random = new Random();
 		int rand = random.nextInt();
-		if(rand%2==0) {
-			this.setPosX(this.getPosX()+1);
+		if(rand%4==0) {
+			Position position = new Position(this.getPosX()+1,this.getPosY());
+			if(walkable(position)==true)
+				this.setPosX(this.getPosX()+1);
+			else
+				randomMovement();
+		}else if(rand%4==1){
+			Position position = new Position(this.getPosX(),this.getPosY()+1);
+			if(walkable(position)==true)
+				this.setPosY(this.getPosY()+1);
+			else
+				randomMovement();
+		}else if(rand%4==2) {
+			Position position = new Position(this.getPosX()-1,this.getPosY());
+			if(walkable(position)==true)
+				this.setPosX(this.getPosX()-1);
+			else
+				randomMovement();
 		}else {
-			this.setPosY(this.getPosY()+1);
+			Position position = new Position(this.getPosX(),this.getPosY()-1);
+			if(walkable(position)==true)
+				this.setPosY(this.getPosY()-1);
+			else
+				randomMovement();
 		}
+	}
+	
+	boolean walkable(Position position) {
+		if(position.equals(Tile.FLOOR))
+			return true;
+		else
+			return false;
 	}
 	
 	//getter
