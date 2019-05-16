@@ -68,5 +68,7 @@ public abstract class GameObject {
 	 */
 	public abstract void DoAction();
 	
-	
+	public String toString() {
+		return this.type.name();
+	}
 }

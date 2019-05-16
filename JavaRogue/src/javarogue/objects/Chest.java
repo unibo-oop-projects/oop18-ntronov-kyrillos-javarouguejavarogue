@@ -10,10 +10,17 @@ public class Chest extends GameObject {
 	public Chest(Position position) {
 		super(position, ObjectType.CHEST, Tile.CHEST);
 		// Fills the chest with an object
-		// TODO Create random object
-		Content = ObjectFactory.GetInstance().CreateObject(ObjectType.HEALTH_POTION, position);
+		Content = ObjectFactory.GetInstance().CreateObject(ObjectType.randomType(), position);
 	}
 
+	public GameObject GetContent() {
+		// TODO
+		// Implement a "key" to open the chest
+		GameObject res = Content;
+		Content = null;
+		return res;
+	}
+	
 	@Override
 	public void DoAction() {
 		
