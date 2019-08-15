@@ -16,7 +16,9 @@ public class Chest extends GameObject {
 	public GameObject GetContent() {
 		// TODO
 		// Implement a "key" to open the chest
-		return Content;
+		GameObject res = Content;
+		Content = null;
+		return res;
 	}
 	
 	@Override
