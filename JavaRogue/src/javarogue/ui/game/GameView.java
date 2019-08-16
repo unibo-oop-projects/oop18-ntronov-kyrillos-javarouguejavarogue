@@ -1,8 +1,9 @@
 package javarogue.ui.game;
 
 /**
+ * <h1>GameView</h1>
  * 
- * View of the Game Window, renders the game graphics.
+ * View of the Game Window, presents the game visuals to the user.
  *
  */
 public interface GameView {

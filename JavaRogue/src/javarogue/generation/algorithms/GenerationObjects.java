@@ -10,6 +10,14 @@ import javarogue.tileengine.Tile;
 import javarogue.utility.Matrix;
 import javarogue.utility.Position;
 
+/**
+ * 
+ * <h1>GenerationObjects</h1>
+ * 
+ * Game object generation algorithm.
+ * Used as a support class for {@link Generation}.
+ *
+ */
 public class GenerationObjects {
 	
 	private Matrix<Tile> tiles;
@@ -20,9 +28,15 @@ public class GenerationObjects {
 	private Random random;
 	private int size;
 
-	public GenerationObjects(int size, Matrix<Tile> tiles, Matrix<Tile> objects, List<Room> rooms, Random random) {
+	/**
+	 * Construct a generation algorithm with parameters.
+	 * @param size Game map size (square matrix size).
+	 * @param tiles Generated tiles matrix to be used for object generation.
+	 * @param rooms Generated room list to be used for object generation.
+	 * @param random Seeded random number generator.
+	 */
+	public GenerationObjects(int size, Matrix<Tile> tiles, List<Room> rooms, Random random) {
 		this.tiles = tiles;
-		this.objects = objects;
 		this.rooms = rooms;
 		this.random = random;
 		this.size = size;
@@ -37,7 +51,7 @@ public class GenerationObjects {
 	public Matrix<Tile> generateObjects() {
 		// Tiles must be generated
 		if (this.tiles == null) {
-			throw new IllegalStateException("Cannot generate objects in an empty level");
+			throw new IllegalStateException("Cannot generate objects in a null level");
 		}
 		// Create the objects layer
 		this.objects = new Matrix<Tile>(this.size, this.size);
@@ -126,8 +140,8 @@ public class GenerationObjects {
 	
 	private void makeMonsters() {
 		// Randomize monster quantity.
-		// Initial Monster quantity = 2.4% of row x col
-		int monNum = (int)(this.tiles.getRows() * this.tiles.getCols() * 2 / 100);
+		// Initial Monster quantity = 1.5% of row x col
+		int monNum = (int)(this.tiles.getRows() * this.tiles.getCols() * 1.5 / 100);
 		// Vary it by 25 %
 		int var = -25 + this.random.nextInt(51);
 		monNum += monNum * var / 100;

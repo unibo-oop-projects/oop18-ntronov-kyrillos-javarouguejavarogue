@@ -5,8 +5,9 @@ import java.util.Optional;
 import javarogue.utility.Resolution;
 
 /**
+ * <h1>ConfigModel</h1>
  * 
- * Model of the Configuration Window, contains selected options.
+ * Model of the Configuration Window, contains selected configuration options.
  *
  */
 public interface ConfigModel {

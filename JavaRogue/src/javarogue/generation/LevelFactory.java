@@ -4,19 +4,26 @@ import javarogue.level.Level;
 
 /**
  * 
- * Level Factory.
+ * <h1>LevelFactory</h1>
+ * 
+ * Factory for game levels.
+ * @see Level
  *
  */
 public interface LevelFactory {
 
+
 	/**
-	 * 
-	 * Generate a level of given depth. First three levels grow progressively, 4th
-	 * level is Boss.
-	 * 
-	 * @param depth of the desired level.
-	 * @return a generated Level.
+	 * Generate a Simple level based on depth.
+	 * @param depth an integer between 0 and 2.
+	 * @return a generated SimpleLevel
 	 */
-	public Level generate(int depth);
+	public Level generateSimpleLevel(int depth);
+	
+	/**
+	 * Generate a Boss level.
+	 * @return a generated BossLevel
+	 */
+	public Level generateBossLevel();
 
 }

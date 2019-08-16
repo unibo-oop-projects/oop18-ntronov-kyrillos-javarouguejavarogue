@@ -8,6 +8,12 @@ import javarogue.tileengine.Tile;
 import javarogue.utility.Matrix;
 import javarogue.utility.Position;
 
+/**
+ * <h1>CorridorImpl</h1>
+ * 
+ * An implementation of {@link Corridor}.
+ *
+ */
 public class CorridorImpl implements Corridor {
 
 	private Matrix<Tile> map;
@@ -18,16 +24,16 @@ public class CorridorImpl implements Corridor {
 	/**
 	 * Builds a corridor
 	 * 
-	 * @param origin      Origin of the corridor.
+	 * @param origin Origin of the corridor.
 	 * @param destination Destination if the corridor.
-	 * @param map         Tile map in which to generate the corridor
+	 * @param map Tile map in which to generate the corridor
 	 */
 	public CorridorImpl(Position origin, Position destination, Matrix<Tile> map) {
 		this.map = map;
 		if (!this.isInBounds(origin)) {
 			throw new IllegalArgumentException("Supplied origin is invalid!");
 		} else if (!this.isInBounds(destination)) {
-			throw new IllegalArgumentException("Supplied destination is invalid");
+			throw new IllegalArgumentException("Supplied destination is invalid!");
 		}
 		this.origin = origin;
 		this.destination = destination;
@@ -39,7 +45,7 @@ public class CorridorImpl implements Corridor {
 	@Override
 	public void generate() {
 		// Simply find the shortestPath between origin and destination and draws it
-		PathFinderContext pathFinder = new PathFinderContext(new PathFinderBFS(), map);
+		PathFinderContext pathFinder = new PathFinderContext(new PathFinderBFS(), this.map);
 		this.path = pathFinder.findPath(this.origin, this.destination).get();
 		this.addTiles(path);
 	}

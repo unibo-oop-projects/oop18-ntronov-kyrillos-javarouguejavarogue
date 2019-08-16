@@ -11,11 +11,22 @@ import javafx.scene.image.Image;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javarogue.config.ConfigGraphics;
+import javarogue.ui.game.GameController;
+import javarogue.ui.game.GameViewImpl;
 
+/**
+ * <h1>GUI</h1>
+ * 
+ * A GUI component that handles game's overlay visuals.
+ * @see GameViewImpl
+ *
+ */
 public class GUI {
 
 	private Image gui;
 	private GraphicsContext context;
+	
+	private GameController controller;
 	
 	// TODO implement map with stat enum.
 	private Map<String, String> overlayText;
@@ -25,12 +36,20 @@ public class GUI {
 	// State booleans
 	private boolean isInventoryOpened;
 	
-	public GUI(GraphicsContext context) {
+	/**
+	 * 
+	 * @param context Rendering context
+	 */
+	public GUI(GraphicsContext context, GameController controller) {
 		this.loadImage();
 		this.initText();
 		this.context = context;
+		this.controller = controller;
 	}
 
+	/**
+	 *  renders the camera data on the context.
+	 */
 	public void draw() {
 		double width = this.context.getCanvas().getWidth();
 		double height = this.context.getCanvas().getHeight();
@@ -45,6 +64,9 @@ public class GUI {
 		}
 	}
 	
+	/**
+	 *  signals the GUI to enter/exit inventory drawing state.
+	 */
 	public void changeInventoryState() {
 		if(this.isInventoryOpened) {
 			this.isInventoryOpened = false;
@@ -54,11 +76,13 @@ public class GUI {
 	}
 	
 	private void drawHUD(double width, double height) {
+		
+		updateText();
 
 		double hOffset = width / 100;
 		double vOffset = height - height / 10;
 
-		double spacing = ConfigGraphics.resolutionWidth / 60;
+		double spacing = ConfigGraphics.resolutionWidth() / 60;
 		
 		this.context.drawImage(this.gui, 0, 0, width, height);
 		this.context.setFont(this.font);
@@ -79,8 +103,8 @@ public class GUI {
 
 	private void loadImage() {
 		try {
-			this.gui = new Image(new FileInputStream(new File("res/GUI.png")), ConfigGraphics.resolutionWidth,
-					ConfigGraphics.resolutionHeight, true, true);
+			this.gui = new Image(new FileInputStream(new File("res/GUI.png")), ConfigGraphics.resolutionWidth(),
+					ConfigGraphics.resolutionHeight(), true, true);
 		} catch (FileNotFoundException e) {
 			throw new IllegalStateException("GUI.png not found!");
 		}
@@ -88,7 +112,7 @@ public class GUI {
 	
 	private void initText() {
 		try {
-			this.font = Font.loadFont(new FileInputStream(new File("font/font.ttf")), ConfigGraphics.resolutionWidth / 60);
+			this.font = Font.loadFont(new FileInputStream(new File("font/font.ttf")), ConfigGraphics.resolutionWidth() / 60);
 		} catch (FileNotFoundException e) {
 			throw new IllegalStateException("font.ttf file not found!");
 		}
@@ -103,7 +127,11 @@ public class GUI {
 		this.overlayText.put("depthVal", "X");
 		
 		this.inventoryText = new HashMap<>();
-		this.inventoryText.put(0, "Hello!");
+		this.inventoryText.put(0, "This is an inventory prototype.");
+	}
+	
+	private void updateText() {
+		this.overlayText.put("depthVal", String.valueOf(this.controller.getCurrentDepth()));
 	}
 	
 }

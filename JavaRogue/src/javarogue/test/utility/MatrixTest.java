@@ -11,6 +11,10 @@ import org.junit.Test;
 
 import javarogue.utility.Matrix;
 
+/**
+ * <h1>MatrixTest</h1>
+ * Test class for {@link Matrix} collection.
+ */
 public class MatrixTest {
 
 	@Test

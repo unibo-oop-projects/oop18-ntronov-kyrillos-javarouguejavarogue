@@ -14,6 +14,10 @@ import javarogue.tileengine.Tile;
 import javarogue.utility.Matrix;
 import javarogue.utility.Position;
 
+/**
+ * <h1>RoomGenerationTest</h1>
+ * Test class for {@link Room} generation.
+ */
 public class RoomGenerationTest {
 
 	// -- Room Generation Tests --

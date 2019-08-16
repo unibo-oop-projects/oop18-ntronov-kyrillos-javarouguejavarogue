@@ -14,6 +14,10 @@ import javarogue.tileengine.Tile;
 import javarogue.utility.Matrix;
 import javarogue.utility.Position;
 
+/**
+ * <h1>PathFinderBFSTest</h1>
+ * Test class for {@link PathFinderBFS} generation.
+ */
 public class PathFinderBFSTest {
 
 	@Test

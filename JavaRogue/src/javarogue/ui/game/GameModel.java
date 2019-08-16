@@ -5,6 +5,7 @@ import java.util.Optional;
 import javarogue.level.Level;
 
 /**
+ * <h1>GameModel</h1>
  * 
  * Model of the Game Window, handles the level data.
  *
@@ -29,5 +30,17 @@ public interface GameModel {
 	 * @return Optional of the generated Level or Empty if none has been generated.
 	 */
 	public Optional<Level> getLevel();
+	
+	/**
+	 * 
+	 * @param controller Controller to be linked with this model
+	 */
+	public void setController(GameController controller);
+	
+	/**
+	 * 
+	 * @return current depth level
+	 */
+	public int getCurrentDepth();
 
 }

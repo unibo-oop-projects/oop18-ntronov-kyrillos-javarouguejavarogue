@@ -14,6 +14,12 @@ import javarogue.ui.game.GameView;
 import javarogue.ui.game.GameViewImpl;
 import javarogue.utility.Resolution;
 
+/**
+ * <h1>ConfigControllerImpl</h1>
+ * 
+ * Implementation of {@link ConfigController}.
+ *
+ */
 public class ConfigControllerImpl implements ConfigController {
 
 	private ConfigModel model;
@@ -40,7 +46,7 @@ public class ConfigControllerImpl implements ConfigController {
 	
 	@Override
 	public List<String> getTileSets() {
-		return Arrays.asList("Default", "Alt", "Custom_16", "Custom_32");
+		return Arrays.asList("Default", "Alt", "Custom");
 	}
 
 	@Override
@@ -72,6 +78,7 @@ public class ConfigControllerImpl implements ConfigController {
 			GameView gameView = new GameViewImpl();
 			gameController.setModel(gameModel);
 			gameView.setController(gameController);
+			gameModel.setController(gameController);
 			// Show window
 			gameView.open();
 			return true;

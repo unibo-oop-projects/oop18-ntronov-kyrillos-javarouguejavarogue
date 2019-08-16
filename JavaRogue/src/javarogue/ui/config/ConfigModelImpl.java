@@ -4,6 +4,12 @@ import java.util.Optional;
 
 import javarogue.utility.Resolution;
 
+/**
+ * <h1>ConfigModelImpl</h1>
+ * 
+ * Implementation of {@link ConfigModel}.
+ *
+ */
 public class ConfigModelImpl implements ConfigModel {
 
 	private Optional<Resolution> resolution = Optional.empty();

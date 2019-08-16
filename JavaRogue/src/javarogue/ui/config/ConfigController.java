@@ -5,6 +5,7 @@ import java.util.List;
 import javarogue.utility.Resolution;
 
 /**
+ * <h1>ConfigController</h1>
  * 
  * Controller of the Configuration Window, coordinates selection of game
  * options.

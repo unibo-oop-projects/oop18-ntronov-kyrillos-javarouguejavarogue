@@ -1,8 +1,9 @@
 package javarogue.ui.config;
 
 /**
+ * <h1>ConfigView</h1>
  * 
- * View of the Configuration Window, handles configuration options selection.
+ * View of the Configuration Window, handles configuration options selection via GUI.
  *
  */
 public interface ConfigView {

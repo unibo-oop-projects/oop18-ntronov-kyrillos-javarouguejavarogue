@@ -7,6 +7,7 @@ import javarogue.tileengine.Tile;
 import javarogue.utility.Position;
 
 /**
+ * <h1>Room</h1>
  * 
  * A Room is a collection of walkable tiles surrounded by walls.
  *
@@ -22,7 +23,7 @@ public interface Room {
 	public boolean canBeGenerated();
 
 	/**
-	 * Generates the room on the referenced tile map.
+	 * Generates the room on a tile map.
 	 */
 	public void generate();
 			

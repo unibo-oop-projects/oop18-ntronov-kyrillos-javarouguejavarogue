@@ -9,8 +9,9 @@ import javarogue.utility.Matrix;
 import javarogue.utility.Position;
 
 /**
+ * <h1>pathFinderContext</h1>
  * 
- * Context Class for pathfindig Strategy pattern
+ * Context Class for pathfindig "Strategy" pattern
  *
  */
 public class PathFinderContext {
@@ -52,9 +53,9 @@ public class PathFinderContext {
 	/**
 	 * Calculates the shortest path between two points.
 	 * 
-	 * @param origin      The origin point.
+	 * @param origin The origin point.
 	 * @param destination The destination point.
-	 * @return list of positions representing the path or empty if path couldn't be
+	 * @return list of positions representing the path or an empty Optional if path couldn't be
 	 *         calculated.
 	 */
 	public Optional<List<Position>> findPath(Position origin, Position destination) {

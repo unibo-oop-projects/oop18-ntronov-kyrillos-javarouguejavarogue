@@ -4,21 +4,21 @@ import javarogue.tileengine.Tile;
 import javarogue.utility.Matrix;
 
 /**
- * 
+ * <h1>GenerationAlgorithm</h1>
  * Algorithm for generation of rooms and objects in a level.
  *
  */
 public interface GenerationAlgorithm {
 
 	/**
-	 *  Generate static background tiles.
-	 * @return
+	 * Generate static background tiles.
+	 * @return generated tiles matrix
 	 */
 	public Matrix<Tile> generateTiles();
 	
 	/**
-	 *  Generate dynamic objects.
-	 * @return
+	 * Generate game objects.
+	 * @return generated object tile matrix.
 	 */
 	public Matrix<Tile> generateObjects();
 	

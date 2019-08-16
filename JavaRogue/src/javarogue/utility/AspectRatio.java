@@ -1,33 +1,36 @@
 package javarogue.utility;
 
+/**
+ * <h1>AspectRatio</h1>
+ * 
+ * Represents screen aspect ratio.
+ */
 public enum AspectRatio {
 
-	SIXTEEN_NINE {
-		@Override
-		public int getHorizontal() {
-			return 16;
-		}
-
-		@Override
-		public int getVertical() {
-			return 9;
-		}
-	},
+	SIXTEEN_NINE(16, 9),	
+	FOUR_THREE(4, 3);
 	
-	FOUR_THREE {
-		@Override
-		public int getHorizontal() {
-			return 4;
-		}
-
-		@Override
-		public int getVertical() {
-			return 3;
-		}
-	};
+	private int horizontal;
+	private int vertical;
 	
-	public abstract int getHorizontal();
+	private AspectRatio(int horizontal, int vertical) {
+		this.horizontal = horizontal;
+		this.vertical = vertical;
+	}
 	
-	public abstract int getVertical();
+	/**
+	 * 
+	 * @return horizontal proportion
+	 */
+	public int getHorizontal() {
+		return this.horizontal;
+	}
 	
+	/**
+	 * 
+	 * @return vertical proportion
+	 */
+	public int getVertical() {
+		return this.vertical;
+	}
 }

@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.NoSuchElementException;
 
 /**
+ * <h1>Matrix</h1>
  * 
  * A Collection type data container that represents a 2D matrix. Rows and
  * columns are indexed form 0 to size - 1.

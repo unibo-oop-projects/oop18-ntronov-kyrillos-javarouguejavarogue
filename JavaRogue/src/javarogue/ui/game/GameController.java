@@ -5,8 +5,9 @@ import java.util.Optional;
 import javarogue.level.Level;
 
 /**
+ * <h1>GameController</h1>
  * 
- * Controller of the Game Window, handles the player input.
+ * Controller of the Game Window.
  *
  */
 public interface GameController {
@@ -38,5 +39,11 @@ public interface GameController {
 	 * @return Optional of the generated Level or Empty if none has been generated.
 	 */
 	public Optional<Level> getCurrentLevel();
+	
+	/**
+	 * 
+	 * @return Current depth level
+	 */
+	public int getCurrentDepth();
 
 }

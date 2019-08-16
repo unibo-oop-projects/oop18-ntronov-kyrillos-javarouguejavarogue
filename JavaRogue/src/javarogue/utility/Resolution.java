@@ -1,6 +1,7 @@
 package javarogue.utility;
 
 /**
+ * <h1>Resolution</h1>
  * 
  * Represents various resolutions of a window. Has a method to provide window
  * width and height. Overrides toString to represent resolution in a
@@ -9,69 +10,36 @@ package javarogue.utility;
  */
 public enum Resolution {
 
-	HD {
-
-		@Override
-		public int getWidth() {
-			return 1366;
-		}
-
-		@Override
-		public int getHeight() {
-			return 768;
-		}
-
-		@Override
-		public String toString() {
-			return "1366 x 768";
-		}
-
-	},
-	FHD {
-
-		@Override
-		public int getWidth() {
-			return 1920;
-		}
-
-		@Override
-		public int getHeight() {
-			return 1080;
-		}
-
-		@Override
-		public String toString() {
-			return "1920 x 1080";
-		}
-
-	},
-	WXGA {
-		@Override
-		public int getWidth() {
-			return 1280;
-		}
-
-		@Override
-		public int getHeight() {
-			return 720;
-		}
-
-		@Override
-		public String toString() {
-			return "1280 x 720";
-		}
-		
-	};
-
+	HD(1366, 768),
+	FHD(1920, 1080),
+	WXGA(1280, 720);
+	
+	private int width;
+	private int height;
+	
+	private Resolution(int width, int height) {
+		this.width = width;
+		this.height = height;
+	}
+	
 	/**
 	 * 
-	 * @return Resolution's width
+	 * @return resolution width in pixels
 	 */
-	public abstract int getWidth();
-
+	public int getWidth() {
+		return this.width;
+	}
+	
 	/**
 	 * 
-	 * @return Resolutuons's Height
+	 * @return resolution height in pixels
 	 */
-	public abstract int getHeight();
+	public int getHeight() {
+		return this.height;
+	}
+	
+	@Override
+	public String toString() {
+		return this.width + " x " + this.height;
+	}
 }

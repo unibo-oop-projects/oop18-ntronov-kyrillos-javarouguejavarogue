@@ -11,6 +11,10 @@ import org.junit.Test;
 
 import javarogue.utility.Position;
 
+/**
+ * <h1>PositionTest</h1>
+ * Test class for {@link Position} class.
+ */
 public class PositionTest {
 
 	@Test

@@ -13,8 +13,10 @@ import javarogue.utility.Matrix;
 import javarogue.utility.Position;
 
 /**
+ * <h1>SimpleRoom</h1>
  * 
  * A simple rectangle room.
+ * @see Room
  *
  */
 public class SimpleRoom implements Room {
@@ -30,6 +32,7 @@ public class SimpleRoom implements Room {
 	 * Builds a new rectangle room.
 	 * @param origin The top-right corner of the room.
 	 * @param map The referenced tile map.
+	 * @param generator The seeded random number generator.
 	 */
 	public SimpleRoom(Position origin, Matrix<Tile> map, Random generator) {
 		tiles = new HashMap<>();

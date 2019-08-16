@@ -1,6 +1,7 @@
 package javarogue.utility;
 
 /**
+ * <h1>Position</h1>
  * 
  * Represents a 2D point (x, y) with integer coordinates.
  *
@@ -38,6 +39,21 @@ public class Position {
 	 */
 	public int getY() {
 		return this.y;
+	}
+	
+	/**
+	 *  Translates current coordinates by dx and dy on the X and Y axis respectively.
+	 * @param dx translation on x axis
+	 * @param dy translation on y axis
+	 */
+	public void translate(int dx, int dy) {
+		this.x += dx;
+		this.y += dy;
+	}
+
+	@Override
+	public Position clone() {
+		return new Position(this.x, this.y);
 	}
 
 	@Override

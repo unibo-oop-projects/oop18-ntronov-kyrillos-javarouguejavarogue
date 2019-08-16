@@ -10,9 +10,9 @@ import javarogue.ui.config.ConfigView;
 import javarogue.ui.config.ConfigViewImpl;
 
 /**
+ * <h1> Launcher </h1>
  * 
- * The entry point of the application. Launches a JavaFX application and handles
- * window to window messages.
+ * The entry point of the application. Launches a JavaFX application.
  *
  */
 public class Launcher extends Application {
@@ -20,7 +20,7 @@ public class Launcher extends Application {
 	/**
 	 * Entry point of the application
 	 * 
-	 * @param arguments
+	 * @param args supplied arguments. unused.
 	 */
 	public static void main(String... args) {
 		// Launch JavaFX application

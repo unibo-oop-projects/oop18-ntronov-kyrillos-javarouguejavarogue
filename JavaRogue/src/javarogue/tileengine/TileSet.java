@@ -13,10 +13,9 @@ import javarogue.config.ConfigGraphics;
 import javarogue.utility.Position;
 
 /**
+ * <h1>TileSet</h1>
  * 
- * Handles the operations on the tileset. Must be built with a path to the
- * tileset prior to any operations. Can return the cropped image of a tile for
- * rendering.
+ * Handles the operations on the tileset.
  *
  */
 public class TileSet {
@@ -25,8 +24,8 @@ public class TileSet {
 	private Image tileset;
 	// Tileset size constants.
 	// IMPORTANT: Remember to update once the tileset size has been finalized.
-	private final int tilesetWidth = 96 * ConfigGraphics.qualityScale;
-	private final int tilesetHeight = 96 * ConfigGraphics.qualityScale;
+	private final int tilesetWidth = 96 * ConfigGraphics.qualityScale();
+	private final int tilesetHeight = 96 * ConfigGraphics.qualityScale();
 	// Tile cache to preload and improve performance
 	private Map<Tile, Image> tileCache;
 
@@ -69,8 +68,10 @@ public class TileSet {
 	
 	private Image extractTile(Tile tile) {
 		Position origin = tile.getOrigin();
-		return new WritableImage(tileset.getPixelReader(), origin.getX()  * ConfigGraphics.qualityScale, origin.getY()  * ConfigGraphics.qualityScale, ConfigGraphics.tileSize * ConfigGraphics.qualityScale,
-				ConfigGraphics.tileSize * ConfigGraphics.qualityScale);
+		return new WritableImage(tileset.getPixelReader(), origin.getX() * ConfigGraphics.qualityScale(),
+				origin.getY() * ConfigGraphics.qualityScale(),
+				ConfigGraphics.tileSize() * ConfigGraphics.qualityScale(),
+				ConfigGraphics.tileSize() * ConfigGraphics.qualityScale());
 	}
 
 }

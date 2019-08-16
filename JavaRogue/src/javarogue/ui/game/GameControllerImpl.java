@@ -4,6 +4,12 @@ import java.util.Optional;
 
 import javarogue.level.Level;
 
+/**
+ * <h1>GameControllerImpl</h1>
+ * 
+ * Implementation of {@link GameController}.
+ *
+ */
 public class GameControllerImpl implements GameController {
 
 	private GameModel model;
@@ -27,6 +33,11 @@ public class GameControllerImpl implements GameController {
 	@Override
 	public Optional<Level> getCurrentLevel() {
 		return this.model.getLevel();
+	}
+
+	@Override
+	public int getCurrentDepth() {
+		return this.model.getCurrentDepth();
 	}
 
 }

@@ -14,6 +14,14 @@ import javarogue.tileengine.Tile;
 import javarogue.utility.Matrix;
 import javarogue.utility.Position;
 
+/**
+ * 
+ * <h1>GenerationTiles</h1>
+ * 
+ * Game tile map generation algorithm.
+ * Used as a support class for {@link Generation}.
+ *
+ */
 public class GenerationTiles {
 
 	private Matrix<Tile> tiles;
@@ -24,10 +32,14 @@ public class GenerationTiles {
 	private int size;
 	private int roomNumber;
 	
-	public GenerationTiles(int size, int roomNumber, Matrix<Tile> tiles, List<Room> rooms, Random random) {
+	/**
+	 * Construct a generation algorithm with parameters.
+	 * @param size Game map size (square matrix size).
+	 * @param roomNumber Number of rooms to be generated.
+	 * @param random Seeded random number generator.
+	 */
+	public GenerationTiles(int size, int roomNumber, Random random) {
 		this.size = size;
-		this.tiles = tiles;
-		this.rooms = rooms;
 		this.random = random;
 		this.roomNumber = roomNumber;
 	}
@@ -51,10 +63,16 @@ public class GenerationTiles {
 		// Finally, return.
 		return tiles;
 	}
+	
+	public List<Room> getRooms(){
+		return this.rooms;
+	}
 
 	// -- Rooms --
 	
 	private void generateRooms(int num) {
+		// Create Room List
+		this.rooms = new LinkedList<>();
 		// Fail safe for faulty or impossible generations.
 		int failsafe = 0;
 		// Random origin to generate a room.

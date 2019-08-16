@@ -13,8 +13,10 @@ import javarogue.utility.Matrix;
 import javarogue.utility.Position;
 
 /**
+ * <h1>PathFinderBFS</h1>
  * 
  * BFS shortest path algorithm.
+ * Implements {@link PathFinder}.
  *
  */
 public class PathFinderBFS implements PathFinder {

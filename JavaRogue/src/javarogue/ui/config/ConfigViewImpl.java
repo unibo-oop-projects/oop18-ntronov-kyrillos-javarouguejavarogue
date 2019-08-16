@@ -1,6 +1,8 @@
 package javarogue.ui.config;
 
 import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
 
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
@@ -16,12 +18,18 @@ import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TextField;
+import javafx.scene.image.Image;
 import javafx.scene.layout.GridPane;
 import javafx.scene.text.Font;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
 import javarogue.utility.Resolution;
 
+/**
+ * <h1>ConfigViewImpl</h1>
+ *
+ * Implementation of {@link ConfigView}.
+ */
 public class ConfigViewImpl implements ConfigView {
 
 	private ConfigController controller;
@@ -29,8 +37,10 @@ public class ConfigViewImpl implements ConfigView {
 	
 	public ConfigViewImpl() {
 		this.stage = new Stage();
+		this.stage.getIcons().add(this.loadIcon());
+		this.stage.setTitle("JavaRogue Config");
 	}
-	
+
 	@Override
 	public void setController(ConfigController controller) {
 		this.controller = controller;
@@ -141,6 +151,16 @@ public class ConfigViewImpl implements ConfigView {
 		root.add(button, 0, 4);
 		// Set Scene
 		return new Scene(root, 500, 400);
+	}
+	
+	private Image loadIcon() {
+		try {
+			Image icon = new Image(new FileInputStream(new File("res/icon.png")));
+			return icon;
+		} catch (FileNotFoundException e) {
+			System.err.println("Failed loading icon.png");
+			return null;
+		}
 	}
 
 }

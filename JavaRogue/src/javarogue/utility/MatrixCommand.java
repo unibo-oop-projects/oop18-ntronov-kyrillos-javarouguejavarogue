@@ -1,6 +1,7 @@
 package javarogue.utility;
 
 /**
+ * <h1>MatrixCommand</h1>
  * 
  * Functional Interface that can be used with lambda-expressions. Provides an
  * implementation of the Command design pattern. Operates on integers i and j,

@@ -9,6 +9,7 @@ import javarogue.tileengine.Tile;
 import javarogue.utility.Matrix;
 
 /**
+ * <h1>Generation</h1>
  * Simple generation algorithm, creates connected rooms and fills map with
  * objects.
  * 
@@ -43,14 +44,15 @@ public class Generation implements GenerationAlgorithm {
 
 	@Override
 	public Matrix<Tile> generateTiles() {
-		GenerationTiles gen = new GenerationTiles(this.size, this.roomNumber, this.tiles, this.rooms, this.random);
+		GenerationTiles gen = new GenerationTiles(this.size, this.roomNumber, this.random);
 		this.tiles = gen.generateTiles();
+		this.rooms = gen.getRooms();
 		return this.tiles;
 	}
 
 	@Override
 	public Matrix<Tile> generateObjects() {
-		GenerationObjects gen = new GenerationObjects(this.size, this.tiles, this.objects, this.rooms, this.random);
+		GenerationObjects gen = new GenerationObjects(this.size, this.tiles, this.rooms, this.random);
 		this.objects = gen.generateObjects();
 		return this.objects;
 	}

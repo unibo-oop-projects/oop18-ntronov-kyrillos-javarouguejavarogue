@@ -1,29 +1,40 @@
 package javarogue.utility;
 
-public enum Direction {
+/**
+ * <h1>Translation</h1>
+ * 
+ * Represents a translation on x and y axis by a unit.
+ *
+ */
+public enum Translation {
 
-	UP {
-		@Override
-		public Position newPos(Position old) {
-			return new Position(old.getX() - 1, old.getY());
-		}
-	},DOWN {
-		@Override
-		public Position newPos(Position old) {
-			return new Position(old.getX() + 1, old.getY());
-		}
-	},LEFT {
-		@Override
-		public Position newPos(Position old) {
-			return new Position(old.getX(), old.getY() - 1);
-		}
-	},RIGHT {
-		@Override
-		public Position newPos(Position old) {
-			return new Position(old.getX(), old.getY() + 1);
-		}
-	};
-	
-	public abstract Position newPos(Position old);
-	
+	UP(-1, 0),
+	DOWN(+1, 0),
+	LEFT(0, -1),
+	RIGHT(0, +1);
+
+	private int dx;
+	private int dy;
+
+	private Translation(int dx, int dy) {
+		this.dx = dx;
+		this.dy = dy;
+	}
+
+	/**
+	 * 
+	 * @return translation on X axis
+	 */
+	public int getDx() {
+		return this.dx;
+	}
+
+	/**
+	 * 
+	 * @return translation on y axis
+	 */
+	public int getDy() {
+		return this.dy;
+	}
+
 }

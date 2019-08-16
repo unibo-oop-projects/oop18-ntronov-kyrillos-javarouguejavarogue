@@ -5,10 +5,18 @@ import javarogue.config.ConfigGraphics;
 import javarogue.level.Level;
 import javarogue.tileengine.Tile;
 import javarogue.tileengine.TileSet;
-import javarogue.utility.Direction;
+import javarogue.ui.game.GameViewImpl;
 import javarogue.utility.Matrix;
 import javarogue.utility.Position;
+import javarogue.utility.Translation;
 
+/**
+ * <h1>Camera</h1>
+ * 
+ * A GUI component that handles game's "viewport".
+ * @see GameViewImpl
+ *
+ */
 public class Camera {
 
 	private GraphicsContext context;
@@ -20,24 +28,43 @@ public class Camera {
 	private int colCount;
 	private double tileSize;
 	
+	/**
+	 * 
+	 * @param context Rendering context
+	 */
 	public Camera(GraphicsContext context) {
 		this.context = context;
 		// Load tileset
-		this.tileset = new TileSet(ConfigGraphics.tilesetPath);
+		this.tileset = new TileSet(ConfigGraphics.tilesetPath());
 	}
 	
+	/**
+	 * 
+	 * @param level level to be linked with Camera
+	 */
 	public void setLevel(Level level) {
 		this.level = level;
 	}
 	
+	/**
+	 * 
+	 * @param origin top left corner of viewable area on the game map matrix
+	 */
 	public void setOrigin(Position origin) {
 		this.origin = origin;
 	}
 
-	public void move(Direction dir) {
-		this.origin = dir.newPos(this.origin);
+	/**
+	 * 
+	 * @param trans translates the origin point of the camera 
+	 */
+	public void move(Translation trans) {
+		this.origin.translate(trans.getDx(), trans.getDy());
 	}
 
+	/**
+	 *  renders the camera data on the context.
+	 */
 	public void draw() {
 		// Draw tile matrix based on camera origin and scale
 		this.rowCount = 11;
