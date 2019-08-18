@@ -59,7 +59,8 @@ public class PathFinderBFSTest {
 		for(Position p : floor) {
 			map.set(p.getX(), p.getY(), Tile.FLOOR);
 		}
-		PathFinderContext context = new PathFinderContext(new PathFinderBFS(), map);
+		PathFinderContext context = new PathFinderContext(map);
+		context.setPathFinder(new PathFinderBFS());
 		context.setExclusionList(Arrays.asList(Tile.VOID));
 		assertTrue(context.findPath(new Position(1, 1), new Position(8, 8)).isPresent());
 

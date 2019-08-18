@@ -16,7 +16,7 @@ import javarogue.utility.Position;
  */
 public class PathFinderContext {
 
-	private PathFinder pathFinder;
+	private Optional<PathFinder> pathFinder;
 	private Matrix<Tile> map;
 	private List<Tile> exclusionList;
 
@@ -26,8 +26,7 @@ public class PathFinderContext {
 	 * @param pathFinder The pathfinding algorithm.
 	 * @param map        The referenced tile map.
 	 */
-	public PathFinderContext(PathFinder pathFinder, Matrix<Tile> map) {
-		this.pathFinder = pathFinder;
+	public PathFinderContext(Matrix<Tile> map) {
 		this.map = map;
 		this.exclusionList = new LinkedList<>();
 	}
@@ -47,7 +46,7 @@ public class PathFinderContext {
 	 * @param pathFinder The path finding algorithm.
 	 */
 	public void setPathFinder(PathFinder pathFinder) {
-		this.pathFinder = pathFinder;
+		this.pathFinder = Optional.of(pathFinder);
 	}
 
 	/**
@@ -59,7 +58,11 @@ public class PathFinderContext {
 	 *         calculated.
 	 */
 	public Optional<List<Position>> findPath(Position origin, Position destination) {
-		return this.pathFinder.makePath(map, exclusionList, origin, destination);
+		if(this.pathFinder.isPresent()) {
+			return this.pathFinder.get().makePath(map, exclusionList, origin, destination);
+		} else {
+			throw new IllegalStateException("Calling PathFinderContext with no PathFinder.");
+		}
 	}
 
 }
