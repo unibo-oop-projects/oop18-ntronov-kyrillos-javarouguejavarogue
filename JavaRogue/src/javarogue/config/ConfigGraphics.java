@@ -20,8 +20,6 @@ public class ConfigGraphics {
 
 	private static Optional<Integer> tileSize = Optional.empty();
 
-	private static Optional<Double> renderScale = Optional.empty();
-
 	private static Optional<Integer> qualityScale = Optional.empty();
 
 	private static Optional<String> tilesetName = Optional.empty();
@@ -31,21 +29,19 @@ public class ConfigGraphics {
 	/**
 	 * Set config's values. Must be called prior to launching the game window.
 	 * 
-	 * @param resolution
-	 * @param tileSize
-	 * @param tileSize 
-	 * @param renderScale
-	 * @param qualityScale
+	 * @param resolution Game window resolution
+	 * @param fullscreen Whether fullscreen mode is enabled
+	 * @param tileSize size of a tile in the tileset
+	 * @param qualityScale "quality" image upscaling factor
 	 * @param tilesetName
 	 */
-	public ConfigGraphics(Resolution resolution, boolean fullscreen, int tileSize, double qualityScale, Integer rasterScale, String tilesetName) {
+	public ConfigGraphics(Resolution resolution, boolean fullscreen, int tileSize, int qualityScale, String tilesetName) {
 		ConfigGraphics.resolutionWidth = Optional.of(resolution.getWidth());
 		ConfigGraphics.resolutionHeight = Optional.of(resolution.getHeight());
-		ConfigGraphics.tileSize = Optional.of(tileSize);
-		ConfigGraphics.renderScale = Optional.of(qualityScale);
-		ConfigGraphics.qualityScale = Optional.of(rasterScale);
-		ConfigGraphics.tilesetName = Optional.of(tilesetName + ".png");
 		ConfigGraphics.fullscreen = Optional.of(fullscreen);
+		ConfigGraphics.tileSize = Optional.of(tileSize);
+		ConfigGraphics.qualityScale = Optional.of(qualityScale);
+		ConfigGraphics.tilesetName = Optional.of(tilesetName + ".png");
 	}
 	
 	/**
@@ -79,18 +75,6 @@ public class ConfigGraphics {
 	public static Integer tileSize() {
 		if(tileSize.isPresent()) {
 			return tileSize.get();
-		} else {
-			throw new IllegalStateException();
-		}
-	}
-
-	/**
-	 * 
-	 * @return The scale of rendered image.
-	 */
-	public static Double renderScale() {
-		if(renderScale.isPresent()) {
-			return renderScale.get();
 		} else {
 			throw new IllegalStateException();
 		}

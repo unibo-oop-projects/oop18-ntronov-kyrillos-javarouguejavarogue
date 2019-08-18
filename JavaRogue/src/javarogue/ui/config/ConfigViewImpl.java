@@ -1,6 +1,5 @@
 package javarogue.ui.config;
 
-import java.io.File;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -93,17 +92,7 @@ public class ConfigViewImpl implements ConfigView {
 		listTiles.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<String>() {
 			@Override
 			public void changed(ObservableValue<? extends String> observable, String oldValue, String newValue) {
-				File check = new File("res/tileset_" + newValue + ".png");
-				if(check.exists()) {
-					controller.saveTileSet(newValue);
-				} else {
-					Alert alert = new Alert(AlertType.INFORMATION);
-					alert.setTitle("Warning!");
-					alert.setHeaderText(null);
-					alert.setContentText("res/tileset_" + newValue + ".png" + " does not exist");
-					alert.showAndWait();
-					listTiles.getSelectionModel().clearAndSelect(0);
-				}
+				controller.saveTileSet(newValue);
 			}
 		});
 		root.add(listTiles, 1, 2);
@@ -160,7 +149,7 @@ public class ConfigViewImpl implements ConfigView {
 	
 	private Image loadIcon() {
 		try {
-			Image icon = new Image(this.getClass().getResource("/icon.png").toExternalForm());
+			Image icon = new Image(this.getClass().getResourceAsStream("/icon.png"));
 			return icon;
 		} catch (Exception e) {
 			System.err.println("Failed loading icon.png");

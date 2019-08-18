@@ -125,7 +125,7 @@ public class GameViewImpl implements GameView {
 	
 	private Image loadIcon() {
 		try {
-			Image icon = new Image(this.getClass().getResource("/icon.png").toExternalForm());
+			Image icon = new Image(this.getClass().getResourceAsStream("/icon.png"));
 			return icon;
 		} catch (Exception e) {
 			System.err.println("Failed loading icon.png");

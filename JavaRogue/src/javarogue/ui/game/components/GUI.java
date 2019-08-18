@@ -1,8 +1,5 @@
 package javarogue.ui.game.components;
 
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileNotFoundException;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -57,7 +54,6 @@ public class GUI {
 			this.context.setFill(Color.BLACK);
 			this.context.fillRect(0, 0, width, height);
 			this.context.setFill(Color.WHITE);
-			// TODO implement when inventory is done
 			this.context.fillText(this.inventoryText.get(0), width / 20, height / 18);
 		} else {
 			this.drawHUD(width, height);
@@ -103,9 +99,9 @@ public class GUI {
 
 	private void loadImage() {
 		try {
-			this.gui = new Image(new FileInputStream(new File("res/GUI.png")), ConfigGraphics.resolutionWidth(),
+			this.gui = new Image(this.getClass().getResourceAsStream("/GUI.png"), ConfigGraphics.resolutionWidth(),
 					ConfigGraphics.resolutionHeight(), true, true);
-		} catch (FileNotFoundException e) {
+		} catch (Exception e) {
 			throw new IllegalStateException("GUI.png not found!");
 		}
 	}

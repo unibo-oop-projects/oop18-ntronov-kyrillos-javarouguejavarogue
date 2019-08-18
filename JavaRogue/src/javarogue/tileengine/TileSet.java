@@ -35,7 +35,7 @@ public class TileSet {
 	public TileSet(String name) {
 		// Tries to load a tileset, if fails, launches the exception and crashes.
 		try {
-			this.tileset = new Image(this.getClass().getResource("/tileset_" + name).toExternalForm(), this.tilesetWidth, this.tilesetHeight, true,
+			this.tileset = new Image(this.getClass().getResourceAsStream("/tileset_" + name), this.tilesetWidth, this.tilesetHeight, true,
 					true);
 			this.initCache();
 		} catch (Exception e) {

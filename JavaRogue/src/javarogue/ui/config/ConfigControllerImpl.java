@@ -105,7 +105,6 @@ public class ConfigControllerImpl implements ConfigController {
 				this.model.getResolution().get(),
 				this.model.getFullscreen(),
 				16,
-				1.75,
 				5,
 				this.model.getTileset().get());
 	}

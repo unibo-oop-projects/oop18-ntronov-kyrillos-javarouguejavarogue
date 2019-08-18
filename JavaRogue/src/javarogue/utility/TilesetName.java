@@ -3,8 +3,7 @@ package javarogue.utility;
 public enum TilesetName {
 
 	DEFAULT("Default"),
-	ALT("Alt"),
-	CUSTOM("Custom");
+	ALT("Alt");
 	
 	private String name;
 	
