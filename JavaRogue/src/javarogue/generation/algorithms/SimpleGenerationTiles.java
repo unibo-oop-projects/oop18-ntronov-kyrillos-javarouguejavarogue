@@ -22,7 +22,7 @@ import javarogue.utility.Position;
  * Used as a support class for {@link Generation}.
  *
  */
-public class GenerationTiles {
+public class SimpleGenerationTiles {
 
 	private Matrix<Tile> tiles;
 	
@@ -38,7 +38,7 @@ public class GenerationTiles {
 	 * @param roomNumber Number of rooms to be generated.
 	 * @param random Seeded random number generator.
 	 */
-	public GenerationTiles(int size, int roomNumber, Random random) {
+	public SimpleGenerationTiles(int size, int roomNumber, Random random) {
 		this.size = size;
 		this.random = random;
 		this.roomNumber = roomNumber;

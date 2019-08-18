@@ -4,7 +4,6 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Optional;
 
-import javarogue.config.ConfigData;
 import javarogue.generation.LevelFactory;
 import javarogue.generation.LevelFactoryImpl;
 import javarogue.level.Level;
@@ -26,8 +25,7 @@ public class GameModelImpl implements GameModel {
 	private LevelFactory levelFactory;
 	
 	public GameModelImpl() {
-		long seed = ConfigData.seed();
-		this.levelFactory = new LevelFactoryImpl(seed);
+		this.levelFactory = new LevelFactoryImpl();
 		this.levels = new LinkedList<>();
 	}
 	

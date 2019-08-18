@@ -1,8 +1,10 @@
 package javarogue.generation;
 
-import javarogue.level.BossLevel;
+import javarogue.config.ConfigData;
+import javarogue.generation.algorithms.BossGeneration;
+import javarogue.generation.algorithms.GenerationContext;
+import javarogue.generation.algorithms.SimpleGeneration;
 import javarogue.level.Level;
-import javarogue.level.SimpleLevel;
 
 /**
  * 
@@ -13,7 +15,7 @@ import javarogue.level.SimpleLevel;
  */
 public class LevelFactoryImpl implements LevelFactory {
 
-	private long seed;
+	private GenerationContext generationContext;
 	
 	/**
 	 * <h1>LevelFactoryImpl</h1>
@@ -21,33 +23,32 @@ public class LevelFactoryImpl implements LevelFactory {
 	 * @param seed generation seed
 	 * @see Level
 	 */
-	public LevelFactoryImpl(long seed) {
-		this.seed = seed;
+	public LevelFactoryImpl() {
+		this.generationContext = new GenerationContext();
 	}
 	
 	@Override
 	public Level generateSimpleLevel(int depth) {
-		Level level = null;
 		switch(depth) {
 		case 0:
-			level = new SimpleLevel(30, 8, this.seed);
+			this.generationContext.setGenerationAlgorithm(new SimpleGeneration(30, 8, ConfigData.seed()));
 			break;
 		case 1:
-			level = new SimpleLevel(40, 10, this.seed);
+			this.generationContext.setGenerationAlgorithm(new SimpleGeneration(40, 10, ConfigData.seed()));
 			break;
 		case 2:
-			level = new SimpleLevel(50, 12, this.seed);
+			this.generationContext.setGenerationAlgorithm(new SimpleGeneration(45, 12, ConfigData.seed()));
 			break;
+		default:
+			throw new UnsupportedOperationException("Cannot generate Simple levels of depth lower than 0 or higher than 2.");
 		}
-		level.generate();
-		return level;
+		return this.generationContext.generateLevel();
 	}
 
 	@Override
 	public Level generateBossLevel() {
-		Level level = new BossLevel();
-		level.generate();
-		return level;
+		this.generationContext.setGenerationAlgorithm(new BossGeneration());
+		return this.generationContext.generateLevel();
 	}
 	
 }

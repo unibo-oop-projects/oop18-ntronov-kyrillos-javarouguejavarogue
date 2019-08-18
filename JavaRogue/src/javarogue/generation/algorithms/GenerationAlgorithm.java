@@ -1,7 +1,6 @@
 package javarogue.generation.algorithms;
 
-import javarogue.tileengine.Tile;
-import javarogue.utility.Matrix;
+import javarogue.level.Level;
 
 /**
  * <h1>GenerationAlgorithm</h1>
@@ -11,15 +10,9 @@ import javarogue.utility.Matrix;
 public interface GenerationAlgorithm {
 
 	/**
-	 * Generate static background tiles.
-	 * @return generated tiles matrix
+	 * 
+	 * @return Generated Level
 	 */
-	public Matrix<Tile> generateTiles();
-	
-	/**
-	 * Generate game objects.
-	 * @return generated object tile matrix.
-	 */
-	public Matrix<Tile> generateObjects();
+	public Level generateLevel();
 	
 }

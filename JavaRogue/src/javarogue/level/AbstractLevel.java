@@ -71,19 +71,22 @@ public abstract class AbstractLevel implements Level {
 		}
 	}
 
+	@Override
 	public void setTileMap(Matrix<Tile> map){
 		this.tileMap = map;
 	}
 	
+	@Override
 	public void setObjectMap(Matrix<Tile> map){
 		this.objectMap = map;
 	}
 	
+	@Override
 	public void setPlayer(Player player) {
 		this.player = player;
 	}
 	
-	
+	@Override
 	public void setController(GameController controller) {
 		this.controller = controller;
 	}

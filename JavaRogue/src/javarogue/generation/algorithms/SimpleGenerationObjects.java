@@ -18,7 +18,7 @@ import javarogue.utility.Position;
  * Used as a support class for {@link Generation}.
  *
  */
-public class GenerationObjects {
+public class SimpleGenerationObjects {
 	
 	private Matrix<Tile> tiles;
 	private Matrix<Tile> objects;
@@ -35,7 +35,7 @@ public class GenerationObjects {
 	 * @param rooms Generated room list to be used for object generation.
 	 * @param random Seeded random number generator.
 	 */
-	public GenerationObjects(int size, Matrix<Tile> tiles, List<Room> rooms, Random random) {
+	public SimpleGenerationObjects(int size, Matrix<Tile> tiles, List<Room> rooms, Random random) {
 		this.tiles = tiles;
 		this.rooms = rooms;
 		this.random = random;

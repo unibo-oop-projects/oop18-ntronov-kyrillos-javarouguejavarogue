@@ -1,5 +1,6 @@
 package javarogue.level;
 
+import javarogue.player.Player;
 import javarogue.tileengine.Tile;
 import javarogue.ui.game.GameController;
 import javarogue.utility.Matrix;
@@ -14,21 +15,28 @@ import javarogue.utility.Translation;
 public interface Level {
 
 	/**
-	 * Run the generation procedures.
-	 */
-	public void generate();
-
-	/**
 	 * 
-	 * @return Level tiles
+	 * @return tile map
 	 */
 	public Matrix<Tile> getTileMap();
+	
+	/**
+	 * 
+	 * @param map tile map
+	 */
+	public void setTileMap(Matrix<Tile> map);
 
 	/**
 	 * 
 	 * @return Level objects
 	 */
 	public Matrix<Tile> getObjectMap();
+	
+	/**
+	 * 
+	 * @param object map
+	 */
+	public void setObjectMap(Matrix<Tile> object);
 
 	/**
 	 * 
@@ -36,6 +44,12 @@ public interface Level {
 	 * @see Player
 	 */
 	public Position getPlayerPos();
+	
+	/**
+	 * 
+	 * @param player {@link Player}
+	 */
+	public void setPlayer(Player player);
 	
 	/**
 	 * Signal the player to be moved via {@link Translation}.
