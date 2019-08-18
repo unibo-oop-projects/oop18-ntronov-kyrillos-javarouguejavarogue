@@ -1,8 +1,11 @@
 package javarogue.ui.config;
 
+import java.util.Arrays;
+import java.util.List;
 import java.util.Optional;
 
 import javarogue.utility.Resolution;
+import javarogue.utility.TilesetName;
 
 /**
  * <h1>ConfigModelImpl</h1>
@@ -16,7 +19,7 @@ public class ConfigModelImpl implements ConfigModel {
 	private Optional<String> tileSet = Optional.empty();
 	private boolean isFullscreen = false;
 	
-	private long seed;
+	private long seed = 0;
 	
 	@Override
 	public void setResolution(Resolution resolution) {
@@ -57,5 +60,15 @@ public class ConfigModelImpl implements ConfigModel {
 	public long getSeed() {
 		return this.seed;
 	}
-	
+
+	@Override
+	public List<TilesetName> getTileSets() {
+		return Arrays.asList(TilesetName.values());
+	}
+
+	@Override
+	public List<Resolution> getResolutions() {
+		return Arrays.asList(Resolution.values());
+	}
+
 }

@@ -32,7 +32,7 @@ public class GameControllerImpl implements GameController {
 
 	@Override
 	public Optional<Level> getCurrentLevel() {
-		return this.model.getLevel();
+		return this.model.getCurrentLevel();
 	}
 
 	@Override

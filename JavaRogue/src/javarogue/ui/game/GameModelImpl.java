@@ -52,7 +52,7 @@ public class GameModelImpl implements GameModel {
 	}
 
 	@Override
-	public Optional<Level> getLevel() {
+	public Optional<Level> getCurrentLevel() {
 		return this.currentLevel;
 	}
 

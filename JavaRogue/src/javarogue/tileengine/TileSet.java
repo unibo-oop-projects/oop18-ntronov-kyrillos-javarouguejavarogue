@@ -1,7 +1,5 @@
 package javarogue.tileengine;
 
-import java.io.File;
-import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.util.Arrays;
 import java.util.HashMap;
@@ -23,7 +21,6 @@ public class TileSet {
 	// The tileset loaded as a JavaFX image.
 	private Image tileset;
 	// Tileset size constants.
-	// IMPORTANT: Remember to update once the tileset size has been finalized.
 	private final int tilesetWidth = 96 * ConfigGraphics.qualityScale();
 	private final int tilesetHeight = 96 * ConfigGraphics.qualityScale();
 	// Tile cache to preload and improve performance
@@ -35,13 +32,13 @@ public class TileSet {
 	 * @param path The path to the tileset image.
 	 * @throws FileNotFoundException
 	 */
-	public TileSet(String path) {
+	public TileSet(String name) {
 		// Tries to load a tileset, if fails, launches the exception and crashes.
 		try {
-			this.tileset = new Image(new FileInputStream(new File(path)), this.tilesetWidth, this.tilesetHeight, true,
+			this.tileset = new Image(this.getClass().getResource("/tileset_" + name).toExternalForm(), this.tilesetWidth, this.tilesetHeight, true,
 					true);
 			this.initCache();
-		} catch (FileNotFoundException e) {
+		} catch (Exception e) {
 			throw new IllegalStateException("Tileset not found!");
 		}
 	}

@@ -1,9 +1,5 @@
 package javarogue.ui.game;
 
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileNotFoundException;
-
 import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
@@ -115,6 +111,7 @@ public class GameViewImpl implements GameView {
 				break;
 			case I:
 				this.gui.changeInventoryState();
+				this.render();
 				break;
 			case ESCAPE:
 				this.stage.close();
@@ -128,9 +125,9 @@ public class GameViewImpl implements GameView {
 	
 	private Image loadIcon() {
 		try {
-			Image icon = new Image(new FileInputStream(new File("res/icon.png")));
+			Image icon = new Image(this.getClass().getResource("/icon.png").toExternalForm());
 			return icon;
-		} catch (FileNotFoundException e) {
+		} catch (Exception e) {
 			System.err.println("Failed loading icon.png");
 			return null;
 		}

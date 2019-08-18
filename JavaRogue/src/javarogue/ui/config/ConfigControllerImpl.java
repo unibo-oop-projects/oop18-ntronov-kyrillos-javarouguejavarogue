@@ -1,6 +1,5 @@
 package javarogue.ui.config;
 
-import java.util.Arrays;
 import java.util.List;
 import java.util.Random;
 
@@ -13,6 +12,7 @@ import javarogue.ui.game.GameModelImpl;
 import javarogue.ui.game.GameView;
 import javarogue.ui.game.GameViewImpl;
 import javarogue.utility.Resolution;
+import javarogue.utility.TilesetName;
 
 /**
  * <h1>ConfigControllerImpl</h1>
@@ -31,7 +31,7 @@ public class ConfigControllerImpl implements ConfigController {
 
 	@Override
 	public List<Resolution> getResolutionList() {
-		return Arrays.asList(Resolution.values());
+		return this.model.getResolutions();
 	}
 
 	@Override
@@ -45,8 +45,8 @@ public class ConfigControllerImpl implements ConfigController {
 	}
 	
 	@Override
-	public List<String> getTileSets() {
-		return Arrays.asList("Default", "Alt", "Custom");
+	public List<TilesetName> getTileSets() {
+		return this.model.getTileSets();
 	}
 
 	@Override
@@ -55,7 +55,7 @@ public class ConfigControllerImpl implements ConfigController {
 	}
 	
 	@Override
-	public Long getRandomSeed() {
+	public Long getSeed() {
 		long seed = new Random().nextLong();
 		this.saveSeed(seed);
 		return seed;
@@ -81,6 +81,7 @@ public class ConfigControllerImpl implements ConfigController {
 			gameModel.setController(gameController);
 			// Show window
 			gameView.open();
+			gameView.render();
 			return true;
 		} else {
 			return false;

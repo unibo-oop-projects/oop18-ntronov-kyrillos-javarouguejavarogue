@@ -1,8 +1,10 @@
 package javarogue.ui.config;
 
+import java.util.List;
 import java.util.Optional;
 
 import javarogue.utility.Resolution;
+import javarogue.utility.TilesetName;
 
 /**
  * <h1>ConfigModel</h1>
@@ -27,15 +29,51 @@ public interface ConfigModel {
 	 */
 	public Optional<Resolution> getResolution();
 	
+	/**
+	 * 
+	 * @param isFullscreen Fullscreen option
+	 */
 	public void setFullscreen(boolean isFullscreen);
 	
+	/**
+	 * 
+	 * @return Fullscreen option
+	 */
 	public boolean getFullscreen();
 	
-	public void setTileset(String path);
+	/**
+	 * 
+	 * @param name Tileset name
+	 */
+	public void setTileset(String name);
 	
+	/**
+	 * 
+	 * @return Tileset Name
+	 */
 	public Optional<String> getTileset();
 	
+	/**
+	 * 
+	 * @param seed Random number generation seed
+	 */
 	public void setSeed(long seed);
 	
+	/**
+	 * 
+	 * @return Random number generation seed
+	 */
 	public long getSeed();
+	
+	/**
+	 * 
+	 * @return Available tileset names
+	 */
+	public List<TilesetName> getTileSets();
+	
+	/**
+	 * 
+	 * @return Available resolutions
+	 */
+	public List<Resolution> getResolutions();
 }

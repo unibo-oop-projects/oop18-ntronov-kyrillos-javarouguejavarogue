@@ -1,8 +1,8 @@
 package javarogue.ui.config;
 
 import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileNotFoundException;
+import java.util.List;
+import java.util.stream.Collectors;
 
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
@@ -24,6 +24,7 @@ import javafx.scene.text.Font;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
 import javarogue.utility.Resolution;
+import javarogue.utility.TilesetName;
 
 /**
  * <h1>ConfigViewImpl</h1>
@@ -84,7 +85,11 @@ public class ConfigViewImpl implements ConfigView {
 		root.add(titleTiles, 1, 0);
 		// Make tilesets List
 		ListView<String> listTiles = new ListView<>();
-		listTiles.setItems(FXCollections.observableArrayList(controller.getTileSets()));
+		List<String> tilesetNames = this.controller.getTileSets()
+				.stream()
+				.map(TilesetName::getName)
+				.collect(Collectors.toList());
+		listTiles.setItems(FXCollections.observableArrayList(tilesetNames));
 		listTiles.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<String>() {
 			@Override
 			public void changed(ObservableValue<? extends String> observable, String oldValue, String newValue) {
@@ -108,7 +113,7 @@ public class ConfigViewImpl implements ConfigView {
 		root.add(seedText, 1, 3);
 		// Make Seed Textfield
 		TextField seedField = new TextField();
-		Long seed = this.controller.getRandomSeed();
+		Long seed = this.controller.getSeed();
 		seedField.setText(seed.toString());
 		seedField.textProperty().addListener((obs, oldText, newText) -> {
 			try {
@@ -155,9 +160,9 @@ public class ConfigViewImpl implements ConfigView {
 	
 	private Image loadIcon() {
 		try {
-			Image icon = new Image(new FileInputStream(new File("res/icon.png")));
+			Image icon = new Image(this.getClass().getResource("/icon.png").toExternalForm());
 			return icon;
-		} catch (FileNotFoundException e) {
+		} catch (Exception e) {
 			System.err.println("Failed loading icon.png");
 			return null;
 		}

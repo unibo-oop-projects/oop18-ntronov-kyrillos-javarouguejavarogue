@@ -24,7 +24,7 @@ public class ConfigGraphics {
 
 	private static Optional<Integer> qualityScale = Optional.empty();
 
-	private static Optional<String> tilesetPath = null;
+	private static Optional<String> tilesetName = Optional.empty();
 
 	private static Optional<Boolean> fullscreen = Optional.empty();
 
@@ -44,7 +44,7 @@ public class ConfigGraphics {
 		ConfigGraphics.tileSize = Optional.of(tileSize);
 		ConfigGraphics.renderScale = Optional.of(qualityScale);
 		ConfigGraphics.qualityScale = Optional.of(rasterScale);
-		ConfigGraphics.tilesetPath = Optional.of("res/tileset_" + tilesetName + ".png");
+		ConfigGraphics.tilesetName = Optional.of(tilesetName + ".png");
 		ConfigGraphics.fullscreen = Optional.of(fullscreen);
 	}
 	
@@ -113,8 +113,8 @@ public class ConfigGraphics {
 	 * @return The path the tileset to be loaded.
 	 */
 	public static String tilesetPath() {
-		if(tilesetPath.isPresent()) {
-			return tilesetPath.get();
+		if(tilesetName.isPresent()) {
+			return tilesetName.get();
 		} else {
 			throw new IllegalStateException();
 		}

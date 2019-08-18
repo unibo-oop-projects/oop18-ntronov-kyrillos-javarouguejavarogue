@@ -29,7 +29,7 @@ public interface GameModel {
 	 * 
 	 * @return Optional of the generated Level or Empty if none has been generated.
 	 */
-	public Optional<Level> getLevel();
+	public Optional<Level> getCurrentLevel();
 	
 	/**
 	 * 

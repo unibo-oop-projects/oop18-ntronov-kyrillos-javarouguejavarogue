@@ -3,6 +3,7 @@ package javarogue.ui.config;
 import java.util.List;
 
 import javarogue.utility.Resolution;
+import javarogue.utility.TilesetName;
 
 /**
  * <h1>ConfigController</h1>
@@ -31,13 +32,17 @@ public interface ConfigController {
 	 */
 	public void saveResolution(Resolution resolution);
 	
+	/**
+	 * 
+	 * @param isFullscreen Fullscreen option to be saved.
+	 */
 	public void saveFullscreen(boolean isFullscreen);
 	
 	/**
 	 * 
 	 * @return Available tilesets.
 	 */
-	public List<String> getTileSets();
+	public List<TilesetName> getTileSets();
 	
 	/**
 	 * 
@@ -59,7 +64,7 @@ public interface ConfigController {
 	 * 
 	 * @return a random seed.
 	 */
-	public Long getRandomSeed();
+	public Long getSeed();
 
 	/**
 	 * 
