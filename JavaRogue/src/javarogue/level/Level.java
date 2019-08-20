@@ -36,7 +36,7 @@ public interface Level {
 	 * 
 	 * @param object map
 	 */
-	public void setObjectMap(Matrix<Tile> object);
+	public void setObjectMap(Matrix<Tile> objects);
 
 	/**
 	 * 

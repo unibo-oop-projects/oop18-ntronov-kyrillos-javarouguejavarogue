@@ -38,7 +38,7 @@ public class TileSet {
 			this.tileset = new Image(this.getClass().getResourceAsStream("/tileset_" + name), this.tilesetWidth, this.tilesetHeight, true,
 					true);
 			this.initCache();
-		} catch (Exception e) {
+		} catch (NullPointerException e) {
 			throw new IllegalStateException("Tileset not found!");
 		}
 	}

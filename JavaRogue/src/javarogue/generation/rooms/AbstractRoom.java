@@ -13,9 +13,9 @@ import javarogue.utility.Matrix;
 import javarogue.utility.Position;
 
 /**
- * <h1>SimpleRoom</h1>
+ * <h1>AbstractRoom</h1>
  * 
- * A simple rectangle room.
+ * A implementation of {@link Room}
  * @see Room
  *
  */

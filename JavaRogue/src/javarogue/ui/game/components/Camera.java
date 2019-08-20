@@ -24,8 +24,8 @@ public class Camera {
 	private Position origin;
 	private TileSet tileset;
 	
-	private int rowCount;
-	private int colCount;
+	private final int ROW_NUM = 11;
+	private final int COL_NUM = 18;
 	private double tileSize;
 	
 	/**
@@ -67,23 +67,16 @@ public class Camera {
 	 */
 	public void draw() {
 		// Draw tile matrix based on camera origin and scale
-		this.rowCount = 11;
-		this.colCount = 18;
-		this.tileSize = this.context.getCanvas().getWidth() / colCount;
-		this.setOrigin(new Position(this.level.getPlayerPos().getX() - rowCount / 2 + 1,
-				this.level.getPlayerPos().getY() - colCount / 2 + 1));
+		this.tileSize = this.context.getCanvas().getWidth() / COL_NUM;
+		this.setOrigin(new Position(this.level.getPlayerPos().getX() - ROW_NUM / 2 + 1,
+				this.level.getPlayerPos().getY() - COL_NUM / 2 + 1));
 		this.drawMatrix(this.level.getTileMap());
 		this.drawMatrix(this.level.getObjectMap());
-		// Draw player in the middle
-		/*
-		this.context.drawImage(this.tileset.getTile(Tile.PLAYER), this.origin.getY() + (colCount / 2 - 1) * tileSize,
-				this.origin.getX() + (rowCount / 2 - 1) * tileSize, tileSize, tileSize);
-				*/
 	}
 
 	private void drawMatrix(Matrix<Tile> matrix) {
-		for (int i = 0; i < rowCount; i++) {
-			for (int j = 0; j < colCount; j++) {
+		for (int i = 0; i < ROW_NUM; i++) {
+			for (int j = 0; j < COL_NUM; j++) {
 				Tile tile;
 				if (this.origin.getX() + i < 0 || this.origin.getY() + j < 0
 						|| this.origin.getX() + i >= matrix.getRows()

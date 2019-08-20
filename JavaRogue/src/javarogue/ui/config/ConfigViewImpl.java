@@ -111,7 +111,7 @@ public class ConfigViewImpl implements ConfigView {
 				Alert alert = new Alert(AlertType.INFORMATION);
 				alert.setTitle("Warning!");
 				alert.setHeaderText(null);
-				alert.setContentText("Seed must be a numerical value.");
+				alert.setContentText("Seed must be a numerical value and not exceed the maximum length!");
 				alert.showAndWait();
 				seedField.setText(oldText);
 			}			
@@ -151,7 +151,7 @@ public class ConfigViewImpl implements ConfigView {
 		try {
 			Image icon = new Image(this.getClass().getResourceAsStream("/icon.png"));
 			return icon;
-		} catch (Exception e) {
+		} catch (NullPointerException e) {
 			System.err.println("Failed loading icon.png");
 			return null;
 		}

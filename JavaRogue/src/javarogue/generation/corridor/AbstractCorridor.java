@@ -7,7 +7,7 @@ import javarogue.utility.Matrix;
 import javarogue.utility.Position;
 
 /**
- * <h1>CorridorImpl</h1>
+ * <h1>AbstractCorridor</h1>
  * 
  * An implementation of {@link Corridor}.
  *
@@ -69,6 +69,10 @@ public abstract class AbstractCorridor implements Corridor {
 		this.path = path;
 	}
 
+	/**
+	 * 
+	 * @param path adds tiles to the map from the path
+	 */
 	public void addTiles(List<Position> path) {
 		// Simply iterate the path list and add floor tiles to the map accordingly
 		for (Position pos : path) {

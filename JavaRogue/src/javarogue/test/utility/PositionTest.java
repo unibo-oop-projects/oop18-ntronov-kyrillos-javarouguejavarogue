@@ -34,7 +34,7 @@ public class PositionTest {
 	}
 	
 	@Test
-	public void testHashig() {
+	public void testHashing() {
 		HashMap<Position, String> testMap = new HashMap<>();
 		Position pos1 = new Position(2, 3);
 		Position pos2 = new Position(3, 2);
@@ -50,6 +50,14 @@ public class PositionTest {
 		Position test = new Position(1, 2);
 		String expected = "(1,2)";
 		assertEquals(expected, test.toString());
+	}
+	
+	@Test
+	public void testTranslate() {
+		Position test = new Position(1, 2);
+		Position expected = new Position(2, 2);
+		test.translate(1, 0);
+		assertEquals(expected, test);
 	}
 	
 }

@@ -25,7 +25,6 @@ public class GUI {
 	
 	private GameController controller;
 	
-	// TODO implement map with stat enum.
 	private Map<String, String> overlayText;
 	private Map<Integer, String> inventoryText;
 	private Font font;
@@ -101,7 +100,7 @@ public class GUI {
 		try {
 			this.gui = new Image(this.getClass().getResourceAsStream("/GUI.png"), ConfigGraphics.resolutionWidth(),
 					ConfigGraphics.resolutionHeight(), true, true);
-		} catch (Exception e) {
+		} catch (NullPointerException e) {
 			throw new IllegalStateException("GUI.png not found!");
 		}
 	}
@@ -109,7 +108,7 @@ public class GUI {
 	private void initText() {
 		try {
 			this.font = Font.loadFont(this.getClass().getResource("/font.ttf").toExternalForm(), ConfigGraphics.resolutionWidth() / 60);
-		} catch (Exception e) {
+		} catch (NullPointerException e) {
 			throw new IllegalStateException("font.ttf file not found!");
 		}
 		this.overlayText = new HashMap<>();
